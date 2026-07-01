@@ -4,12 +4,14 @@ These are community hardware guides for the firmwares/targets
 [Cyber Controller](https://github.com/LxveAce/cyber-controller) supports. PRs welcome.
 
 ## How it's organized
-- `data/projects.json` — the backbone (slug, name, group, chips, backend, upstream repo). Drives the index.
-- `guides/<slug>.md` — one in-depth guide per project (the source of truth). Follow the existing
-  9-section structure: Overview · Legal & Safety · Hardware & Purchasing · Building/Assembly ·
-  Flashing & First Run · Integrate into Cyber Controller · Usage · Troubleshooting · Sources.
-- `pdf/<slug>.pdf` — generated from the matching guide via `tools/build_pdfs.py` (do not hand-edit).
-- `README.md` — generated index (`tools/build_readme.py`); edit the guides + data, then regenerate.
+- `data/projects.json` supplies the index with each project’s slug, name, group, chips, backend and upstream repository.
+- `guides/<slug>.md` holds the source for each project guide. Firmware/OS guides follow
+  the existing 9-section structure: Overview · Legal & Safety · Hardware & Purchasing · Building/Assembly ·
+  Flashing & First Run · Integrate into Cyber Controller · Usage · Troubleshooting · Sources. Meta /
+  defensive guides (e.g. `jammer-detection.md`) are conceptual rather than a single-device build, so they
+  may use a topic-specific layout. Keep numbered sections that open with an Overview and close with Sources.
+- Rebuild `pdf/<slug>.pdf` from its guide with `tools/build_pdfs.py`. Do not edit the PDF by hand.
+- Rebuild `README.md` with `tools/build_readme.py` after editing the guides and data.
 
 ## Editing rules (accuracy first)
 - **Cite your sources** in section 9. Pull chips/boards/offsets from the Cyber Controller profile and
