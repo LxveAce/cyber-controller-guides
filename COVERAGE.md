@@ -3,12 +3,12 @@
 Use this list to find Cyber Controller profiles that still need a guide.
 [README.md](README.md) lists published guides. `tools/build_readme.py` builds that index.
 
-- **Shipped profiles:** 50 (`cyber-controller/src/config/profiles/*.json` — the SSOT).
+- **Shipped profiles:** 51 (`cyber-controller/src/config/profiles/*.json` is the source).
 - **Published guides:** 30 = **26 profile guides + 3 bootable-OS guides (Arch, Kali USB, Tails) + 1 detector guide
   (Jammer Detection)**. The OS and detector guides sit beyond the flash-profile set.
-- **Profiles without a guide yet:** 24 (below).
+- **Profiles without a guide yet:** 25 (below).
 
-> Keep the "50" in sync with the app and with `APP_PROFILE_COUNT` in `tools/build_readme.py` whenever Cyber
+> Keep the "51" in sync with the app and with `APP_PROFILE_COUNT` in `tools/build_readme.py` whenever Cyber
 > Controller adds or drops a profile.
 >
 > The facts below are pulled straight from each profile's JSON (backend / board / chip / upstream repo) and are safe to
@@ -40,6 +40,7 @@ Use this list to find Cyber Controller profiles that still need a guide.
 | `nrf802154_sniffer` | Passive Zigbee/Thread sniffer | nrf_dfu | nRF52840 Dongle (PCA10059) — nrf52840 | [nordicsemi/nRF-Sniffer-for-802.15.4](https://github.com/nordicsemi/nRF-Sniffer-for-802.15.4) | Passive IEEE 802.15.4 / Zigbee / Thread capture into Wireshark (extcap); receive-only (🛡 — no transmit). Only the **Dongle (PCA10059)** is CC-flashable via Nordic DFU; the DK boards need J-Link/SWD and are excluded. License NOASSERTION → fetch-from-origin only, do not re-host the `.hex`. `nrf_dfu` is extended here (raw `.hex` → `nrfutil pkg generate` → DFU serial). Keep app_offset / SHA / pinned-commit `verify:`. |
 | `nrf_bluenullifier2` | ESP32 | esptool | NodeMCU-32S (ESP32-WROOM-32) + nRF24L01 | [wirebits/nrfBlueNullifier](https://github.com/wirebits/nrfBlueNullifier) | ⚠ **LAB-ONLY / illegal to operate.** Flash-and-study only — no transmit or wiring/build content; lawful-use frame required. |
 | `porkchop` | ESP32 (M5) | esptool | M5Cardputer (esp32s3, 8MB) | [0ct0sec/M5PORKCHOP](https://github.com/0ct0sec/M5PORKCHOP) | M5Cardputer tool; single board/chip. The profile's real-hardware flash offset was hardware-gated — confirm with owner whether to document it yet. |
+| `poseidon` | ESP32 (M5) | esptool | M5Stack Cardputer-Advance (esp32s3) | [GeneralDussDuss/poseidon](https://github.com/GeneralDussDuss/poseidon) | ⚠ **illegal-tx label** — keyboard-first pentest firmware (163 features) that ships a real 2.4GHz CW/broadband + sub-GHz CC1101 jammer; label-and-warn (never block), CC flashes only + authors no TX. SHA-pinned v0.6.8 factory `.bin` @ 0x0 (the launcher-slot variant is excluded). Lead with the lawful-use frame like the BlueJammer/Mayhem guides. |
 | `rnode` | ESP32 | esptool | `verify:` supported boards from the profile variants + upstream | [markqvist/RNode_Firmware](https://github.com/markqvist/RNode_Firmware) | Reticulum LoRa radio interface. Board list comes from `variants_for_chip` — confirm before writing. |
 | `rnode_nrf` | Reticulum LoRa transport (nRF52) | nrf_dfu | RAK4631 (WisBlock, SX1262), LilyGo T-Echo, Heltec Mesh Node T114 — nrf52840 | [markqvist/RNode_Firmware](https://github.com/markqvist/RNode_Firmware) | nRF52 sibling of the ESP32 `rnode` profile above — Reticulum (RNS) LoRa transport; no attack payload but a user-tunable TX radio → **authorized/licensed use only**. Nordic Secure DFU over serial; the per-board `.zip` is passed whole (board into serial DFU mode via double-tap reset; `adafruit-nrfutil` on PATH). `nrf_dfu` is bench-gated (zero prior HW-validated consumers); flash ≠ signed/provisioned RNode. |
 | `sniffle` | BLE 4.x/5.x link-layer sniffer | cc2538_bsl | SONOFF CC2652P USB Dongle Plus (cc2652p1, primary); CatSniffer V3 (cc1352p7) | [nccgroup/Sniffle](https://github.com/nccgroup/Sniffle) | ⚠ **lab-only** — passive/active BLE5 link-layer sniffer for TI CC13xx/CC26xx; active scan + connection-follow + link-layer relay/MITM are active manipulation (label, never block; authorized testing only). CC flashes only; the host runs Sniffle's own python out-of-band. TI LaunchPads are JTAG/UniFlash-only and OUT of `cc2538_bsl` scope. Bench-gated `cc2538_bsl` consumer; keep offsets / baud / SHA `verify:`. |
