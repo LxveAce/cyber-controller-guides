@@ -123,7 +123,7 @@ Leave it running as you move between locations; the same device MAC reappearing 
 - **Empty surveillance results:** capture longer and across multiple locations; lower `--min-persistence`.
 
 ## 9. Sources
-- Upstream: <https://github.com/ArgeliusLabs/Chasing-Your-Tail-NG> (README, `CLAUDE.md`, scripts; **MIT**).
+- Upstream: <https://github.com/ArgeliusLabs/Chasing-Your-Tail-NG> (project documentation and scripts; **MIT**).
   Reference stack is Python + Kismet + WiGLE + GPS, not a microcontroller port.
 - Releases: <https://github.com/ArgeliusLabs/Chasing-Your-Tail-NG/releases> — **no releases / no ESP32
   `.bin` asset published at time of writing** (verify before relying on the flasher resolver).
