@@ -1,6 +1,6 @@
 # Before you start
 
-[Guide index](../README.md) | [Support levels](support-levels.md)
+[Guide index](../README.md) | [Support levels](support-levels.md) | [Troubleshoot setup](setup-troubleshooting.md)
 
 Start with the task you need to complete and the exact hardware you already have. A firmware name alone does not identify a compatible board or installation method.
 
@@ -38,9 +38,9 @@ Don't copy a pin map, battery connector, flash offset, or boot-button sequence f
 
 First confirm that the computer identifies the device. Then confirm the selected image and version. After installation, check that the client or device reports the expected model and version before trying a project feature.
 
-If a step fails, preserve the error and return to that step's prerequisites. Repeated erasing or changing several settings at once makes the cause harder to identify.
+If a step fails, preserve the error and use [Troubleshoot a stalled setup](setup-troubleshooting.md#choose-one-check) to choose one prerequisite to check. Repeated erasing or changing several settings at once makes the cause harder to identify.
 
-For a support report, include the exact guide link, board revision, software versions, failed step, expected result, actual result, and a redacted log. Report what you observed. A successful download or test suite is not evidence that a radio, display, or attached module works.
+For a support report, use the [redacted report template](setup-troubleshooting.md#prepare-a-redacted-report). Include the exact guide link, board revision, software versions, failed step, expected result, actual result, and a redacted log. Report what you observed. A successful download or test suite is not evidence that a radio, display, or attached module works.
 
 ## Read the current evidence
 

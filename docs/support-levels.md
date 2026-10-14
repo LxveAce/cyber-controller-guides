@@ -1,6 +1,6 @@
 # What a support claim means
 
-[Guide index](../README.md) | [Before you start](start-here.md)
+[Guide index](../README.md) | [Before you start](start-here.md) | [Troubleshoot setup](setup-troubleshooting.md)
 
 A profile, a successful software test, and a working physical device are different kinds of evidence. Read a claim at the level the evidence supports.
 
