@@ -52,7 +52,7 @@ def test_every_project_has_a_guide(slug):
 @pytest.mark.parametrize("slug", SLUGS)
 def test_every_project_has_a_pdf(slug):
     assert (PDF / f"{slug}.pdf").is_file(), (
-        f"pdf/{slug}.pdf is missing — run: python tools/build_pdfs.py {slug}"
+        f"Missing pdf/{slug}.pdf. Run python tools/build_pdfs.py {slug}"
     )
 
 
@@ -69,15 +69,14 @@ def test_no_orphan_pdf(slug):
 def test_readme_is_up_to_date():
     expected = build_readme.render().splitlines()
     actual = README.read_text(encoding="utf-8").splitlines()
-    assert actual == expected, "README.md is stale — run: python tools/build_readme.py"
+    assert actual == expected, "README.md is stale. Run python tools/build_readme.py"
 
 
 @pytest.mark.parametrize("slug", GUIDE_SLUGS)
-def test_guide_opens_with_overview_and_has_sources(slug):
-    """Every guide is a numbered walkthrough that opens at section 1 and reaches section 9."""
+def test_guide_has_title_and_sections(slug):
     text = (GUIDES / f"{slug}.md").read_text(encoding="utf-8")
-    assert re.search(r"(?m)^## 1\.", text), f"{slug}: missing '## 1.' opening section"
-    assert re.search(r"(?m)^## 9\.", text), f"{slug}: missing '## 9.' section"
+    assert len(re.findall(r"(?m)^# \S", text)) == 1, f"{slug}: expected one title"
+    assert re.search(r"(?m)^## \S", text), f"{slug}: missing section headings"
 
 
 @pytest.mark.parametrize("slug", GUIDE_SLUGS)

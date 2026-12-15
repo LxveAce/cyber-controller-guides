@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a complete-walkthrough PDF for every guide in ``guides/*.md`` into ``pdf/``.
+"""Build a PDF for every guide in ``guides/*.md`` into ``pdf/``.
 
 Reproducible + portable: probes for a PDF engine and uses the best available, so the repo builds on a
 fresh machine without system libraries.
@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 from datetime import date
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,16 +35,16 @@ DATA = ROOT / "data" / "projects.json"
 _CSS = """
 @page {
   size: a4 portrait;
-  margin: 2cm 1.6cm 2.3cm 1.6cm;
-  @frame footer { -pdf-frame-content: footerContent; -pdf-frame-border: 0;
-                  bottom: 1.1cm; margin-left: 1.6cm; margin-right: 1.6cm; height: 1cm; }
+  margin: 1.6cm 1.6cm 2cm 1.6cm;
+  @frame footer { -pdf-frame-content: footerContent;
+                  bottom: 0.7cm; margin-left: 1.6cm; margin-right: 1.6cm; height: 1cm; }
 }
-body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #1b1f24; line-height: 1.5; }
+body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #1b1f24; line-height: 1.42; }
 h1 { color: #0a8f5a; font-size: 22pt; padding-bottom: 6px; border-bottom: 3px solid #0a8f5a; }
-/* Each major (numbered) section starts on a fresh page for clean print segregation. */
 h2 { color: #07623e; font-size: 15pt; margin: 0 0 8px 0; padding: 6px 0 4px 0;
-     border-bottom: 1px solid #cfe0d6; page-break-before: always; page-break-after: avoid; }
-h3 { color: #0a5; font-size: 12.5pt; margin-top: 12px; page-break-after: avoid; }
+     border-bottom: 1px solid #cfe0d6; -pdf-keep-with-next: true; }
+h3 { color: #07623e; font-size: 12.5pt; margin-top: 12px; -pdf-keep-with-next: true; }
+p { margin: 6pt 0; }
 p, li { page-break-inside: avoid; }
 code { font-family: Consolas, monospace; background: #f2f4f7; font-size: 9pt; }
 pre { background: #0d1117; color: #d6e2f0; padding: 9px; font-size: 8.5pt; page-break-inside: avoid; }
@@ -58,7 +59,7 @@ img { max-width: 100%; page-break-inside: avoid; }
 .caption { color: #6b7682; font-size: 8.5pt; font-style: italic; margin: 0 0 10px 0; }
 .cover-meta { color: #44505c; font-size: 9.5pt; margin: 8px 0 2px 0; }
 .cover-rule { border: 0; border-top: 1px solid #cfe0d6; margin: 10px 0 4px 0; }
-#footerContent { color: #8b949e; font-size: 8pt; text-align: center; }
+#footerContent { color: #465362; font-size: 8.5pt; text-align: center; }
 """
 
 
@@ -74,19 +75,15 @@ def _to_html(md_text: str, slug: str, meta: dict) -> str:
         md_text, extensions=["tables", "fenced_code", "toc", "sane_lists", "attr_list"]
     )
     info = meta.get(slug, {})
-    sub = " · ".join(
-        x for x in [info.get("group"), ", ".join(info.get("chips", []) or []) or info.get("backend"),
-                    info.get("repo")] if x
-    )
+    sub = escape(info.get("name", slug))
     cover = (
-        f'<div class="cover-meta"><b>Cyber Controller Hardware Guide</b></div>'
-        f'<div class="cover-meta">{sub}</div>'
-        f'<div class="cover-meta">Built {date.today().isoformat()} · '
-        f'<a href="https://github.com/LxveAce/cyber-controller-guides">cyber-controller-guides</a></div>'
+        '<div class="cover-meta"><a href="https://github.com/LxveAce/cyber-controller-guides">'
+        '<b>Cyber Controller</b></a> | dev | '
+        f'{sub} | Built {date.today().isoformat()}</div>'
         f'<hr class="cover-rule"/>'
     )
-    footer = ('<div id="footerContent">Cyber Controller Hardware Guides &middot; '
-              'authorized / lawful use only &middot; page <pdf:pagenumber> of <pdf:pagecount></div>')
+    footer = ('<div id="footerContent">Cyber Controller Hardware Guides | '
+              'authorized / lawful use only | page <pdf:pagenumber> of <pdf:pagecount></div>')
     return (f"<html><head><meta charset='utf-8'><style>{_CSS}</style></head>"
             f"<body>{footer}{cover}{body}</body></html>")
 
@@ -141,7 +138,12 @@ def _via_reportlab(md_text: str, out: Path) -> bool:
     try:
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.styles import getSampleStyleSheet
-        from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Preformatted
+        from reportlab.platypus import (
+            Paragraph,
+            Preformatted,
+            SimpleDocTemplate,
+            Spacer,
+        )
     except Exception:
         return False
     styles = getSampleStyleSheet()
