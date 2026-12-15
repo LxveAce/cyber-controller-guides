@@ -1,18 +1,21 @@
-# Disclaimer and acceptable use
+# Safety and acceptable use
 
-**Cyber Controller Guides** documents security techniques and findings for **education and authorized, lawful use only**.
+Use these guides for education and lawful testing. Work only on equipment and networks you own or have explicit permission to test. Check local rules first. The app can't grant you permission.
 
-## Authorized and lawful use only
-Apply anything described here only on devices, networks, and systems you **own** or have **explicit permission** to test. Many of the techniques covered — deauthentication, evil portals, beacon/BLE spam, RF transmission, packet capture, wardriving, and the like — are **illegal when aimed at people, devices, or networks you don't own or aren't authorized to test**. Laws including the U.S. Computer Fraud and Abuse Act (CFAA), the UK Computer Misuse Act, the FCC prohibition on willful interference (47 U.S.C. §333), and their equivalents worldwide may apply. **Know what's legal where you are before you start.**
+## Radio and network activity
 
-## Provided "as is" without warranty
-This material is provided **"as is", without warranty of any kind**, express or implied, including but not limited to accuracy, completeness, reliability, or fitness for a particular purpose.
+**CONTROLLED-LAB-ONLY WARNING** applies to offensive tests. Deauthentication can disconnect other users. Beacon and BLE spam can disrupt nearby devices. **Evil Portal** can collect private information. Never use real credentials in a demonstration. Treat captures, location logs and device addresses as private.
 
-## You assume all risk (no liability)
-To the maximum extent permitted by law, the author (**LxveAce**) is **not liable** for anything you do with this material, or for any damage, data loss, legal consequence, or other harm arising from its use or misuse. If you use it, **you accept that risk and take full responsibility** for your actions.
+**ILLEGAL TRANSMISSION WARNING** applies to prohibited transmissions such as jamming. Do not transmit interference. The app cites the US prohibition on willful interference under 47 U.S.C. 333 and FCC rules. Owning the equipment doesn't exempt you from radio restrictions.
 
-## Your responsibility
-You are **solely responsible** for ensuring your use complies with all applicable local, state, national, and international laws and with the terms of any network or system you interact with. Nothing here grants you permission to do anything you would not otherwise be allowed to do.
+Check the rules for packet capture and wardriving where you are. The US Computer Fraud and Abuse Act, the UK Computer Misuse Act and equivalent laws elsewhere may apply. You are responsible for complying with applicable local, state, national and international laws and the terms of any network or system you use.
 
-## Not legal advice
-This good-faith notice is written in plain language. It is **not legal advice**. If you need certainty about what is lawful for you, consult a qualified attorney in your jurisdiction.
+## Devices and stored data
+
+An image write can erase a whole drive. Firmware can change how a device behaves as soon as it powers up. Keep backups private. Check the exact hardware and the selected destination before you approve a write.
+
+## Warranty and liability
+
+The material is provided "as is" without express or implied warranty, including accuracy, completeness, reliability or fitness for a particular purpose. You accept the risks and take responsibility for your actions. To the maximum extent permitted by law, LxveAce is not liable for damage, data loss, legal consequences or other harm resulting from use or misuse of this material.
+
+This notice gives no legal advice. Ask a qualified attorney in your jurisdiction if you need it. See the [license](LICENSE).
