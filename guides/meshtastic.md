@@ -1,151 +1,45 @@
-# Meshtastic — Complete Hardware Guide
+# Meshtastic on a Heltec LoRa board
 
-> **Firmware:** Meshtastic · **Upstream:** [meshtastic/firmware](https://github.com/meshtastic/firmware) (GPL-3.0)
-> **Chips:** ESP32-S3 (this profile's default board) · also ESP32, ESP32-C3, ESP32-C6 in the same release family — nRF52840 and RP2040 boards exist but use a UF2 bootloader, not esptool · **Cyber Controller profile:** `meshtastic` (esptool backend, merged single-bin @ `0x0`, no suicide)
-> **This guide:** purchase → build → flash → integrate into Cyber Controller → use → troubleshoot.
+Meshtastic turns a LoRa board into a node for exchanging messages without a cellular connection. The Meshtastic project publishes the firmware and clients. Use Cyber Controller to install the board image, then use a [Meshtastic client](https://meshtastic.org/docs/software/) to check the node and set up your channels.
 
-## 1. Overview
-Meshtastic is an open-source firmware that turns inexpensive **LoRa** boards into a long-range, low-power
-**mesh network** for **text messaging, GPS/position sharing, and telemetry — with no cellular, WiFi, or
-internet required**. Nodes relay each other's packets, so a handful of devices can cover kilometres of
-terrain; traffic on a channel is end-to-end encrypted with a pre-shared key (AES). It is a *communications*
-firmware, not an offensive-security tool. Cyber Controller's role is the **flashing** step: it fetches the
-correct per-board image and writes it over USB. Day-to-day operation (region, channels, messaging) happens
-through the official Meshtastic **phone app, web client, or Python CLI** — see §6–7.
+## Identify the Heltec before you plug it in
 
-## 2. Legal & Safety
-**Two hard rules before anything else:**
+Look for the revision printed on the board. If you're buying one, ask the seller which revision you'll receive. An order page that covers several variants can show the same photo for each.
 
-1. **Attach the LoRa antenna before powering the board on.** Upstream is explicit: *"Never power on the
-   radio without attaching an antenna as doing so could damage the radio chip!"* Transmitting into an
-   open/unmatched port can destroy the SX126x/LR11xx radio. This applies on first boot and every flash.
-2. **Set the correct `lora.region` (it is mandatory and lawful operation depends on it).** Until a region
-   is set, the node displays a warning and **will not transmit any packets**. Each region defines the
-   licence-free ISM band, max power, and **duty-cycle** limits for your jurisdiction — e.g. **US** 902–928
-   MHz, **EU_868** 869.4–869.65 MHz (duty-cycle limited), **EU_433**, **ANZ** 915–928 MHz, plus CN, JP,
-   KR, TW, IN, RU, and many others (full list in §7 / cite §9).
+- The **Heltec LoRa V3** entry lists an ESP32-S3 with **8 MB** of flash. Look for `heltec-v3` in the build name.
+- The **Heltec LoRa V4** entry also lists an ESP32-S3, this time with **16 MB**. Its build name contains `heltec-v4`.
 
-**Lawful framing:** Meshtastic runs on licence-free ISM bands, but you must pick **the region you are
-physically in**, use **a board built for that band** (a 915 MHz board cannot legally operate on 868), and
-**respect the band/power/duty-cycle rules**. Do not set a foreign region to access a band you are not
-permitted to use. In most places this is unlicensed operation; some bands (e.g. EU 868) enforce strict
-duty-cycle — Meshtastic honours these once the region is correct.
+Both entries in the [Meshtastic profile](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/meshtastic.json) describe 915 MHz hardware. That's a detail about the listed boards. Check the band marked on yours and the rules where you intend to use it before buying an antenna or choosing a region.
 
-## 3. Hardware & Purchasing
-Meshtastic runs on many LoRa boards. The Cyber Controller `meshtastic` profile targets **ESP32-S3 /
-Heltec-class** boards; pick by how you'll deploy:
+**Attach the matching LoRa antenna before connecting a battery or USB power.** A radio that transmits without a suitable antenna can suffer damage. Check any adapter or short antenna lead as well. If you add a battery, check the connector polarity against the board documentation. A GPS receiver is optional for a messaging test.
 
-| Tier | Board | MCU / radio | Why | Where to buy (search terms) |
-|------|-------|-------------|-----|------------------------------|
-| **Best starter (this profile default)** | **Heltec WiFi LoRa 32 V3** (also V4) | ESP32-S3 + SX1262, 0.96" OLED | ~US$20, OLED, battery + (V4) solar/GNSS headers, u.FL LoRa | **heltec.org**, **Rokland**, Amazon/AliExpress: "Heltec LoRa 32 V3 SX1262" |
-| GPS / battery node | **LilyGo T-Beam** (v1.1 / T-Beam Supreme) | ESP32(-S3) + SX1262 + GPS, 18650 holder | Built-in GPS + battery, classic field node | **LilyGo** store, Rokland, AliExpress: "LilyGo T-Beam Meshtastic" |
-| Low-power handheld | **LilyGo T-Echo** | nRF52840 + SX1262 + e-ink + GPS | Very low power, e-ink, GPS — *UF2 flash, not this esptool profile* | LilyGo / Rokland: "LilyGo T-Echo" |
-| Keyboard + screen | **LilyGo T-Deck** | ESP32-S3 + SX1262, QWERTY + LCD | Standalone messaging without a phone | LilyGo / Rokland: "LilyGo T-Deck Meshtastic" |
-| Solar / base station | **RAK WisBlock Starter Kit** (RAK4631 core, RAK19007 base) | nRF52840 + SX1262 | Modular, lowest power, best for solar — *UF2 flash, not this profile* | **RAKwireless** store, Rokland: "RAK WisBlock Meshtastic 4631" |
-| Pocket tracker | **Seeed SenseCAP T1000-E** | nRF52840 + LR1110 | Card-sized, IP65, GPS — *UF2 flash, not this profile* | **Seeed Studio**, Rokland: "SenseCAP T1000-E" |
-| Compact ESP32-S3 | **Station G2 / Nano G2 Ultra** (B&Q) | ESP32-S3 + SX1262 | Polished enclosure, optional GPS | B&Q Consulting / Rokland: "Station G2 Meshtastic" |
+If you're updating an existing node, export your configuration with your usual client where possible. Keep a private copy of your channel keys. A screenshot of a channel link or QR code can give someone else access, so keep those out of support reports.
 
-**Accessories (essential):** a **band-matched LoRa antenna** with the right connector (most boards use
-**u.FL/IPEX** pigtail to SMA) — buy the **915 MHz** antenna for US/ANZi or **868 MHz** for EU; a **data**
-USB-C cable (not charge-only); a **18650 / LiPo** for portable nodes; optional **GPS module** and **solar
-panel** on boards with those headers. **Verify the board's band variant matches your region before buying.**
+## How to find the right image
 
-> ESP32-S3 / ESP32 / C3 / C6 boards flash with this `esptool` profile. **nRF52840 and RP2040 boards
-> (T-Echo, RAK, T1000-E, Mesh Node T114) install via a UF2 drag-and-drop bootloader and are *not* served by
-> the `meshtastic` esptool profile** — flash those with the Meshtastic Web Flasher instead (verify: §9).
+1. Close the client's USB connection and any browser tab using the serial port. Attach a data cable. On **Device > Dashboard**, click **Scan Ports** and find the port that appeared. If Cyber Controller has it open, select it and click **Disconnect**.
+2. Go to **Device > Firmware**. Choose that port under **Target Port** and search for **Meshtastic**.
+3. Open **No build chosen**. Find the build for your exact revision. The release contains a ZIP archive for the chip family. Cyber Controller looks inside for the board's factory image ending in `.factory.bin`.
+4. Check the build again before you click **Flash**. The overwrite question shows the firmware and port. If they match, confirm and keep the board connected while you watch **Flash output**.
 
-## 4. Building / Assembly
-- **Attach the antenna first** (see §2) — then connect battery, then USB. Never key up bare.
-- **Pre-built boards (Heltec V3, T-Beam, T-Deck, Station G2):** no assembly — antenna + data cable only.
-- **Battery / solar:** plug a LiPo/18650 into the board's battery connector (observe polarity — Heltec uses
-  an SH1.25 JST); V4-class and RAK/Seeed boards expose solar/GNSS headers for off-grid nodes.
-- **Drivers (ESP32 only):** install the USB-serial driver for your board's bridge — **CP210x** (most
-  Heltec/ESP32 DevKits) or **CH340/CH9102** (some clones). Native-USB ESP32-S3 boards may enumerate without
-  a driver. Without the right driver, no COM port appears.
-- **Per-board gotchas:** confirm the exact variant (e.g. **Heltec V3 vs V2** vs **V4**) — picking the wrong
-  variant flashes the wrong pin map and the OLED/LoRa won't work. nRF52/RP2040 boards have **no serial
-  bootloader** — they mount as a USB drive for UF2 files (not this profile).
+If you see **Choose the build for your board, then press Flash**, the app has narrowed the choices to the chip that answered. You still need to distinguish V3 from V4. If your revision is missing, stop and compare the files with the [Meshtastic release](https://github.com/meshtastic/firmware/releases). Don't pick a similarly named build to get past the question.
 
-## 5. Flashing & First Run (via Cyber Controller)
+Some Meshtastic boards use a different installer. For example, the profile lists the T-Echo and RAK4631 under UF2. The workspace doesn't offer a UF2 write. An ESP32 image won't work on those boards.
 
-![Flashing connection diagram](../assets/connect-esptool-usb.png)
+## Check the node
 
-*How to connect the board to flash it via Cyber Controller (native-USB ESP32).*
+Let the board start after the final message. **Flashed and verified** means the writer checked every region it wrote. **Flashed** alone gives you less evidence. In either case, read the version in the Meshtastic client and check that the screen works. Leave Cyber Controller disconnected if your client needs the same USB port.
 
-1. **Attach the antenna**, then connect the board by USB; open Cyber Controller → **Flash** tab.
-2. **Port:** pick the board's COM/tty (click *Refresh* if missing → driver issue, see §4).
-3. **Firmware Profile:** `Meshtastic`.
-4. **Board / variant:** choose your exact board (default is **`heltec-v3`**). Variants are listed
-   **by chip** — e.g. ESP32-S3: `heltec-v3`, `tbeam-s3-core`, `t-deck`, `t-watch-s3`, `station-g2`,
-   `tlora-t3s3-v1`, `m5stack-cores3`, `seeed-xiao-s3`, and more; ESP32: `tbeam`, `tlora-v2-1-1_6`,
-   `heltec-v2_1`, `rak11200`, `nano-g1`, etc. Pick the one printed on your board.
-5. Click **Flash**. Cyber Controller auto-detects the chip, resolves the latest GitHub release, downloads
-   the per-chip `firmware-<chip>-<version>.zip`, extracts the **merged single image
-   `firmware-<board>-<version>.bin`**, and writes it at **offset `0x0`** (8 MB flash, `dio` @ 80 MHz for
-   Heltec V3). If a flash fails, hold **BOOT** while connecting to force download mode (see §8).
-6. **First boot:** the OLED shows the Meshtastic splash and a **"region not set"** message — that's
-   expected. The radio stays silent until you set the region (next step, §7).
+Before transmitting, check the [LoRa region and modem preset](https://meshtastic.org/docs/configuration/radio/lora/) in your client. Pick the region where you actually are and observe the local power and airtime limits. Compare the preset with another node you control. Check the channel settings privately and exchange an ordinary test message. A reply from the other person is a better check than seeing your own message on screen.
 
-## 6. Integrate into Cyber Controller
-- **Profile:** `meshtastic` — **backend `esptool`**, `image_model: merged-single-bin`, `app_offset: 0x0`,
-  resolver `github_release` against `meshtastic/firmware` (latest release). Variants are resolved
-  **by chip** from the release zips (`firmware-(esp32|esp32s2|esp32s3|esp32c3|esp32c6)-<ver>.zip`); default
-  variant prefers **`heltec-v3`**. **`supports_suicide: false`** (no self-destruct for this profile).
-- **No serial command protocol:** the profile's `protocol` is **`null`** — unlike Marauder, Cyber
-  Controller does **not** parse a Meshtastic serial command set or auto-populate a target pool. The
-  Devices tab can open the raw serial port, but **normal control is the Meshtastic app/web/CLI** (below).
-- **Backup first:** use **Backup** in the Flash tab to dump current flash before overwriting; **Erase
-  Flash** is available if you need a clean install (this wipes node config — export it first via the app).
-- **Control plane (post-flash):** connect to the node with one of the official clients —
-  - **Android / iOS app** → pairs over **Bluetooth** (also USB on Android).
-  - **Web Client** (`client.meshtastic.org`, or the node's `meshtastic.local`) → over **WiFi/USB**.
-  - **Python CLI** `meshtastic` → over **serial/USB** (or TCP/BLE) for scripting and bulk config.
+## If you get stuck
 
-## 7. Usage (end-to-end)
-1. **Flash** (Cyber Controller, §5) with the antenna attached.
-2. **Pair:** open the **Meshtastic phone app** and connect to the node over Bluetooth (or use the Web
-   Client / CLI over USB).
-3. **Set region (mandatory):** Settings → **LoRa → Region** → choose your country/band (**US**, **EU_868**,
-   **EU_433**, **ANZ**, **CN**, **JP**, **KR**, **TW**, **IN**, **RU**, … or **LORA_24** for 2.4 GHz). The
-   node now starts transmitting. *All nodes that must talk to each other need the **same Region and Modem
-   Preset**.*
-4. **Pick a modem preset:** default **LONG_FAST** (good range/speed balance); options run from
-   **SHORT_TURBO** (fastest, shortest range) to **VERY_LONG_SLOW** (max range, low throughput).
-5. **Channels:** the **primary channel** carries your mesh; it's keyed by a **PSK**. Share the channel QR/
-   URL with others to put them on the same encrypted channel. Add secondary channels as needed.
-6. **Message / track:** send text to the channel or a node, view other nodes on the map (GPS-equipped
-   boards report position), and read telemetry (battery, environment) — all from the app/web/CLI.
-7. **CLI examples (verify exact flags in §9 docs):** `meshtastic --set lora.region US`,
-   `meshtastic --info`, `meshtastic --sendtext "hello mesh"`.
+**No port.** A lit display can mean the cable carries power only. Try a known data cable at a direct USB socket. If the operating system shows a USB bridge with a driver warning, check the marking before choosing a CP210x or CH34x driver. On Linux, check serial permissions if the port exists but won't open.
 
-## 8. Troubleshooting
-- **No COM port:** install the **CP210x**/**CH340/CH9102** driver; use a **data** cable; on Linux add your
-  user to `dialout` and replug.
-- **Flash fails / "Failed to connect":** hold **BOOT** while plugging in (or during connect) to enter
-  download mode, lower the flash baud in Settings, and close any serial monitor/app holding the port.
-- **OLED blank or garbled after flash:** wrong **variant** — re-flash selecting the exact board (e.g. V3 vs
-  V2 vs V4).
-- **"Region not set" / node won't transmit:** set **LoRa → Region** in the app (§7) — this is required by
-  design, not a bug.
-- **Nodes don't see each other:** mismatched **Region** or **Modem Preset**, different **channel/PSK**, or
-  **no antenna** on one node. Confirm all three match and antennas are attached.
-- **Poor range / radio damaged:** check the antenna is the **right band** and was attached **before** every
-  power-on; an unmatched/missing antenna degrades or destroys the radio.
-- **nRF52/RP2040 board won't flash here:** those use a **UF2 bootloader**, not esptool — use the Meshtastic
-  Web Flasher (double-tap reset to mount the drive, drop the UF2). Not served by this profile.
-- **Boot-loop / brick:** **Erase Flash** then re-flash; verify genuine flash size (Heltec V3 = 8 MB).
+**No answer during flashing.** Close other programs using the port. For boards with BOOT and RESET, follow **Download mode help**. Hold BOOT, tap RESET once and release BOOT when the board connects. If you previously raised **Flash baud** in **Settings**, try **115200** and click **Save Settings**.
 
-## 9. Sources
-- Upstream: <https://github.com/meshtastic/firmware> (GPL-3.0; releases, per-chip firmware zips).
-- Docs: <https://meshtastic.org> — Getting Started & antenna warning
-  (<https://meshtastic.org/docs/getting-started/>), ESP32 flashing & CLI script
-  (<https://meshtastic.org/docs/getting-started/flashing-firmware/esp32/>), LoRa region/preset/channels
-  (<https://meshtastic.org/docs/configuration/radio/lora/>), supported hardware
-  (<https://meshtastic.org/docs/hardware/devices/>), client apps (<https://meshtastic.org/docs/software/>).
-- Cyber Controller profile: `src/config/profiles/meshtastic.json` (chip/board list, esptool backend,
-  merged-single-bin @ `0x0`, `github_release` resolver, `protocol: null`, `supports_suicide: false`).
-- Hardware/purchasing: heltec.org, LilyGo, RAKwireless, Seeed Studio, B&Q Consulting; resellers Rokland,
-  Amazon, AliExpress. **Verify board band variant, current availability, and prices at purchase time;
-  vendor links change.**
-- **Verify before relying on exact syntax:** esptool offsets/erase steps for your specific board, current
-  region frequency tables, and `meshtastic` CLI flags — confirm against the upstream docs above.
+**Blank display or repeated resets.** Check the power and compare the printed revision with the selected filename. A matching ESP32-S3 chip doesn't prove the image drives your display correctly. If verification failed or a write may have happened, save the last error and check what boots before retrying.
+
+**The node starts but nobody hears it.** Check the region first. Compare the channel and modem preset at both ends. For unexpectedly short range, power down before inspecting the antenna connection. Rewriting a working node can lose the settings you need to compare.
+
+[Meshtastic firmware](https://github.com/meshtastic/firmware) uses GPL-3.0.

@@ -1,143 +1,41 @@
-# Flipper Zero — Unleashed Firmware — Complete Hardware Guide
+# Choose Unleashed on a Flipper Zero
 
-> **Firmware:** Flipper Zero Unleashed · **Upstream:** [DarkFlippers/unleashed-firmware](https://github.com/DarkFlippers/unleashed-firmware) (GPL-3.0)
-> **Device / Chip:** Flipper Zero (STM32WB55) · **Cyber Controller profile:** `flipper-unleashed` (qflipper backend, merged single-package install, no suicide)
-> **This guide:** purchase → set up → install via qFlipper → integrate into Cyber Controller → use → troubleshoot.
+DarkFlippers maintains Unleashed, a custom firmware for the Flipper Zero. The tempting button on the Dashboard is **Update/Repair (official firmware)**. It installs the official release and can replace Unleashed. To keep your Flipper on Unleashed, use the Dashboard to prepare it, then choose the release under **Firmware**.
 
-## 1. Overview
-Unleashed is a popular independent custom firmware for the **Flipper Zero**, a pocket multi-tool built
-around an STM32WB55 microcontroller. It is API-compatible with the official firmware but adds expanded
-Sub-GHz protocol support, configurable extended frequency ranges, **removal of regional TX restrictions
-(where the user enables them)**, external CC1101 module support, BadUSB keyboard layouts, richer NFC/RFID
-parsers, and a large set of community plugins (TOTP, barcode/GPIO/GPS tools, games). Unlike the ESP32
-firmwares Cyber Controller flashes over serial with esptool, Unleashed ships as a **packaged firmware
-bundle** (`.tgz`/`.tar.gz`/`.zip`) that is installed by the external **qFlipper** desktop application —
-Cyber Controller downloads the correct package and hands it off to qFlipper rather than touching the chip
-directly.
+## What to have ready
 
-## 2. Legal & Safety
-**Authorized use only.** Unleashed can **remove the region-based Sub-GHz transmit limits** that stock
-firmware enforces and can extend the radio into frequencies outside the normal bands. **Transmitting on
-restricted, licensed, or out-of-band frequencies — and replaying/sending captured Sub-GHz, NFC, or RFID
-signals against devices, vehicles, gates, or access systems you do not own or lack written permission to
-test — is ILLEGAL in most jurisdictions** (US: FCC Part 15 / CFAA; EU and others similar). Enabling the
-region-unlock and "Dangerous Settings" frequency ranges is **your responsibility, and you alone are
-liable for lawful, authorized use.** Upstream additionally warns that transmitting on frequencies the
-CC1101 power amplifier is not tuned for **can physically damage the Flipper's hardware** (verify in the
-Unleashed docs before raising power/range). The project itself states it "is intended solely for
-experimental purposes and is not meant for any illegal activities." Cyber Controller surfaces dangerous
-actions with confirmations; that does not make any given transmission lawful where you are.
+Use a Flipper Zero with a USB-C data cable. Check that you have a readable microSD card and somewhere private to copy it. You don't need an external radio or a Wi-Fi development board to do the update. Firmware meant for those accessories won't update the Flipper itself.
 
-## 3. Hardware & Purchasing
-Unleashed runs on **one device: the Flipper Zero** (there are no board variants to choose). Buy the
-genuine unit — upstream explicitly warns about scammers and clones claiming affiliation.
+Before plugging in, disconnect any other Flipper. The installer finds its own device over USB, so a port selection in Cyber Controller won't protect a second Flipper left on the same computer. Close any browser updater and serial monitor that might claim the connection.
 
-| What | Item | Notes | Where to buy (search terms) |
-|------|------|-------|------------------------------|
-| The device | **Flipper Zero** (STM32WB55, ~US$169 MSRP — *verify current price*) | Single SKU; Unleashed works on all hardware revisions (incl. early v1.0 units) | Official store **flipper.net** / **shop.flipperzero.one**; resellers list at flipper.net/pages/resellers |
-| Verified resellers | **Lab401**, **Micro Center**, **Mouser/DigiKey** regional | Avoid unknown marketplaces/clones; *verify the seller is on the official resellers page* | Search "Flipper Zero" on **Lab401**, **Micro Center**; flipper.net resellers page |
-| Storage | **microSD card** (FAT32, ≤256 GB) | Required — firmware bundle, apps, and captures live on the SD card | Any reputable brand; "microSD 32GB" |
-| Cable | **USB-C data cable** (not charge-only) | Needed for qFlipper install and Cyber Controller control | Generic USB-C data cable |
-| Optional radio | **External CC1101 / NRF24 GPIO module** | Unleashed supports external Sub-GHz modules for better range | Search "Flipper Zero CC1101 external module" |
-| Optional | **WiFi Dev Board (ESP32-S2)** | For WiFi apps / Marauder companion (separate profile) | Flipper official store |
+Expand **Device > Dashboard > Flipper Zero**. If Cyber Controller can't find qFlipper, use **Get qFlipper** on Windows when offered. For another system, install [qFlipper by Flipper Devices](https://github.com/flipperdevices/qFlipper) and put `qFlipper-cli` on PATH. Look for the actual command-line path on the card. Having a shortcut to the graphical app alone doesn't settle this.
 
-**Accessories to avoid:** non-genuine "Flipper" units and charge-only cables (no data line = no COM port,
-no qFlipper). Verify availability and price at purchase time — vendor links and stock change.
+Use **Backup internal storage** when available. Enter the folder where you want the backup on this computer, then check for a prompt on the device. Wait for the result and make sure the backup is there. Copy the microSD separately. Saved keys or remotes on either copy deserve the same care as the originals.
 
-## 4. Building / Assembly
-The Flipper Zero is a **finished consumer device — there is no assembly**. Setup is:
-- **Insert a FAT32 microSD card** (≤256 GB). Unleashed stores the firmware bundle, installed apps, and all
-  captures on it; without a card many features and the update flow will not work.
-- **Install qFlipper** (the official desktop app from flipperdevices/qFlipper) on the same machine as
-  Cyber Controller — this is the tool that actually applies the package. Cyber Controller does **not**
-  serial-flash the STM32WB55; it relies on a **locally installed qFlipper**.
-- **USB / drivers:** the Flipper enumerates as a native USB CDC serial device. On Windows 10/11, macOS,
-  and modern Linux it generally needs **no extra driver**; on Linux add your user to the `dialout` group
-  and replug if the port doesn't appear.
-- **Firmware bundle:** Unleashed releases publish the standard firmware package plus optional extra-apps
-  packs. The default build (Cyber Controller's `{"strategy": "first"}` asset pick) is the right choice for
-  most users; pick a specific asset only if you know you need a variant.
+## Read the archive name before you write
 
-## 5. Installing Unleashed (via Cyber Controller → qFlipper)
+1. In **Device > Dashboard**, use **Scan Ports** if the Flipper isn't listed. If you're already connected over serial, select its row and click **Disconnect**.
+2. Open **Device > Firmware** and choose the Flipper in **Target Port**. Cyber Controller frees that port for the update. It doesn't send a firmware image down the serial terminal.
+3. Type **Unleashed** in **Search firmware**. If it's under **Not available from this workspace**, check the reason beside the name. A missing command-line tool won't be fixed by changing the cable.
+4. Open **No build chosen** and compare the names with the [DarkFlippers release](https://github.com/DarkFlippers/unleashed-firmware/releases). The profile looks for `.tgz` or `.tar.gz` packages. It excludes scripts and SDK archives. If you don't recognize the package, check what the release contains before proceeding.
+5. Click **Flash**. Read the overwrite prompt and confirm only if both the port and firmware are right. Leave the USB connection alone while **Flash output** changes.
 
-![Flashing connection diagram](../assets/connect-qflipper.png)
+## What came across?
 
-*Cyber Controller hands the firmware package to qFlipper, which installs it over USB-C.*
+When you see **Flashed**, check that the Flipper starts and reports the Unleashed version you intended. qFlipper's exit status can't prove what's running. Cyber Controller uses the core firmware from the archive. If the screen comes back but the SD apps or databases are missing, look in the log for a note about SD resources.
 
-Cyber Controller's role here is **package delivery, not chip flashing**: it resolves and downloads the
-correct Unleashed release, then hands the package to your locally installed **qFlipper**, which performs
-the install.
+Use **Install from file** in the graphical qFlipper app with the matching intact package to include those resources. Close Cyber Controller's serial connection first. **Restore internal storage** reads an earlier internal backup. It won't install a missing set of SD apps.
 
-1. **Install qFlipper first** (official desktop app). Cyber Controller's `qflipper` backend invokes it.
-2. Connect the Flipper Zero by **USB-C data cable**; ensure a microSD card is inserted.
-3. In Cyber Controller open the **Flash** tab → **Firmware Profile: `Flipper Zero — Unleashed`**.
-4. Cyber Controller resolves the latest release from
-   `https://api.github.com/repos/DarkFlippers/unleashed-firmware/releases/latest`, matching a
-   `.tgz` / `.tar.gz` / `.zip` asset, and **downloads the package**.
-5. Click **Install**. Cyber Controller launches/feeds **qFlipper**, which uses **"Install from file"** to
-   apply the downloaded package — qFlipper unpacks the bundle, transfers it to the Flipper, and the device
-   self-applies the update (the merged single package installs at the firmware origin; **qFlipper handles
-   all placement — there are no manual offsets** to set as there are for esptool boards). Expect roughly a
-   couple of minutes; the Flipper reboots into Unleashed.
-6. **Alternative paths (manual, outside Cyber Controller):** the official **web updater** at
-   web.unleashedflip.com (Chromium/WebSerial), or manual SD-card update — extract the `.tgz` and place the
-   `f7-update-<version>` folder into an `update/` folder at the SD root, then apply on-device. Use these if
-   qFlipper is unavailable. *Verify the current method names in §9 before relying on them.*
+Once the installer has finished, reconnect from **Device > Dashboard**. If you need to identify the board, check the screen for an unlock prompt first. **Identify** sends a command. With the Flipper recognized, open **Operate > Console**, choose its port and try **Battery / charge / voltage info**. Look for the reply in **Activity**. You can also follow the port under **Terminal**. Don't expect a Flipper reply to add a row under **Hunt > Targets**.
 
-## 6. Integrate into Cyber Controller
-- **Profile:** `flipper-unleashed` — **backend `qflipper`** (NOT esptool/serial), **protocol `flipper`**,
-  image model **merged single-package** (`app_offset 0x0`, but qFlipper abstracts placement), resolver
-  `github_release` against `DarkFlippers/unleashed-firmware`. The board entry is fixed to the **Flipper
-  Zero / STM32WB55 (1 MB flash)** and the chip maps to `flipper`.
-- **No suicide / Dead Man's Switch:** this profile sets `supports_suicide: false` — unlike the Marauder
-  profile, Cyber Controller will not offer a self-destruct/erase action here.
-- **Control:** because installs go through qFlipper, day-to-day control is via the Flipper's own on-device
-  UI and SD-card apps. Cyber Controller's job for this profile is **resolve + download + hand to qFlipper**
-  (and surface release info), rather than driving a live serial command palette the way it does for the
-  ESP32 firmwares.
-- **Update flow:** re-run the Flash tab to fetch a newer Unleashed release; Cyber Controller pulls the new
-  package and qFlipper re-applies it.
-- **Backup first:** before changing firmware, use **qFlipper's full backup** to dump the device's keys/
-  settings so you can restore (Flipper backups are handled by qFlipper, not by a Cyber Controller chip
-  dump).
+## If the Flipper disappears
 
-## 7. Usage (end-to-end)
-1. **Boot Unleashed:** after install the Flipper reboots; the main menu now exposes Unleashed's extra
-   Sub-GHz options, apps, and settings.
-2. **Sub-GHz (authorized only):** *Sub-GHz → Read / Read Raw* to capture, *Saved* to replay against gear
-   **you own or are authorized to test**. The frequency analyzer and extended protocols are Unleashed
-   additions.
-3. **Region / frequency unlock:** extended TX ranges live under the **"Dangerous Settings"** /
-   region-config area. Enabling them removes stock limits — see §2; this is your legal responsibility and
-   can damage hardware off-band.
-4. **NFC / RFID / iButton / IR:** use the respective menus for read/emulate of credentials you control;
-   Unleashed adds parsers and saved-file handling.
-5. **BadUSB & apps:** load `.txt` BadUSB scripts (now with keyboard-layout support) and community apps
-   from the SD card / Apps catalog.
-6. **External module:** attach a CC1101/NRF24 GPIO module and select it in Sub-GHz settings for extended
-   range (lawful use only).
+- If the Flipper charges but never shows up, try another data cable or a direct USB port. Check USB permissions on Linux. If the operating system can't see it, a refresh in Cyber Controller won't help.
+- If **Flash output** says **Nothing was written**, use the last error to distinguish a missing download from a missing installer. Check the archive name before retrying.
+- If the app says **Write may have happened**, check the device before repeating the update. Wait for any running tool to finish. For a Flipper stuck in recovery, use Flipper Devices' repair guidance. **Wipe MCU flash** removes the firmware. It won't fix a missing SD file.
 
-## 8. Troubleshooting
-- **qFlipper not found / install does nothing:** install the official qFlipper desktop app and ensure
-  Cyber Controller can locate it — the `qflipper` backend requires it locally.
-- **Device not detected:** use a **data** USB-C cable (not charge-only); try another port; on Linux add to
-  `dialout` and replug. Close any other app (qFlipper, web updater, serial monitor) holding the device.
-- **"Install from file" fails / package error:** re-download the release in the Flash tab (corrupt/partial
-  `.tgz`); confirm a working **FAT32 microSD** is inserted — the update flow needs it.
-- **Stuck in recovery / DFU:** use **qFlipper → Repair** to recover, then re-run the Unleashed install.
-- **Bricked feel / boot loop:** restore the **qFlipper backup**, or reinstall a known-good Unleashed (or
-  official) release via qFlipper.
-- **Sub-GHz won't transmit on a frequency:** that band may still be region-locked, or it's outside the
-  CC1101's tuned range — re-check region/Dangerous Settings, and re-read §2 (legality + hardware-damage
-  risk). *Verify exact menu paths against current docs (§9).*
-- **Region unlock concerns:** if unsure whether a frequency is legal where you are, **do not transmit** —
-  verify local RF regulations first.
+An extra frequency in a menu doesn't grant permission to transmit there. Out-of-band operation can damage the radio. Keep replay and card emulation to equipment you own or have explicit permission to test. Follow the **CONTROLLED-LAB-ONLY WARNING** and local radio rules.
 
-## 9. Sources
-- Upstream firmware: <https://github.com/DarkFlippers/unleashed-firmware> (README, features, releases — GPL-3.0).
-- Web updater / dev builds: web.unleashedflip.com, dev.unleashedflip.com (verify current URLs upstream).
-- Install tool: <https://github.com/flipperdevices/qFlipper> (qFlipper "Install from file", backup, repair).
-- Flipper Zero hardware specs: <https://docs.flipper.net/zero/development/hardware/tech-specs> (STM32WB55, CC1101 315/433/868/915 MHz, ST25R3916 NFC, 125 kHz RFID, IR, iButton/1-Wire, 13 GPIO, BLE 5.4).
-- Firmware update basics: <https://docs.flipper.net/zero/basics/firmware-update>.
-- Cyber Controller profile: `src/config/profiles/flipper_unleashed.json` (backend `qflipper`, protocol `flipper`, board STM32WB55, merged single-package resolver, `supports_suicide: false`).
-- Purchasing: official store (flipper.net / shop.flipperzero.one), resellers page (flipper.net/pages/resellers), Lab401, Micro Center — **verify current price and seller authenticity at purchase time**.
+Unleashed and qFlipper use GPL-3.0.
+
+[Unleashed by DarkFlippers](https://github.com/DarkFlippers/unleashed-firmware) | [flipper_unleashed.json](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/flipper_unleashed.json)
