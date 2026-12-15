@@ -1,141 +1,54 @@
-# Bruce — Complete Hardware Guide
+# Bruce on a handheld or an ESP32 board
 
-> **Firmware:** Bruce · **Upstream:** [BruceDevices/firmware](https://github.com/BruceDevices/firmware) (formerly [pr3y/Bruce](https://github.com/pr3y/Bruce), AGPL-3.0)
-> **Chips:** ESP32, ESP32-S3, ESP32-C5, ESP32-C6 · **Cyber Controller profile:** `bruce` (esptool backend, merged single-bin flashed @ `0x0`, no suicide)
-> **This guide:** purchase → build → flash → integrate into Cyber Controller → use → troubleshoot.
+BruceDevices, Pr3y and contributors maintain Bruce. It puts tools for working with hardware and radio devices on a handheld. A Cardputer gives you a keyboard and screen. On the bench you can also use Cyber Controller to read the board's replies over USB. If Bruce is already running, skip the install and try the shell check below.
 
-## 1. Overview
-Bruce is a "predatory"/multi-tool ESP32 pentest firmware built for red-team work — it bundles most offensive
-radios into one menu-driven device UI: **WiFi** (scan, AP, deauth, beacon/probe spam, evil portal, wardrive),
-**BLE** (scan, spam, HID keyboard, BadBLE Ducky), **RF / SubGHz 433 MHz** (scan, spectrum, replay, jam — via
-a CC1101 module), **IR** (TV-B-Gone, capture/replay), **RFID/NFC** (read/clone/emulate — via a PN532),
-**BadUSB** (Ducky HID from LittleFS or SD), **FM radio**, **NRF24** (jammer/Mousejack), plus iButton, GPS, and
-a small JavaScript interpreter for scripts. Unlike serial-CLI firmwares, Bruce is primarily driven from the
-device's own screen + buttons/keyboard. Cyber Controller flashes the correct per-board image, opens a serial
-session through the **Devices** tab, and folds Bruce's output into the shared target pool for cross-device work.
+## Read the model number, then check the parts
 
-## 2. Legal & Safety
-**Authorized testing only.** WiFi deauth/beacon spam, BLE spam, SubGHz replay/jam, NRF24 jamming, and IR/FM
-transmit are **illegal against devices, networks, vehicles, or people you do not own or have written
-permission to test** in most jurisdictions (US: CFAA/FCC Part 15; EU and others similar). RF/SubGHz replay of
-garage/gate/car remotes and FM/traffic-announcement hijack are specifically regulated. Cyber Controller flags
-these as dangerous and (unless you disable warnings) confirms before sending. Passive scanning/sniffing may
-still be regulated where you live — check local law. Use only on lab gear or under an explicit engagement scope.
+Start with what you want to use on the bench. For example, if you need a display and buttons, a board with both fitted saves you the work of matching a separate screen and its pin assignments to a build.
 
-## 3. Hardware & Purchasing
-Bruce ships pre-compiled images for **49+ board variants**; the profile exposes the common ones. Pick by how
-you'll use it — note that **SubGHz/RF, NFC, and some IR features need an external module** (built into a few
-boards, add-on on the rest):
+The Bruce profile makes these distinctions.
 
-| Tier | Board (chip) | Why | Where to buy (search terms) |
-|------|--------------|-----|------------------------------|
-| Best all-in-one | **LilyGo T-Embed CC1101** (ESP32-S3, 16MB) | CC1101 **built in** → SubGHz out of the box; encoder UI, battery | **LilyGo** store / AliExpress: "LilyGo T-Embed CC1101" |
-| Pocket keyboard | **M5Cardputer** (ESP32-S3, 8MB) | Full keyboard + screen, the flagship Bruce device for BadUSB/scripts | **M5Stack** store / Amazon: "M5Cardputer" |
-| Tiny EDC | **M5StickC Plus2** (ESP32, 4MB) | Cheap, pocketable, huge community; add modules via Grove | **M5Stack** store / Amazon: "M5StickC Plus2" |
-| Big-screen handheld | **LilyGo T-Deck / T-Deck Plus** (ESP32-S3, 16MB) | QWERTY + trackball + large display | **LilyGo** store: "LilyGo T-Deck" |
-| Stealth dongle | **LilyGo T-Dongle-S3** (ESP32-S3, 16MB) | USB-stick form factor, good for BadUSB | **LilyGo** store: "LilyGo T-Dongle-S3" |
-| Cheap + screen | **CYD "Cheap Yellow Display" CYD-2432S028** (ESP32, 4MB, ILI9341) | ~US$10–15 starter; touch UI | AliExpress/Amazon: "ESP32-2432S028R CYD 2.8" |
-| M5 Core family | **M5Core2 / CoreS3 / Core Basic** | Larger screen, stackable M5 modules | **M5Stack** store: "M5Core2", "M5CoreS3" |
-| Bare / serial | Any **ESP32-WROOM DevKit** (ESP32, 4MB) | Cheapest; no screen → operate features that don't need UI | AliExpress/Amazon: "ESP32 DevKit V1" |
-| Newer radios | **ESP32-C5 / ESP32-C6 DevKitC** | C5 adds 5 GHz; C6 newer Wi-Fi 6 silicon | Espressif/Waveshare: "ESP32-C5-DevKitC-1", "ESP32-C6-DevKitC-1" |
+- The **M5StickC Plus2** entry uses a classic ESP32. The **M5Cardputer** entry uses an ESP32-S3. Match the whole product name on the case, especially any suffix. An S3 label alone won't distinguish different keyboards.
+- The **CYD-2432S028** entry uses an ILI9341 display. Check the number on the back and the screen controller before buying. Photos of similar yellow boards often look identical.
+- The profile lists the LilyGo T-Deck, T-Dongle-S3 and T-Embed CC1101 separately. It specifically names a CC1101 on the T-Embed variant. Ask for the exact edition if the listing just says T-Embed.
+- For generic ESP32, C5 and C6 boards, check the current Bruce release for a build for that board first. The generic entry can't confirm how a particular manufacturer wired its screen.
 
-**External modules (the part most people miss):**
-- **CC1101** (433/315/868/915 MHz) → required for **all SubGHz/RF**. Built into T-Embed CC1101 and the "RF
-  Reaper" build; an add-on (SPI wiring) on Cardputer/StickC/CYD.
-- **PN532** (or PN532Killer) → required for **13.56 MHz NFC + 125 kHz RFID** read/clone/emulate.
-- **NRF24L01** → for the **jammer / Mousejack / 2.4 GHz spectrum** features.
-- **IR LED + receiver** → many boards have a weak built-in IR LED; an external high-power LED greatly extends range.
-- Get modules from AliExpress/Amazon: "CC1101 433MHz module", "PN532 NFC module", "NRF24L01+PA+LNA".
+### Does the menu mean the part is fitted?
 
-**Accessories:** a quality **USB-C/micro-USB data cable** (not charge-only), a **microSD** (FAT32) for BadUSB
-payloads / RF & NFC dumps / captures, and an optional **GPS module** (NMEA) for wardriving. Buy preloaded/
-known-good hardware from resellers like **M5Shark** if you'd rather not flash yourself. **Avoid** clone ESP32s
-with the wrong flash size — verify 4 MB+ (S3 boards are 8–16 MB).
+No. A CC1101 handles sub-GHz radio. A PN532 is a separate NFC controller. An infrared receiver can't replace an IR emitter, and an nRF24 module isn't interchangeable with a CC1101. Check the parts list against the board in your hand. A card slot and a microSD card are separate purchases on some kits.
 
-## 4. Building / Assembly
-- **Pre-built boards (M5 Cardputer/StickC/Core, LilyGo T-Embed/T-Deck/T-Dongle, CYD):** no assembly — just a
-  data cable. The T-Embed CC1101 is the only one with SubGHz ready to go.
-- **Adding modules (DIY):** wire CC1101 / PN532 / NRF24 to the board's SPI/I²C pins per the upstream wiki's
-  wiring diagrams ([§9](#9-sources)); on M5StickC use a Grove/HAT breakout. Pin maps differ per board — *verify:
-  exact pinout for your board on wiki.bruce.computer before soldering.*
-- **Drivers:** install the USB-serial driver for your board's chip — **CP210x** (M5Stack, most DevKits),
-  **CH340** (cheap clones/CYD variants), or native USB (S3/C5/C6, no driver). Without it, no COM port appears.
-- **Per-board gotchas:** CYD comes in display variants — Bruce ships a **`LITE_VERSION`** of the CYD build for
-  launcher compatibility, and the screen stays blank if you flash the wrong variant. Cardputer vs Cardputer
-  ADV are different builds. ESP32-C5/C6 are newer ports — *verify current C6 board builds exist for your exact
-  board in the latest release ([§9](#9-sources)).*
+For an external module, compare its supply and logic levels with the manufacturer's pinout. Power off before changing wiring. Check the selected bus and any shared pins, especially if an SD card or screen already uses SPI. Fit the correct antenna before supplying power to radio hardware. Get the basic board working before adding optional parts.
 
-## 5. Flashing & First Run (via Cyber Controller)
+## Install the standalone build
 
-![Flashing connection diagram](../assets/connect-esptool-usb.png)
+Save the current configuration and any files you care about. Keep a private copy of the card. Cyber Controller won't make that backup for you. Use a trusted firmware release and a computer you control. BadUSB functions can make a connected board act like a keyboard.
 
-*How to connect the board to flash it via Cyber Controller (native-USB ESP32).*
+1. Open **Device > Dashboard**. Connect a USB data cable and click **Scan Ports**. Note the new port in **Devices**. If the port is open in an idle session, click **Disconnect**. Close any other serial monitor.
+2. In **Device > Firmware**, click the board's row under **Target Port**. Search for **Bruce** and open **No build chosen**. Give the list a moment to fetch the release.
+3. Check both parts of the choice. Match the board name, then look for **[LAUNCHER loader]**. For standalone Bruce, choose the matching build without that suffix. A launcher and a standalone image can name the same board.
+4. Click **Flash**. Confirm only if the firmware and port in the question are right. A write can replace the previous installation. Keep the board connected until you have a final result under **Flash output**.
+5. If the page asks you to choose a build again, it has narrowed the choices to the chip that answered. Check the model and loader suffix again. Don't take the closest match if the right build is missing.
 
-1. Connect the board by USB; open Cyber Controller → **Flash** tab.
-2. **Port:** pick the board's COM/tty (click *Refresh* if missing → driver issue).
-3. **Firmware Profile:** `Bruce`.
-4. **Board / variant:** choose your exact board (e.g. *M5Cardputer*, *T-Embed CC1101*, *CYD-2432S028*,
-   *M5StickC Plus2*). Cyber Controller resolves the matching `Bruce-<env>.bin` asset from the latest GitHub
-   release and derives the chip family from the env name. If two assets match, prefer the **standalone** build
-   over any labelled **`[LAUNCHER loader]`** (those are multi-boot loader images, not the full firmware).
-5. Click **Flash**. Bruce is a **merged single-bin** written at offset **`0x0`** (no separate bootloader/
-   partition files), so flashing is one write. First boot shows the Bruce menu on screen (radios across the
-   top, categories down the list) or a serial banner on screenless boards.
+## Read a reply from Bruce
 
-*If "Failed to connect":* put the board in download mode first — **Cardputer:** hold **G0** while powering on,
-then release; **StickC Plus2:** hold the **center (M5) button** and tap **RST**; **T-Embed CC1101:** hold the
-**encoder center** and tap **RST** (button is beside the ESP32-S3 chip). Generic DevKits: hold **BOOT** during
-connect.
+Once the board starts, look for a readable Bruce menu on models with a screen. Check that the buttons or keyboard work before you connect accessories. A loader menu instead of Bruce is a reason to review the filename you chose.
 
-## 6. Integrate into Cyber Controller
-- **Profile:** `bruce` (esptool backend). **Merged single-bin:** one `Bruce-<env>.bin` at `app_offset 0x0`,
-  `support_files: null` — there is no multi-file offset map (this is the key difference from Marauder).
-- **Resolver:** `github_release` against `BruceDevices/firmware` *releases/latest*; assets match
-  `^Bruce-(LAUNCHER_)?(.+)\.bin$` and the chip is mapped from the env-name fragment (e.g. `cardputer`/`-s3` →
-  esp32s3, `-c5` → esp32c5, `-c6` → esp32c6). Default variant strategy is **prefer-non-launcher**.
-- **Control:** open the **Devices** tab → select the port → set **Firmware = Bruce** (Pro mode; Simple mode
-  auto-uses it) → **Connect** at **115200** baud. The protocol-aware `bruce` parser reads device output, the
-  persistent terminal colorizes per device, and discovered APs/clients/targets populate the **Targets** pool.
-- **Cross-Comm:** scans feed `target.added` events; auto-routing rules can fire a follow-up command on another
-  connected device (e.g. a Marauder).
-- **No suicide:** this profile is **`supports_suicide: false`** — there is no self-erase/Dead Man's Switch
-  destruct for Bruce (unlike Marauder). Use **Erase Flash** in the Flash tab if you need to wipe it.
-- **Backup first:** use **Backup** in the Flash tab to dump current flash before overwriting.
+Return to **Device > Dashboard**. If the USB port changed, click **Scan Ports**. Select the board, click **Connect** and expand **Serial Terminal**. If an erase question appears, leave it unanswered.
 
-## 7. Usage (end-to-end)
-Bruce is **menu-driven on the device** — Cyber Controller handles flashing, the serial terminal, logging, and
-cross-device coordination, while you drive the radios from the on-screen menu (D-pad/encoder/keyboard).
-1. **Navigate:** from the home menu pick a category — **WiFi**, **BLE**, **RF**, **RFID**, **IR**, **FM**,
-   **Others** (NRF24/iButton/GPS), or **Scripts** (JS).
-2. **WiFi:** *Scan* APs → they appear in Cyber Controller **Targets**; choose *Evil Portal*, *Beacon Spam*, or
-   *Deauth* against an **authorized** target. With SD inserted, captures/handshakes are logged.
-3. **RF / SubGHz:** (needs CC1101) *Scan/Read* a 433 MHz signal → *Save* → *Replay/Transmit* only on gear you own.
-4. **NFC/RFID:** (needs PN532) *Read* a tag → *Save/Clone* → *Emulate* (Chameleon-style).
-5. **BadUSB:** put a Ducky script on SD/LittleFS → run it on a connected host (authorized).
-6. **IR / FM:** TV-B-Gone, capture/replay IR, or FM broadcast/spectrum.
-7. **Stop / disconnect:** exit the running mode on-device; **Disconnect** in Cyber Controller to free the port.
+Open **Operate > Console** and select the same port in **Device**. When **Commands** shows Bruce, choose **Show the shell command help** (`help`). A reply beginning with the Bruce version in **Activity** tells you considerably more than a lit screen. The serial command list doesn't mirror every on-device menu.
 
-## 8. Troubleshooting
-- **No COM port:** install CP210x/CH340 driver; try another (data) cable; on Linux run
-  `sudo setfacl -m u::rw /dev/ttyACM0` (or add your user to `dialout`) and replug.
-- **Flash fails / "Failed to connect":** enter download mode for your board (see [§5](#5-flashing--first-run-via-cyber-controller)),
-  lower the flash baud in Settings, and close any serial monitor holding the port.
-- **Blank screen after flash:** wrong board variant (esp. CYD display variants / Cardputer vs ADV) — re-flash
-  selecting the exact board; for CYD try the `LITE_VERSION` build.
-- **SubGHz/NFC menu present but "no module"/nothing happens:** the CC1101 / PN532 isn't wired or detected —
-  recheck SPI/I²C pins against the wiki pinout; confirm the board actually has the module (only T-Embed CC1101
-  / RF Reaper ship CC1101 built in).
-- **Boot-loops / brick:** **Erase Flash** then re-flash; verify the board is genuinely 4 MB+ (S3 8–16 MB).
-- **Verify failed:** re-run flash with verify on; a bad cable or clone flash chip is the usual cause.
-- **C5/C6 board not listed or won't boot:** these are newer ports — *verify a current release asset exists for
-  your exact board ([§9](#9-sources));* pick the closest matching env.
+**CONTROLLED-LAB-ONLY WARNING** applies to offensive functions. **Replay a saved SubGHz capture** transmits a signal again. Deauth can disconnect clients and beacon spam can disrupt other users. Use only an authorized lab, observe regional limits and keep real keys and captures private.
 
-## 9. Sources
-- Upstream: <https://github.com/BruceDevices/firmware> (README, releases, wiki) — formerly <https://github.com/pr3y/Bruce>.
-- Docs/wiki: <https://wiki.bruce.computer/> (How-to-Install, wiring diagrams, features) and the GitHub
-  [Installing wiki](https://github.com/BruceDevices/firmware/wiki/Installing).
-- Web flasher (alternative to Cyber Controller): <https://bruce.computer/flasher>; M5 devices also via **M5Burner**/**M5Launcher** (search "Bruce").
-- Cyber Controller profile: `src/config/profiles/bruce.json` (boards, chips, merged `0x0` image, resolver/regex).
-- Hardware: M5Stack (Cardputer, StickC Plus2, Core2/CoreS3), LilyGo (T-Embed CC1101, T-Deck, T-Dongle-S3), CYD
-  (ESP32-2432S028), Espressif/Waveshare (C5/C6 DevKitC); modules CC1101 / PN532 / NRF24L01 from AliExpress/Amazon.
-- Verify current board availability, release assets, prices, and module pinouts at purchase/flash time; vendor links and builds change.
+## If you're stuck
+
+**The computer only charges the board.** Try a known data cable directly on the computer. Check the USB bridge marking. CP210x and CH340 use different drivers, from Silicon Labs and WCH respectively. On Linux check the port's group permissions, often `dialout`. If the port is visible but busy, find the program that opened it before changing drivers.
+
+**Failed to connect.** After **Nothing was written**, check **Download mode help**. Where the board uses BOOT and EN, hold BOOT, tap EN and release BOOT when the tool connects. Handheld buttons vary, so use the maker's boot instructions for that revision.
+
+**A blank display or repeated restart.** Check serial output first. Compare the selected build, panel type and actual flash capacity. If startup fails only with a module fitted, power down and recheck the pin assignments and supply. Don't erase a working installation to diagnose a missing peripheral.
+
+**A write didn't verify.** Keep the last lines. If the state is uncertain, check the device before another attempt. A shorter cable and a lower **Settings > Flash Defaults > Flash baud** can help an unreliable transfer. For garbled text after boot, check **Serial Defaults** instead. The profile lists 115200 for serial use.
+
+Bruce uses AGPL-3.0.
+
+[Bruce firmware](https://github.com/BruceDevices/firmware) | [bruce.json](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/bruce.json)

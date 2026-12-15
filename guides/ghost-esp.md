@@ -1,135 +1,45 @@
-# GhostESP — Complete Hardware Guide
+# GhostESP with or without a screen
 
-> **Firmware:** GhostESP · **Upstream:** [GhostESP-Revival/GhostESP](https://github.com/GhostESP-Revival/GhostESP) (GPL-3.0, canonical — the older [Spooks4576/Ghost_ESP](https://github.com/Spooks4576/Ghost_ESP) is deprecated)
-> **Chips:** ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-C6 · **Cyber Controller profile:** `ghost-esp` (esptool backend, **merged single-bin @ `0x0`**, not suicide-capable)
-> **This guide:** purchase → build → flash → integrate into Cyber Controller → use → troubleshoot.
+GhostESP-Revival maintains GhostESP. It runs on ESP32 boards and can report device information and wireless observations over serial. Cyber Controller uses the GhostESP-Revival release, so start there if you have an old bookmark for Ghost_ESP.
 
-## 1. Overview
-GhostESP is a lightweight, ESP-IDF-based WiFi/BLE scan-monitor-deauth firmware for ESP32-family boards. It
-performs WiFi AP/STA scanning, packet sniffing, deauth/disassoc and CSA attacks, beacon spam, Karma,
-handshake/PMKID capture, evil-portal, and wardriving, plus BLE scanning/spam and detection (AirTag, Flipper,
-skimmer, drone). On capable boards it also exposes NFC (PN532), IR learn/replay, SubGHz (CC1101), and
-802.15.4/Zigbee (C5/C6) — feature availability varies by chip and board. It has an on-device UI on display
-boards and a serial CLI everywhere, plus an official web flasher and companion app. Cyber Controller flashes
-it (per-board merged `.bin`), drives its serial command set, and feeds its scan output into the shared target
-pool for cross-device coordination.
+A screen is convenient in the field, but you can check the chip and read replies from a development board with just a USB cable. If you already have a working install, try **Check the first boot** before deciding to replace it.
 
-## 2. Legal & Safety
-**Authorized testing only.** Deauth/disassoc, CSA, EAPOL-logoff, beacon spam, Karma, and evil-portal all
-transmit on the 2.4 GHz band and are **illegal against networks/people you do not own or have written
-permission to test** in most jurisdictions (US: CFAA/FCC; EU and others similar). GhostESP is published for
-educational/ethical research only. Use it solely on your own lab gear or under an explicit engagement scope.
-Cyber Controller labels these as dangerous commands and (unless you disable warnings) confirms before sending.
-Passive scanning/sniffing and SubGHz/NFC/IR features may still be regulated where you live — check local law.
+## What to order
 
-## 3. Hardware & Purchasing
-GhostESP runs on a wide board matrix (45+ tested boards upstream). Pick by display vs. no-display and by which
-radios you need; Cyber Controller resolves the matching per-board merged `.bin` from the latest release.
+For a board that stays on the bench, compare the exact development board and flash capacity with the release notes. The profile lists a generic 4 MB ESP32, an 8 MB ESP32-S3 DevKitC-1 and 4 MB C5 and C6 DevKitC-1 boards. Check the module marking against the seller's description. Flash and PSRAM are different kinds of memory.
 
-| Tier | Board(s) | Display | Why | Where to buy (search terms) |
-|------|----------|---------|-----|------------------------------|
-| Purpose-built | **GhostBoard** (Rabbit-Labs) | yes | Designed for GhostESP, on-device UI | **Lab401**: "GhostBoard"; "Rabbit-Labs GhostBoard" |
-| Cheap + screen | **CYD "Cheap Yellow Display" ESP32-2432S028R** (2.8" ILI9341) | yes | ~US$10–15, great starter | AliExpress/Amazon: "ESP32-2432S028R CYD 2.8" |
-| Pocket + keyboard | **M5Cardputer / Cardputer ADV** (ESP32-S3) | yes | Tiny, built-in screen + keyboard | **M5Stack** store / Amazon: "M5Cardputer" |
-| LilyGo | **T-Deck, T-Display-S3 (Touch), T-Embed CC1101, S3TWatch, T-Dongle-S3/C5** | mostly yes | Adds SubGHz/IR on some models | **LilyGo** store / AliExpress: "LilyGo T-Deck", "LilyGo T-Display S3" |
-| Marauder-style | **Marauder v4 / v6 / v8, JCMK DevBoard Pro** | varies | Existing Marauder hardware | **Tindie**: "justcallmekoko Marauder" |
-| Bare / no screen | **ESP32-S3-DevKitC-1**, ESP32-WROOM DevKitC, generic ESP32 | no | Cheapest, serial-only via Cyber Controller | Mouser/DigiKey/AliExpress: "ESP32-S3-DevKitC-1" |
-| Dual-band / 802.15.4 | **ESP32-C5-DevKitC-1** (5 GHz), **ESP32-C6-DevKitC-1** (Zigbee/Thread), Pancake C5, NM-CYD-C5 | varies | Adds 5 GHz / 802.15.4 | Espressif resellers: "ESP32-C5-DevKitC-1", "ESP32-C6-DevKitC-1" |
+For a handheld, look for the **Cardputer** or **Cardputer ADV** marking. Both profile entries have an ESP32-S3 with an ST7789 screen. Neither the chip nor the screen name distinguishes the keyboard layouts. The profile also lists a 2.8-inch CYD with an ILI9341. A 2.4-inch panel needs its own matching build. Don't buy a StickC on the assumption that a Cardputer file will work.
 
-**Display vs. no-display:** display boards (CYD 2.8", Cardputer, T-Display-S3, GhostBoard) give a standalone
-on-device menu; no-display DevKits are driven entirely over serial by Cyber Controller. **Compatibility
-caveat:** the CYD **2.8" (ESP32-2432S028R)** is supported, but the **2.4" `2432S024` variant is not
-compatible** — buy the 2.8". S2 boards have **no Bluetooth hardware** (WiFi-only). C5 adds 5 GHz; C5/C6 add
-802.15.4/Zigbee.
+An SD card is optional for the checks here. If you need file storage or a GPS fix, check the socket, receiver and build support before ordering extras. An NFC reader, infrared hardware and sub-GHz radio are separate from the ESP32's built-in radio. Check the exact chip for Bluetooth and Zigbee support too. For example, an ESP32-S2 has no Bluetooth hardware.
 
-**Accessories:** a quality **USB-C/micro-USB data cable** (not charge-only), optional **microSD** (FAT32) for
-PCAP/log/evil-portal capture, optional **GPS module** (NMEA) for wardriving, and an external antenna where the
-board exposes a u.FL connector. **Avoid** ESP32 clones with the wrong flash size — verify **4 MB+** (S3
-DevKitC variant expects 8 MB; see §6).
+## Install from the release list
 
-## 4. Building / Assembly
-- **Pre-built boards (GhostBoard, CYD, M5, LilyGo, Marauder):** no assembly — just a data cable.
-- **DevKit-only (no screen):** nothing to wire; operate over serial via Cyber Controller. A DIY SPI display is
-  possible but most users buy a CYD instead.
-- **Drivers:** install the USB-serial driver for your board's chip — **CP210x** (most DevKits/official),
-  **CH340/CH34x** (cheap clones), or native USB-CDC (S2/S3/C3/C6). Without it, no COM port appears.
-- **Per-board gotchas:** confirm the exact CYD revision (2.8" `2432S028R`, not the 2.4" `2432S024`) or the
-  screen stays blank/wrong. Boards with extra radios (T-Embed CC1101, T-Dongle-C5) only expose those features
-  with the matching firmware variant. S2 = WiFi only (no BLE).
+Keep a copy of your settings and card contents somewhere private. Fit any required antenna before power. Use a USB data cable and, if your board has separate USB sockets, identify the programming connector in its documentation.
 
-## 5. Flashing & First Run (via Cyber Controller)
+1. Open **Device > Dashboard** and click **Scan Ports**. Find the board in **Devices**. Leave it free for flashing. If you have an idle connection, click **Disconnect**. Close a browser flasher or serial monitor that holds the port.
+2. Under **Device > Firmware**, select that **Target Port**. Set **All categories**, search for **GhostESP** and open **No build chosen**.
+3. Read the whole build label. In the release examples recorded by the profile, the standard Cardputer archive includes `ESP32-S3-Cardputer` and the ADV archive says `CardputerADV`. Check the current release before relying on an old filename. Cyber Controller handles the archive for this profile.
+4. Click **Flash**. Review the port and firmware in the overwrite question. Keep the board connected once you accept. Follow **Flash output** through the final message.
+5. If you see **Choose the build for your board, then press Flash**, the picker now contains the builds for the reported chip. Recheck the board name. If the release doesn't cover it, stop here.
 
-![Flashing connection diagram](../assets/connect-esptool-usb.png)
+## Check the first boot
 
-*How to connect the board to flash it via Cyber Controller (native-USB ESP32).*
+On a display board, look for readable text and check that the controls respond. On a headless board, go straight to **Device > Dashboard**. Scan again after a reset if necessary. Native USB can return under another port name. Select it, click **Connect** and expand **Serial Terminal**.
 
-1. Connect the board by USB; open Cyber Controller → **Flash** tab.
-2. **Port:** pick the board's COM/tty (click *Refresh* if missing → driver issue).
-3. **Firmware Profile:** `GhostESP`.
-4. **Board / variant:** choose your exact board (e.g. *CYD 2432S028R*, *M5Cardputer*, *ESP32-S3-DevKitC-1*,
-   *ESP32-C5-DevKitC-1*, *ESP32 Generic*). The resolver matches the board name fragment to the right release
-   asset; a wrong pick on a display board leaves the screen blank.
-5. Click **Flash**. Cyber Controller auto-detects the chip, fetches the latest GitHub release, extracts the
-   per-board **`merged.bin`**, and writes it as a **single image at offset `0x0`** (no separate
-   bootloader/partition files — the merge model bakes those in, so there is no per-chip offset juggling).
-   First boot shows the GhostESP UI (on screen boards) or prints a banner on the serial terminal at
-   **115200 baud**.
+Open **Operate > Console**. Choose the port under **Device** and check that **Commands** shows GhostESP. Use **Device / chip info** (`chipinfo`) and look for the board's reply in **Activity**. For fitted accessories, **SD card info** and **GPS status** let you check them separately. A GPS receiver can answer before it has a position fix.
 
-> If `esptool` can't sync, hold **BOOT**, plug in USB, then release (or hold **BOOT**, tap **RESET**, keep
-> **BOOT** 1–2 s, release) and re-flash. See §8.
+During permitted lab work, **Hunt > Targets** shows the source port on reports from connected boards. Keep identifiers and location data private. **CONTROLLED-LAB-ONLY WARNING** applies to offensive commands. Deauth can disconnect clients. **Evil Portal** can collect whatever visitors type. Never use real credentials and work only in a controlled environment with explicit permission.
 
-## 6. Integrate into Cyber Controller
-- **Profile:** `ghost-esp` (esptool backend, `image_model: merged-single-bin`, `app_offset: 0x0`,
-  `flash_mode: dio`, `flash_freq: 80m`). Flash sizes: **4 MB** for generic ESP32 / C5 / C6 / CYD, **8 MB** for
-  the S3-DevKitC variant. The release resolver pulls the matching `merged.bin` per board by name fragment
-  (e.g. `esp32-s3-devkitc-1`, `cardputer`, `cyd-2432s028`, `esp32-c5-devkitc-1`, `lilygo-t-display-s3`).
-- **Control:** open the **Devices** tab → select the port → set **Firmware = GhostESP** (Pro mode; Simple
-  mode auto-uses it) → **Connect** at 115200. The protocol-aware **`ghost_esp` parser** understands GhostESP
-  output, so APs/clients/BLE devices populate the **Targets** pool and the persistent terminal colorizes per
-  device.
-- **Command set:** the per-firmware palette offers GhostESP commands (`scanap`, `scansta`, `blescan`,
-  `attack -d`, `beaconspam`, `capture`, `startportal`, `startwd`, `stop`, etc.). Dangerous verbs are confirmed
-  first.
-- **Cross-Comm:** a scan on the GhostESP feeds `target.added` events; auto-routing rules can fire a command on
-  another connected device. **Note:** this profile is **not suicide-capable** (`supports_suicide: false`) —
-  there is no self-erase build; use the Flash tab's **Erase Flash** to wipe.
-- **Backup first:** use **Backup** in the Flash tab to dump the current flash before overwriting.
+## If the board goes quiet
 
-## 7. Usage (end-to-end)
-1. **Scan:** Devices tab → `scanap` (add `-live` to channel-hop, `-stop` to halt) → watch APs appear in
-   **Targets**; `scansta` logs associated stations, `scanall` does both. `blescan` (with `-f` Flipper, `-a`
-   AirTag, `-g` GATT, etc.) populates BLE devices.
-2. **Select a target** in Targets → right-click → action (e.g. deauth) — or select the AP and send `attack -d`
-   (deauth), `attack -c` (CSA), or `attack -e` (EAPOL-logoff) in the terminal (authorized targets only).
-   *Verify the exact list/select syntax for your build — see §9.*
-3. **Capture:** `capture -raw` / `-eapol` / `-probe` / `-wps` writes PCAP to microSD; `capture -stop` ends it.
-4. **Evil portal:** `startportal <path|default> <AP_SSID> [PSK]` serves a captive portal (lawful, authorized
-   only); keystroke logs land under `/mnt/ghostesp/evil_portal/`.
-5. **Wardrive:** pair a GPS module and run `startwd` to log WiFi+GPS to CSV (lawful, owner-authorized);
-   `wdstream` streams to the companion app.
-6. **Stop:** `stop` halts all attacks/scans/background tasks (`stopscan` stops just the AP scan); Disconnect to
-   free the port.
+**No port.** Test the cable on another data device. Check the bridge chip before installing a driver. CP210x uses Silicon Labs and CH34x uses WCH. A native USB board may need neither. On Linux check access to the serial device and its owning group. Reconnect an idle board after correcting the driver or permissions.
 
-## 8. Troubleshooting
-- **No COM port:** install CP210x/CH34x driver; try another (data) cable/port; on Linux add your user to
-  `dialout` and replug. S3/C3/C6 native-USB boards may need a re-plug to enumerate.
-- **Flash fails / "Failed to connect":** hold **BOOT** while plugging in (or **BOOT** + tap **RESET**), lower
-  the flash baud in Settings, and close any serial monitor / web flasher holding the port.
-- **Blank or wrong screen after flash:** wrong board variant — re-flash selecting the exact display board
-  (confirm CYD is the **2.8" 2432S028R**, not the unsupported 2.4" `2432S024`).
-- **Boot-loops / brick:** use **Erase Flash** then re-flash; verify the board is genuinely **4 MB+** (8 MB for
-  the S3-DevKitC variant). A bad cable or counterfeit flash chip is the usual cause.
-- **No BLE features:** ESP32-**S2** has no Bluetooth hardware — use an ESP32/S3/C3/C5/C6 board for BLE.
-- **Missing extra radios (NFC/IR/SubGHz/Zigbee):** these are board/chip-specific — confirm your hardware has
-  the module and that you flashed the matching variant.
-- **Web-flasher (fallback) issues:** if using the upstream flasher instead of Cyber Controller, use a
-  Chromium browser (WebSerial), clear cached site data or try a fresh session, and disable VPN/firewall that
-  may block it.
+**No answer before the write.** If the result says **Nothing was written**, compare **Download mode help** with the board's instructions. Where applicable, hold BOOT, tap RESET and release BOOT when the connection starts. If the transfer is unreliable, try a shorter cable and save a lower **Flash baud** under **Settings > Flash Defaults**.
 
-## 9. Sources
-- Upstream: <https://github.com/GhostESP-Revival/GhostESP> (README, releases, `merged.bin` assets) — canonical.
-- Docs: <https://docs.ghostesp.net/> (supported hardware, CLI reference, WiFi/BLE/evil-portal, installation).
-- Web flasher: <https://flasher.ghostesp.net/> and `ghostesp.net/flasher`; board list: `ghostesp.net/boards`.
-- Cyber Controller profile: `src/config/profiles/ghost_esp.json` (boards, chip map, merged-bin @ `0x0`, `ghost_esp` parser).
-- Hardware: GhostBoard (Lab401 / Rabbit-Labs), CYD `ESP32-2432S028R`, M5Stack (Cardputer), LilyGo (T-Deck / T-Display-S3), Espressif DevKitC (S3/C5/C6), Marauder hardware (Tindie).
-- Deprecated (do not use): <https://github.com/Spooks4576/Ghost_ESP>. Verify current board availability + prices and exact command syntax at use time; vendor links and CLI flags change.
+**Blank screen or a restart loop.** Check the startup text at the documented serial rate, usually 115200 for this profile. A verified write can still leave the wrong panel dark. Recheck the display variant, power and actual flash size before changing firmware again. The page has no separate erase switch. Don't erase the board just to test a display.
+
+**Archive or verification error.** Save the release and error message. A download failure and a failed write need different remedies. If the app says **Write may have happened**, wait for the tool to finish and check the board's version before retrying. A fresh download can't tell you what was written last time.
+
+GhostESP-Revival publishes GhostESP under GPL-3.0.
+
+[GhostESP](https://github.com/GhostESP-Revival/GhostESP) | [ghost_esp.json](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/ghost_esp.json)
