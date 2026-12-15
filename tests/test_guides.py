@@ -26,7 +26,7 @@ PROJECTS = json.loads(DATA.read_text(encoding="utf-8"))
 SLUGS = [p["slug"] for p in PROJECTS]
 GUIDE_SLUGS = sorted(p.stem for p in GUIDES.glob("*.md"))
 PDF_SLUGS = sorted(p.stem for p in PDF.glob("*.pdf"))
-REQUIRED_KEYS = ("slug", "name", "group", "backend", "profile")
+REQUIRED_KEYS = ("slug", "name", "group", "backend", "profile", "workspace")
 
 
 def test_projects_json_is_a_list_of_objects():
@@ -72,11 +72,35 @@ def test_readme_is_up_to_date():
     assert actual == expected, "README.md is stale. Run python tools/build_readme.py"
 
 
+@pytest.mark.parametrize("project", PROJECTS, ids=SLUGS)
+def test_guide_links_to_its_profile(project):
+    profile = project["profile"]
+    if profile.endswith(".json"):
+        guide = GUIDES / (project["slug"] + ".md")
+        assert f"/src/config/profiles/{profile})" in guide.read_text(encoding="utf-8")
+
+
+def test_local_document_links():
+    for page in [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md"), *GUIDES.glob("*.md")]:
+        text = page.read_text(encoding="utf-8")
+        for ref in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
+            if ref.startswith(("https://", "http://", "mailto:", "#")):
+                continue
+            target = page.parent / ref.split("#")[0]
+            assert target.is_file(), f"{page.name}: missing {ref}"
+
+
 @pytest.mark.parametrize("slug", GUIDE_SLUGS)
 def test_guide_has_title_and_sections(slug):
     text = (GUIDES / f"{slug}.md").read_text(encoding="utf-8")
     assert len(re.findall(r"(?m)^# \S", text)) == 1, f"{slug}: expected one title"
     assert re.search(r"(?m)^## \S", text), f"{slug}: missing section headings"
+
+
+@pytest.mark.parametrize("slug", GUIDE_SLUGS)
+def test_guide_cites_source(slug):
+    text = (GUIDES / f"{slug}.md").read_text(encoding="utf-8")
+    assert re.search(r"\[[^\]]+\]\(https://[^)\s]+\)", text), f"{slug}: missing source link"
 
 
 @pytest.mark.parametrize("slug", GUIDE_SLUGS)

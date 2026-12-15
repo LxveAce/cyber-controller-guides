@@ -11,7 +11,8 @@
     ],
     "repo": "MatthewKuKanich/ESP32-AirTag-Scanner",
     "profile": "airtag_scanner.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Source only. Check the CYD fork for the touchscreen."
   },
   {
     "slug": "esp32-bit-pirate",
@@ -24,20 +25,8 @@
     ],
     "repo": "geo-tp/ESP32-Bit-Pirate",
     "profile": "bit_pirate.json",
-    "danger": ""
-  },
-  {
-    "slug": "bluejammer-bw16",
-    "name": "BlueJammer-V2 - BW16 controller",
-    "group": "RTL8720",
-    "category": "BlueJammer BW16 controller",
-    "backend": "rtl8720",
-    "chips": [
-      "rtl8720"
-    ],
-    "repo": "EmenstaNougat/BlueJammer-V2",
-    "profile": "bluejammer_bw16.json",
-    "danger": "LAB-ONLY / illegal to operate (FCC 47 U.S.C. 333) — flash-and-study only"
+    "danger": "",
+    "workspace": "Board-specific ESP32-S3 build"
   },
   {
     "slug": "bluejammer-esp32",
@@ -50,7 +39,8 @@
     ],
     "repo": "EmenstaNougat/BlueJammer-V2",
     "profile": "bluejammer_esp32.json",
-    "danger": "LAB-ONLY / illegal to operate (FCC 47 U.S.C. 333) — flash-and-study only"
+    "danger": "LAB-ONLY / illegal to operate (FCC 47 U.S.C. 333). Flash and study only. illegal-tx",
+    "workspace": "LAB-ONLY / illegal to operate. Engine, illegal-tx."
   },
   {
     "slug": "bruce",
@@ -66,31 +56,22 @@
     ],
     "repo": "BruceDevices/firmware",
     "profile": "bruce.json",
-    "danger": null
-  },
-  {
-    "slug": "custom-local-bin",
-    "name": "Custom / local .bin",
-    "group": "Meta",
-    "category": "Bring-your-own precompiled .bin (any ESP32)",
-    "backend": "esptool",
-    "chips": [],
-    "repo": "",
-    "profile": "custom.json",
-    "danger": ""
+    "danger": null,
+    "workspace": "Standalone build or LAUNCHER loader"
   },
   {
     "slug": "chasing-your-tail-ng",
     "name": "Chasing Your Tail NG",
     "group": "ESP32",
-    "category": "Counter-surveillance device-following detector",
+    "category": "Kismet report analysis on Linux",
     "backend": "esptool",
     "chips": [
       "esp32"
     ],
     "repo": "ArgeliusLabs/Chasing-Your-Tail-NG",
     "profile": "cyt_ng.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Source only. Linux and Kismet, no ESP32 image."
   },
   {
     "slug": "esp32-div",
@@ -104,33 +85,8 @@
     ],
     "repo": "cifertech/ESP32-DIV",
     "profile": "esp32_div.json",
-    "danger": null
-  },
-  {
-    "slug": "flipper-momentum",
-    "name": "Flipper Zero - Momentum",
-    "group": "Flipper Zero",
-    "category": "Momentum custom firmware for Flipper Zero",
-    "backend": "qflipper",
-    "chips": [
-      "stm32wb55"
-    ],
-    "repo": "Next-Flip/Momentum-Firmware",
-    "profile": "flipper_momentum.json",
-    "danger": null
-  },
-  {
-    "slug": "flipper-unleashed",
-    "name": "Flipper Zero - Unleashed",
-    "group": "Flipper Zero",
-    "category": "Unleashed custom firmware for Flipper Zero",
-    "backend": "qflipper",
-    "chips": [
-      "stm32wb55"
-    ],
-    "repo": "DarkFlippers/unleashed-firmware",
-    "profile": "flipper_unleashed.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Classic CYD, v1 or S3 v2"
   },
   {
     "slug": "flock-you",
@@ -143,7 +99,8 @@
     ],
     "repo": "colonelpanichacks/flock-you",
     "profile": "flock_you.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Source only. Reading an existing board's ALPR report."
   },
   {
     "slug": "ghost-esp",
@@ -159,7 +116,8 @@
     ],
     "repo": "GhostESP-Revival/GhostESP",
     "profile": "ghost_esp.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Cardputer versus Cardputer ADV"
   },
   {
     "slug": "halehound",
@@ -172,7 +130,8 @@
     ],
     "repo": "JesseCHale/HaleHound-CYD",
     "profile": "halehound.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Source only. Check the CYD revision."
   },
   {
     "slug": "hydra32",
@@ -185,18 +144,8 @@
     ],
     "repo": "SameerAlSahab/ESP32-Deauther",
     "profile": "hydra32.json",
-    "danger": null
-  },
-  {
-    "slug": "kali-arm",
-    "name": "Kali Linux ARM",
-    "group": "SBC / SD",
-    "category": "Kali Linux ARM image for Raspberry Pi",
-    "backend": "sd",
-    "chips": [],
-    "repo": "https://kali.download/arm-images/",
-    "profile": "kali_arm.json",
-    "danger": null
+    "danger": null,
+    "workspace": "DevKit V1 profile. Deauth is lab-only."
   },
   {
     "slug": "marauder",
@@ -207,25 +156,28 @@
     "chips": [
       "esp32",
       "esp32c5",
+      "esp32c6",
       "esp32s2",
       "esp32s3"
     ],
     "repo": "justcallmekoko/ESP32Marauder",
     "profile": "marauder.json",
-    "danger": null
+    "danger": null,
+    "workspace": "CYD display sizes and USB layouts"
   },
   {
     "slug": "mclite",
     "name": "MCLite (MeshCore)",
     "group": "ESP32",
-    "category": "MeshCore off-grid/emergency comms (encrypted, LoRa)",
+    "category": "MeshCore fork for LoRa devices",
     "backend": "esptool",
     "chips": [
       "esp32s3"
     ],
     "repo": "laserir/MCLite",
     "profile": "mclite.json",
-    "danger": ""
+    "danger": "",
+    "workspace": "T-Watch Ultra or T-Deck Plus"
   },
   {
     "slug": "meshtastic",
@@ -238,7 +190,8 @@
     ],
     "repo": "meshtastic/firmware",
     "profile": "meshtastic.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Heltec LoRa V3 or V4"
   },
   {
     "slug": "minigotchi-v3",
@@ -250,9 +203,10 @@
       "esp32",
       "esp32s3"
     ],
-    "repo": "dj1ch/minigotchi-V3",
+    "repo": "dj1ch/minigotchi-ESP32",
     "profile": "minigotchi.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Source only. Look for the renamed ESP32 project."
   },
   {
     "slug": "oui-spy",
@@ -265,53 +219,8 @@
     ],
     "repo": "colonelpanichacks/oui-spy-unified-blue",
     "profile": "oui_spy.json",
-    "danger": null
-  },
-  {
-    "slug": "pwnagotchi",
-    "name": "Pwnagotchi",
-    "group": "SBC / SD",
-    "category": "Raspberry Pi WiFi handshake/PMKID AI collector",
-    "backend": "sd",
-    "chips": [],
-    "repo": "https://github.com/jayofelony/pwnagotchi",
-    "profile": "pwnagotchi.json",
-    "danger": null
-  },
-  {
-    "slug": "raspyjack",
-    "name": "RaspyJack",
-    "group": "SBC / SD",
-    "category": "Raspberry Pi network-attack drop tool (Bash Bunny-like)",
-    "backend": "sd",
-    "chips": [],
-    "repo": "https://github.com/7h30th3r0n3/RaspyJack",
-    "profile": "raspyjack.json",
-    "danger": null
-  },
-  {
-    "slug": "rayhunter",
-    "name": "RayHunter",
-    "group": "SBC / ADB",
-    "category": "IMSI-catcher (cell-site simulator) detector on Orbic hotspot",
-    "backend": "adb",
-    "chips": [],
-    "repo": "https://github.com/EFForg/rayhunter",
-    "profile": "rayhunter.json",
-    "danger": null
-  },
-  {
-    "slug": "bw16-deauther",
-    "name": "BW16 Deauther (RTL8720DN)",
-    "group": "RTL8720",
-    "category": "Dual-band 2.4/5GHz BW16 vampire deauther (RTL8720DN/AmebaD)",
-    "backend": "rtl8720",
-    "chips": [
-      "rtl8720"
-    ],
-    "repo": "vampel/vampel.github.io",
-    "profile": "rtl8720.json",
-    "danger": ""
+    "danger": null,
+    "workspace": "Source only. What a vendor match can tell you."
   },
   {
     "slug": "sky-spy",
@@ -320,12 +229,13 @@
     "category": "Drone RemoteID detector (lawful airspace monitoring)",
     "backend": "esptool",
     "chips": [
-      "esp32c6",
+      "esp32c5",
       "esp32s3"
     ],
     "repo": "colonelpanichacks/Sky-Spy",
     "profile": "sky_spy.json",
-    "danger": null
+    "danger": null,
+    "workspace": "Source only. Remote ID on S3 or C5."
   },
   {
     "slug": "t-rex",
@@ -338,50 +248,171 @@
     ],
     "repo": "abdallahnatsheh/T-REX-FIRMWARE",
     "profile": "trex.json",
-    "danger": ""
+    "danger": "",
+    "workspace": "T-Deck and T-Deck Plus"
+  },
+  {
+    "slug": "bluejammer-bw16",
+    "name": "BlueJammer-V2 - BW16 controller",
+    "group": "RTL8720",
+    "category": "BlueJammer BW16 controller",
+    "backend": "rtl8720",
+    "chips": [
+      "rtl8720"
+    ],
+    "repo": "EmenstaNougat/BlueJammer-V2",
+    "profile": "bluejammer_bw16.json",
+    "danger": "LAB-ONLY / illegal to operate (FCC 47 U.S.C. 333). Flash and study only. illegal-tx",
+    "workspace": "LAB-ONLY / illegal to operate. Controller, illegal-tx."
+  },
+  {
+    "slug": "bw16-deauther",
+    "name": "BW16 Deauther (RTL8720DN)",
+    "group": "RTL8720",
+    "category": "Dual-band 2.4/5GHz BW16 vampire deauther (RTL8720DN/AmebaD)",
+    "backend": "rtl8720",
+    "chips": [
+      "rtl8720"
+    ],
+    "repo": "vampel/vampel.github.io",
+    "profile": "rtl8720.json",
+    "danger": "",
+    "workspace": "Realtek ImageTool message. Deauth is lab-only."
+  },
+  {
+    "slug": "flipper-momentum",
+    "name": "Flipper Zero - Momentum",
+    "group": "Flipper Zero",
+    "category": "Momentum custom firmware for Flipper Zero",
+    "backend": "qflipper",
+    "chips": [
+      "stm32wb55"
+    ],
+    "repo": "Next-Flip/Momentum-Firmware",
+    "profile": "flipper_momentum.json",
+    "danger": null,
+    "workspace": "qFlipper and the separate SD resources"
+  },
+  {
+    "slug": "flipper-unleashed",
+    "name": "Flipper Zero - Unleashed",
+    "group": "Flipper Zero",
+    "category": "Unleashed custom firmware for Flipper Zero",
+    "backend": "qflipper",
+    "chips": [
+      "stm32wb55"
+    ],
+    "repo": "DarkFlippers/unleashed-firmware",
+    "profile": "flipper_unleashed.json",
+    "danger": null,
+    "workspace": "Custom package and internal backup"
+  },
+  {
+    "slug": "rayhunter",
+    "name": "RayHunter",
+    "group": "Hotspot",
+    "category": "IMSI-catcher (cell-site simulator) detector on Orbic hotspot",
+    "backend": "adb",
+    "chips": [],
+    "repo": "https://github.com/EFForg/rayhunter",
+    "profile": "rayhunter.json",
+    "danger": null,
+    "workspace": "Device > Dashboard > Orbic / rayhunter"
+  },
+  {
+    "slug": "kali-arm",
+    "name": "Kali Linux ARM",
+    "group": "Raspberry Pi",
+    "category": "Kali Linux ARM image for Raspberry Pi",
+    "backend": "sd",
+    "chips": [],
+    "repo": "https://kali.download/arm-images/",
+    "profile": "kali_arm.json",
+    "danger": null,
+    "workspace": "ARM directory only. No single Pi image."
+  },
+  {
+    "slug": "pwnagotchi",
+    "name": "Pwnagotchi",
+    "group": "Raspberry Pi",
+    "category": "Raspberry Pi Wi-Fi handshake and PMKID collector",
+    "backend": "sd",
+    "chips": [],
+    "repo": "https://github.com/jayofelony/pwnagotchi",
+    "profile": "pwnagotchi.json",
+    "danger": null,
+    "workspace": "SD writing unavailable in this workspace"
+  },
+  {
+    "slug": "raspyjack",
+    "name": "RaspyJack",
+    "group": "Raspberry Pi",
+    "category": "Raspberry Pi network-attack drop tool (Bash Bunny-like)",
+    "backend": "sd",
+    "chips": [],
+    "repo": "https://github.com/7h30th3r0n3/RaspyJack",
+    "profile": "raspyjack.json",
+    "danger": null,
+    "workspace": "Installer only. No bootable image."
   },
   {
     "slug": "kali-linux-usb",
     "name": "Kali Linux (USB)",
-    "group": "Software-OS",
+    "group": "PC boot sticks",
     "category": "Bootable pentest OS to USB",
     "backend": "sd/usb-writer",
     "chips": [],
     "repo": "https://www.kali.org/get-kali/",
     "profile": "(os_catalog)",
-    "danger": null
+    "danger": null,
+    "workspace": "Kali Linux (Live) for amd64"
   },
   {
     "slug": "tails-usb",
     "name": "Tails OS (USB)",
-    "group": "Software-OS",
+    "group": "PC boot sticks",
     "category": "Amnesic live OS to USB",
     "backend": "sd/usb-writer",
     "chips": [],
     "repo": "https://tails.net/",
     "profile": "(os_catalog)",
-    "danger": null
+    "danger": null,
+    "workspace": "Tails and the erase question"
   },
   {
     "slug": "arch-usb",
     "name": "Arch Linux (USB)",
-    "group": "Software-OS",
+    "group": "PC boot sticks",
     "category": "Arch Linux to USB",
     "backend": "sd/usb-writer",
     "chips": [],
     "repo": "https://archlinux.org/download/",
     "profile": "(os_catalog)",
-    "danger": null
+    "danger": null,
+    "workspace": "Arch Linux installer for x86_64"
+  },
+  {
+    "slug": "custom-local-bin",
+    "name": "Custom / local .bin",
+    "group": "Local files and incident reports",
+    "category": "Local firmware file",
+    "backend": "esptool",
+    "chips": [],
+    "repo": "",
+    "profile": "custom.json",
+    "danger": "",
+    "workspace": "No local file picker on Firmware"
   },
   {
     "slug": "jammer-detection",
     "name": "Jammer Detection",
-    "group": "Meta",
-    "category": "RF jammer detection (defensive / blue-team)",
-    "backend": "—",
+    "group": "Local files and incident reports",
+    "category": "Defensive incident report review",
+    "backend": "incident import",
     "chips": [],
     "repo": "",
     "profile": "(none)",
-    "danger": null
+    "danger": null,
+    "workspace": "Hunt > Incidents. Check a report after an outage."
   }
 ]
