@@ -2,17 +2,17 @@
 
 The job history and diagnostics preview described here are in development for 2.1. You won't find these controls in 2.0.1.
 
-Save the exact message and the last step that worked. If a write might still be running, leave the device connected. A silent progress bar doesn't tell you whether a write started.
+If a write might still be running, leave the device connected. A progress bar that hasn't moved can't tell you whether the write started. Save the exact message and note the last step that worked.
 
 ## Find the first thing that went wrong
 
-Open **Device > Dashboard > Home** and click **Refresh**. Look under **Active work** for the job that owns the port. **Fault history** separates **This tab** from **Launcher**. If **Startup recovery** reports a drive problem, use **Review drive files** to check what's there before resuming anything. For a possible transmission, [check the board directly and read the stop results](../guides/board-warnings.md).
+Open **Device > Dashboard > Home** and click **Refresh**. Look under **Active work** to see which job is using the port. **Fault history** separates **This tab** from **Launcher**. If **Startup recovery** reports a drive problem, use **Review drive files** to check what's there before resuming anything. For a possible transmission, [check the board directly and read the stop results](../guides/board-warnings.md).
 
 **No port appears.** In **Device > Dashboard**, click **Scan Ports**. For an idle board, try a known USB data cable. Check whether the operating system sees the USB bridge and whether it needs a driver. If the port never appears, stop before any write.
 
 **The port is busy.** Check which program has it open. If the Dashboard connection is idle, select that row and click **Disconnect**. Close an idle serial monitor. For an access error, check your account's port permissions.
 
-**The firmware is missing.** Reset the category to **All categories**. Search for part of the project name. Read the reason under **Not available from this workspace**. Open **Tools** for a missing program. If the release lookup failed, read the error before **Retry lookup**. A previous list can stay on screen. If a build is missing, compare the publisher's release with your board revision. Keep the release URL and asset name. Never substitute the nearest build.
+**The firmware is missing.** Reset the category to **All categories**. Search for part of the project name. Read the reason under **Not available from this workspace**. Open **Tools** for a missing program. If the release lookup failed, the list on screen may be from an earlier search. Read the error before you click **Retry lookup**. If a build is missing, compare the publisher's release with your board revision. Keep the release URL and asset name. Never substitute the nearest build.
 
 **The board didn't answer.** Read **Flash output** first. If the app reports **Nothing was written**, check **Download mode help** against your board's own instructions. Don't borrow a button sequence from another model.
 
@@ -26,9 +26,9 @@ Change one thing at a time. Repeat the identification check that failed before c
 
 ## Prepare a redacted report
 
-Under **Settings > Diagnostics report**, click **Preview report**. Check the full text on this computer. The app leaves out notes and logs. Only after reading the report, tick the privacy confirmation to reveal **Copy report** and **Save report**. **Open GitHub issue form** opens a blank form. Anything you add there can become public.
+Under **Settings > Diagnostics report**, click **Preview report**. Check the full text on this computer. The app leaves out notes and logs. Once you've read the whole report, tick the privacy confirmation. You'll see **Copy report** and **Save report**. **Open GitHub issue form** opens a blank form. Anything you add there can become public.
 
-If you need the order of events, **Settings > Activity Log > Review export** has its own redacted preview. Review that separately. For a short report, copy the fields below. Use `unknown` where you couldn't see a result.
+To see the order of events, open **Settings > Activity Log > Review export**. Check that redacted preview separately. For a short report, copy the fields below. Use `unknown` where you couldn't see a result.
 
 ```text
 Guide link and revision

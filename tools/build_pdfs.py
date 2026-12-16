@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""Build a PDF for every guide in ``guides/*.md`` into ``pdf/``.
+"""Build printable copies of guides/*.md in pdf/.
 
-Reproducible + portable: probes for a PDF engine and uses the best available, so the repo builds on a
-fresh machine without system libraries.
+Run python tools/build_pdfs.py [slug ...] or omit the slugs for all guides.
+The committed copies use Markdown and xhtml2pdf. This setup uses Python
+packages without a separate system renderer. The cover and footer rely on xhtml2pdf's
+@frame and <pdf:pagenumber> syntax. Build dates and creation timestamps
+can differ even when the text hasn't changed.
 
-Engine order (first that works wins). xhtml2pdf is CANONICAL and tried first: it produced every
-committed PDF and the cover/footer CSS below uses xhtml2pdf-specific directives (``@frame footer``,
-``<pdf:pagenumber>``), so a fresh rebuild reproduces the committed set instead of silently diverging.
-The rest are fallbacks only.
-  1. markdown + xhtml2pdf       (pure-Python, no system deps)        ← canonical
-  2. markdown + weasyprint      (fallback; great CSS, needs cairo/pango system libs)
-  3. pandoc                     (fallback, if on PATH; run from guides/ so ../assets resolves)
-  4. reportlab plaintext        (always available fallback; plain but readable)
-
-Usage:  python tools/build_pdfs.py [slug ...]   (no args = all guides)
+The builder tries WeasyPrint next, then Pandoc and finally ReportLab.
+WeasyPrint needs system libraries such as Cairo and Pango. Pandoc must be
+on PATH. ReportLab prints the Markdown as plain text.
 """
 
 from __future__ import annotations
@@ -89,7 +85,7 @@ def _to_html(md_text: str, slug: str, meta: dict) -> str:
 
 
 def _img_link_callback(uri, rel):
-    """Resolve guide image refs (e.g. ../assets/x.png) against the repo root for xhtml2pdf."""
+    """Guide paths like ../assets/x.png start in guides/, one level below the root."""
     name = uri.replace("\\", "/").split("assets/")[-1]
     cand = ROOT / "assets" / name
     if cand.exists():
@@ -121,8 +117,7 @@ def _via_pandoc(md_path: Path, out: Path) -> bool:
     if not shutil.which("pandoc"):
         return False
     try:
-        # Run from guides/ (and pass --resource-path) so the guides' ``../assets/*.png`` image refs
-        # resolve to the repo-root assets/ dir instead of one level above the repo.
+        # Pandoc resolves ../assets/ from its working directory.
         subprocess.run(
             ["pandoc", md_path.name, "-o", str(out),
              f"--resource-path={GUIDES}{os.pathsep}{ROOT}"],
@@ -134,7 +129,6 @@ def _via_pandoc(md_path: Path, out: Path) -> bool:
 
 
 def _via_reportlab(md_text: str, out: Path) -> bool:
-    """Plain but always-works fallback: render the markdown text as a simple flowing document."""
     try:
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.styles import getSampleStyleSheet
@@ -182,8 +176,6 @@ def build_one(md_path: Path, meta: dict) -> str:
     out = PDF / f"{slug}.pdf"
     PDF.mkdir(exist_ok=True)
     md_text = md_path.read_text(encoding="utf-8")
-    # xhtml2pdf is canonical (see module docstring); the styled HTML path is tried before the
-    # divergent pandoc/reportlab fallbacks so rebuilds reproduce the committed PDFs.
     html = _to_html(md_text, slug, meta)
     if _via_xhtml2pdf(html, out):
         return f"xhtml2pdf-> {out.name}"

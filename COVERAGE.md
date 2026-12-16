@@ -1,8 +1,8 @@
 # Which projects have guides?
 
-The [index](README.md) has **39 printable guides**. Of those, 27 match a firmware profile, including Quartermaster Node. Four use the separate PC image catalog, one each for Arch, Kali Live, Parrot OS Security and Tails. The other eight cover workspace tasks, including incident reports. The three setup and support pages in `docs/` are separate.
+The [index](README.md) lists 39 printable guides. There are 27 for firmware profiles, including Quartermaster Node. Four use the separate PC image catalog for Arch, Kali Live, Parrot OS Security and Tails. The other eight explain tasks in the workspace, including incident reports. The count leaves out the three setup and support pages in `docs/`.
 
-The [profile folder](https://github.com/LxveAce/cyber-controller/tree/dev/src/config/profiles) at `98041fbb` contains 53 JSON files. Count one profile per file, including unavailable rows. A profile may name several boards. A board can also appear in more than one profile. These counts describe the development source for 2.1. They don't establish hardware support or availability in 2.0.1.
+The [profile folder](https://github.com/LxveAce/cyber-controller/tree/dev/src/config/profiles) at `98041fbb` contains 53 JSON files. Each file counts once, even if the app marks its row unavailable. One profile can list several boards, and the same board can appear in several profiles. The count tells you what's in the 2.1 development source. It doesn't tell you which boards work or what's available in 2.0.1.
 
 To repeat the count, run this in the guides checkout. Pass the path to your Cyber Controller checkout in place of `../cyber-controller`.
 

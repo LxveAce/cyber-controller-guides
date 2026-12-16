@@ -4,13 +4,13 @@ The image preview and write controls are in development for 2.1. You won't find 
 
 The Arch Linux project publishes an x86_64 installer ISO for PCs. Make the stick on a computer running Cyber Controller, then take it to the PC where you want Arch. You can stop at the installer prompt to test the stick.
 
-There are two separate decisions about erasing disks here. **Making the stick replaces every partition on it.** Later, installing Arch can erase a disk inside the PC. Keep backups of both somewhere else, and unplug the backup drive before you begin.
+**Making the stick replaces every partition on it.** Installing Arch later can erase a different disk inside the PC. Keep backups of both somewhere else, and unplug the backup drive before you begin.
 
 ## Set aside a stick
 
 Check the ISO size on the Arch download page. Use a dedicated USB stick with room for the whole image. Free space on a particular partition doesn't matter because the writer replaces the partition layout. You don't need to format the stick or unpack the ISO.
 
-Allow space on this computer for another copy of the ISO. On Linux and macOS the app checks for administrator rights. Use the computer holding the stick.
+Run the app on the computer with the stick plugged in. Leave enough space there for another copy of the ISO. On Linux and macOS the app checks for administrator rights.
 
 ## Prepare the installer
 
@@ -19,7 +19,7 @@ Allow space on this computer for another copy of the ISO. On Linux and macOS the
 3. Insert the stick. Click **Rescan** and check the model, size and volumes under **Target drive**. An external SSD can appear here too. The writer excludes drives of 256 GiB or larger.
 4. Click **Prepare image**. Wait for the preview. The drive is still untouched.
 
-**Get flash command for source installs** shows an optional command. It doesn't include your drive selection. The command asks for the drive and confirmation separately.
+The optional command under **Get flash command for source installs** leaves out your drive selection. If you run it, it asks you to pick the drive and then confirm.
 
 ## Check the release before you answer
 
@@ -33,7 +33,7 @@ The preview expires after 15 minutes. Compare **Target** with the stick again. O
 
 Connect the stick before turning on the destination PC. Choose the USB device from the computer's one-time boot menu. When the Arch installer environment opens, the stick has done its job. Check that networking works before you start fetching packages. If wireless setup stalls, try a wired connection.
 
-For the next step, follow the [Arch installation guide](https://wiki.archlinux.org/title/Installation_guide). Identify the internal disk again on this PC. The device path you used to make the stick belongs to the other system.
+To install Arch, follow the [Arch installation guide](https://wiki.archlinux.org/title/Installation_guide). Identify the internal disk again on this PC. The device path you used to make the stick belongs to the other system.
 
 ## Where did it stop?
 

@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""Generate clean, print-friendly pin-layout / connection diagrams (PNG) for the guides.
+"""Run python tools/diagrams.py to rebuild the PNG drawings in assets/.
 
-Pure-Pillow (no system deps beyond a TrueType font), high-resolution, black-on-white so they print
-well and embed in the PDFs (xhtml2pdf renders PNG). Two diagram kinds:
+Pillow and a TrueType font are enough to draw high-resolution PNGs on a
+white background. xhtml2pdf embeds them in the printed guides.
 
-  * **Flashing-connection** diagrams (one per backend) — how to physically connect the device to flash
-    it (USB data cable, BOOT/EN for ESP32, UART for RTL8720, qFlipper, SD writer, ADB).
-  * **Module-wiring** diagrams — board ↔ external-module pin-to-pin wiring (nRF24, CC1101, LoRa, OLED…),
-    driven by `data/wiring.json`.
-
-Run:  python tools/diagrams.py        (regenerates everything into assets/)
+Each flashing backend has a connection drawing. The pin layouts in
+data/wiring.json show how modules such as nRF24, CC1101, LoRa and OLED
+connect to the board.
 """
 
 from __future__ import annotations
@@ -82,14 +79,12 @@ class Box:
 
 
 def _draw(path: Path, title: str, boxes_spec: list, links: list, footnote: str = ""):
-    # Size the canvas to the content (title + lowest box + footnote) so simple diagrams aren't mostly
-    # whitespace — better for printing/embedding.
+    # A fixed page height wastes space in print for smaller drawings.
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     bottoms = []
     for spec in boxes_spec:
         b = Box(tmp, spec["title"], spec["pins"], spec["x"] * SCALE, spec["y"] * SCALE, spec["w"] * SCALE)
         bottoms.append(b.y + b.h)
-    # word-wrap the footnote to the canvas width
     foot_lines = []
     if footnote:
         words, cur = footnote.split(), ""
@@ -147,7 +142,7 @@ def _draw(path: Path, title: str, boxes_spec: list, links: list, footnote: str =
 
 def flashing_diagrams():
     out = []
-    # esptool over native USB (S2/S3/C-series) — no buttons usually needed
+    # Native USB on S2, S3 and C-series boards usually needs no button presses.
     out.append(_draw(ASSETS / "connect-esptool-usb.png",
         "Flashing connection — ESP32 (native USB)",
         [{"id": "pc", "title": "Computer", "pins": ["Cyber Controller", "USB-A / USB-C port"], "x": 90, "y": 200, "w": 320},
@@ -156,7 +151,6 @@ def flashing_diagrams():
         "Use a DATA USB cable (not charge-only). S3/C-series usually enter download mode automatically; "
         "if 'Failed to connect', hold BOOT, tap EN, release BOOT, then flash."))
 
-    # esptool classic ESP32 with BOOT/EN
     out.append(_draw(ASSETS / "connect-esptool-boot.png",
         "Flashing connection — classic ESP32 (BOOT/EN)",
         [{"id": "pc", "title": "Computer", "pins": ["Cyber Controller", "USB port"], "x": 90, "y": 210, "w": 300},
@@ -164,7 +158,6 @@ def flashing_diagrams():
         [{"a": ("pc", "USB port"), "b": ("dev", "micro-USB (CP210x/CH340)"), "label": "USB data cable"}],
         "Install the CP210x or CH340 driver first. To force download mode: hold BOOT, tap EN, release BOOT."))
 
-    # rtl8720 / BW16 over UART (AmebaD)
     out.append(_draw(ASSETS / "connect-rtl8720.png",
         "Flashing connection — BW16 / RTL8720DN (UART)",
         [{"id": "pc", "title": "USB-TTL adapter", "pins": ["3V3", "GND", "TX", "RX"], "x": 90, "y": 180, "w": 280},
@@ -176,7 +169,6 @@ def flashing_diagrams():
         "Use a 3.3V USB-TTL adapter (NEVER 5V). Enter download mode per the board (e.g. pull CEN/EN low / "
         "hold the download key) before Cyber Controller drives the AmebaD ImageTool. Some BW16 dev boards have native USB."))
 
-    # qFlipper (Flipper Zero)
     out.append(_draw(ASSETS / "connect-qflipper.png",
         "Flashing connection — Flipper Zero (qFlipper)",
         [{"id": "pc", "title": "Computer", "pins": ["Cyber Controller", "downloads the package", "→ launches qFlipper"], "x": 80, "y": 190, "w": 360},
@@ -185,7 +177,6 @@ def flashing_diagrams():
         "Cyber Controller does NOT serial-flash the Flipper — it hands the firmware package to a locally "
         "installed qFlipper app, which installs it over USB. Install qFlipper first."))
 
-    # SD-card image
     out.append(_draw(ASSETS / "connect-sd.png",
         "Writing the image — Raspberry Pi / SBC (microSD)",
         [{"id": "pc", "title": "Computer + card reader", "pins": ["Cyber Controller", "removable-only writer", "USB SD reader"], "x": 80, "y": 200, "w": 360},
@@ -194,7 +185,6 @@ def flashing_diagrams():
         "Cyber Controller writes only to a confirmed REMOVABLE device (the whole card is erased). Then move "
         "the microSD to the Pi and power on."))
 
-    # ADB (RayHunter / Orbic)
     out.append(_draw(ASSETS / "connect-adb.png",
         "Installing — Android/modem device (ADB)",
         [{"id": "pc", "title": "Computer (adb)", "pins": ["Cyber Controller", "ADB backend", "adb forward :8080"], "x": 80, "y": 195, "w": 340},
@@ -213,7 +203,6 @@ def wiring_diagrams():
     specs = json.loads(WIRING.read_text(encoding="utf-8"))
     for slug, spec in specs.items():
         boxes = spec["boxes"]
-        # auto-place boxes left/right if x/y not given
         for i, b in enumerate(boxes):
             b.setdefault("w", 300)
             b.setdefault("x", 90 if i == 0 else 700)

@@ -6,12 +6,12 @@ Meshtastic turns a LoRa board into a node for exchanging messages without a cell
 
 ## Identify the Heltec before you plug it in
 
-Look for the revision printed on the board. If you're buying one, ask the seller which revision you'll receive. An order page that covers several variants can show the same photo for each.
+Read the revision printed on the board. If you're still shopping, ask the seller which revision you'll get. The same photo can appear on the order page for several variants.
 
 - The **Heltec LoRa V3** entry lists an ESP32-S3 with **8 MB** of flash. Look for `heltec-v3` in the build name.
 - The **Heltec LoRa V4** entry also lists an ESP32-S3, this time with **16 MB**. Its build name contains `heltec-v4`.
 
-Both entries in the [Meshtastic profile](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/meshtastic.json) describe 915 MHz hardware. That's a detail about the listed boards. Check the band marked on yours and the rules where you intend to use it before buying an antenna or choosing a region.
+Both entries in the [Meshtastic profile](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/meshtastic.json) describe 915 MHz hardware. Yours may differ. Check the band marked on your board and the rules where you intend to use it before buying an antenna or choosing a region.
 
 **Attach the matching LoRa antenna before connecting a battery or USB power.** A radio that transmits without a suitable antenna can suffer damage. Check any adapter or short antenna lead as well. If you add a battery, check the connector polarity against the board documentation. A GPS receiver is optional for a messaging test.
 
@@ -30,7 +30,7 @@ Some Meshtastic boards use a different installer. For example, the profile lists
 
 ## Check the node
 
-Let the board start after the final message. **Flashed and verified** means the writer checked every region it wrote. **Flashed** alone gives you less evidence. In either case, read the version in the Meshtastic client and check that the screen works. Leave Cyber Controller disconnected if your client needs the same USB port.
+Let the board start after the final message. **Flashed and verified** means the writer checked every region it wrote. **Flashed** alone doesn't confirm that check. In either case, read the version in the Meshtastic client and check that the screen works. Leave Cyber Controller disconnected if your client needs the same USB port.
 
 Before transmitting, check the [LoRa region and modem preset](https://meshtastic.org/docs/configuration/radio/lora/) in your client. Pick the region where you actually are and observe the local power and airtime limits. Compare the preset with another node you control. Check the channel settings privately and exchange an ordinary test message. A reply from the other person is a better check than seeing your own message on screen.
 
@@ -38,7 +38,7 @@ Before transmitting, check the [LoRa region and modem preset](https://meshtastic
 
 Close the client if it holds the port. Connect the board under **Device > Dashboard**, then open **Device > Mesh**. Use **Refresh** and choose your node if asked. Check **Hardware** and **Port** against the board in front of you. If part of the report is missing, reconnect once the port is idle. Meshtastic uses a binary protocol. Choosing a text firmware by hand won't supply a Meshtastic report.
 
-Read the region and modem preset here. Keep your Meshtastic client for changing them. **Last heard** for your own node uses the app's clock at refresh. Under **Active channels and mesh peers**, peer times use the node's clock. Signal-to-noise ratio describes the last hop. An arrow in **Mesh topology** points toward the node that heard the other one directly. It doesn't guarantee a path back.
+Read the region and modem preset here. Keep your Meshtastic client for changing them. **Last heard** for your own node uses the app's clock at refresh. Under **Active channels and mesh peers**, peer times use the node's clock. Signal-to-noise ratio describes the last hop. In **Mesh topology**, an arrow points to the node that heard the other node directly. The reverse path might not work.
 
 ## Check the inbox
 

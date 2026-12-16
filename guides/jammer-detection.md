@@ -4,7 +4,7 @@ This guide follows the development version for 2.1. Some controls shown here are
 
 A dropped connection alone can't tell you whether someone jammed the radio. Before restarting everything, write down which of your devices lost service and when. Check whether a wired device on the same network still works. If the access point lost power or its internet connection went down, the explanation may be in the router log.
 
-Compare the times with your own equipment's ordinary behavior. A sensor that reports every half hour will leave gaps even on a good day. If a service is critical, use a working wired connection or your site's backup plan while you investigate.
+Compare those times with your equipment's usual reporting schedule. A sensor that reports every half hour will leave gaps even on a good day. If a service is critical, use a working wired connection or your site's backup plan while you investigate.
 
 ## What an incident file can tell you
 
@@ -21,13 +21,13 @@ The table keeps file order. **Claimed uptime** can start over when a device rest
 
 ## Why some lines seem to disappear
 
-The counts above the table cover the whole report. The number beside the filters covers just the rows you asked to see. Use **Search** for part of a status, category or reason. It ignores case and accepts up to 256 characters. Rejected rows can have a blank category. Clear the search and set **Category** back to **all** before checking **Status** for the following cases.
+The counts above the table include every row in the report. The number beside the filters counts only the matches. Use **Search** for part of a status, category or reason. It ignores case and accepts up to 256 characters. Rejected rows can have a blank category. To check **Status** across the whole report, clear the search and set **Category** back to **all**.
 
 - **unsupported** means the reader understood the record format but didn't recognize the event type.
 - **malformed** means it couldn't accept the record. Check **Reason** and compare **Line** with the original file. A line over 16 KiB or an incomplete JSON object can cause this.
 - **admitted** means the record passed the format and category checks. It doesn't establish what caused the outage.
 
-If the page refuses an oversized file, request a smaller export covering the incident. Keep the original intact. Zero admitted events doesn't rule out interference.
+If the page refuses an oversized file, request a smaller export covering the incident. Keep the original intact. Interference is still possible even if the reader admitted no events.
 
 ## Save what you need
 

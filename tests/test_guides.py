@@ -18,7 +18,6 @@ PDF = ROOT / "pdf"
 DATA = ROOT / "data" / "projects.json"
 README = ROOT / "README.md"
 
-# build_readme lives outside the package path.
 sys.path.insert(0, str(ROOT / "tools"))
 import build_readme  # noqa: E402
 

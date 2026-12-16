@@ -1,16 +1,16 @@
 # Contributing a guide
 
-Start with the task you tried. Name the page and copy the label of the control you used. Tell the reader what to expect and where to stop if the result differs. A missing **Flash** button may be the whole answer.
+Write down what you tried and where you tried it. Use the page name and the exact label on the control. Explain what the reader should see and when to stop. Sometimes the most useful thing you can tell someone is why there's no **Flash** button.
 
 ## Check the claim
 
-Compare the profile in [Cyber Controller](https://github.com/LxveAce/cyber-controller/tree/dev/src/config/profiles) with the matching workspace row. Check the template and its click handler. A backend can exist without a button. If the profile names a board that the release doesn't cover, explain the gap.
+Compare the profile in [Cyber Controller](https://github.com/LxveAce/cyber-controller/tree/dev/src/config/profiles) with the matching workspace row. Check the template and its click handler. The app can have a backend for a task even when the page has no button for it. If the profile names a board that the release doesn't cover, explain the gap.
 
 Cite the project and its author. Keep license notices and any danger labels. Check the exact version before claiming a working device or a download. See [what support means](docs/support-levels.md).
 
 Use only equipment and networks you're authorized to test. Don't include passwords, private captures or device identifiers. Keep jammer entries to study and warnings. See [acceptable use](DISCLAIMER.md).
 
-Only include a screenshot you checked against the current screen. The older connection drawings in `assets/` are separate illustrations. They don't establish a current install path or pinout.
+Check screenshots against the current app before you include them. The older drawings in `assets/` illustrate connections. Don't rely on them for current installation instructions or pinouts.
 
 ## Update the files
 
@@ -20,7 +20,7 @@ Only include a screenshot you checked against the current screen. The older conn
 
 ## Build a reading copy
 
-With Python 3.12 and the packages in `tools/requirements.txt` plus pytest installed, run these commands from this checkout. Replace `arch-usb` with your slug. Omit the slug to rebuild all PDFs.
+Use Python 3.12. Install pytest and the packages in `tools/requirements.txt`. Run these commands from the root of this checkout. Replace `arch-usb` with your slug, or leave it out to rebuild every PDF.
 
 ```sh
 python tools/build_pdfs.py arch-usb
@@ -28,6 +28,6 @@ python tools/build_readme.py
 python -m pytest -q
 ```
 
-Check the printed engine name. Use xhtml2pdf for the committed copies. Open the PDF and check the last paragraph and source links. The tests check file presence, references and index contents. They don't compare the PDF text to the guide.
+Check that the builder printed `xhtml2pdf` for each PDF you plan to commit. Open the file and check the last paragraph and the source links. The tests check for missing files, broken local links and a stale index. They also check the profile links. They can't tell you whether the text in the PDF matches the guide.
 
 Include the guide and its PDF together. Don't edit the generated index by hand.

@@ -1,12 +1,8 @@
 name: guides-ci
 
-# Guards the data <-> guide <-> PDF <-> README invariants so a guide/data change can't merge without a
-# regenerated index (and its PDF). This is the check that was missing when jammer-detection.md shipped
-# without pdf/jammer-detection.pdf.
-#
-# NOTE: PDFs are intentionally NOT byte-diffed here. tools/build_pdfs.py stamps the build date into every
-# cover and xhtml2pdf embeds a creation timestamp, so a rebuild is never byte-identical. The pytest suite
-# enforces that every guide HAS a PDF instead, which catches the real drift class.
+# jammer-detection.md once shipped without its PDF. Check for missing copies.
+# A rebuild can change the cover date and xhtml2pdf's creation timestamp,
+# so only the generated README gets a byte comparison.
 
 on:
   push:

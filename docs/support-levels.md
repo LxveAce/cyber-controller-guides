@@ -1,16 +1,16 @@
 # What does support mean here?
 
-The coverage and write results here follow development for 2.1. The labels differ in 2.0.1.
+These labels describe device support and write results in the 2.1 development version. You'll see different labels in 2.0.1.
 
-Consider a Cardputer and a Cardputer ADV. Both can report an ESP32-S3. A successful chip check still leaves you with a choice of display builds.
+A Cardputer and a Cardputer ADV can both report an ESP32-S3. Even if the chip check passes, you still need to choose the build for your display.
 
 ## Before a write
 
 A **profile** names the firmware and the boards the app knows about. A row can appear even when the workspace can't install it. The source-only message describes how the app classifies that profile. The publisher may have changed its releases since then.
 
-Open **Capabilities** on the firmware row. **Profile only** means the list has no dedicated driver entry. **Partial** can mean a serial monitor, a report parser or part of a menu. Read **Interface** and **Device view** to find out which. **Tools** checks a separate question about the programs on this computer.
+Open **Capabilities** on the firmware row. **Profile only** means the list has no dedicated driver entry. **Partial** can mean a serial monitor, a report parser or part of a menu. Read **Interface** and **Device view** to find out which. **Tools** checks which programs you have on this computer.
 
-If the app says **Not proven on real hardware yet.**, take that warning literally. No badge is no guarantee either. A manual firmware selection can say **Chosen by you, not proven**. Even **Proven by Identify** describes identification on a connection. It doesn't test the next file you choose to install.
+Take the app at its word when it says **Not proven on real hardware yet.** A missing badge gives you no guarantee either. If you select the firmware by hand, you may see **Chosen by you, not proven**. **Proven by Identify** tells you what the app identified on that connection. It says nothing about the next file you install.
 
 A **build** is a particular file or part of an archive. Check the exact release and board revision. A version tag alone doesn't tell you whether the publisher attached a suitable file.
 
@@ -20,11 +20,11 @@ A **checksum** tells you whether the bytes match a reference. The source of that
 
 **Flashed** means the app reports a successful write. **Flashed and verified** also means the tool verified the written regions. Neither result tests your display or radio.
 
-**Tool finished. Board contents unverified** reports that the external tool ended without reporting an error. **File copied. Board acceptance unknown** means a copy finished. Check the version on the board after it starts. With **Write may have happened**, check the device before retrying.
+**Tool finished. Board contents unverified** means the external tool finished without reporting an error. **File copied. Board acceptance unknown** confirms only that the copy finished. Check the version on the board after it starts. With **Write may have happened**, check the device before retrying.
 
-A saved backup's SHA-256 checks the copy. An estimate of flash capacity can leave out data beyond that estimate. For a USB image, read-back compares the data on the stick with the image. You still need to check whether the intended computer boots it.
+A backup can pass its SHA-256 check and still be incomplete. If the app underestimated flash capacity, the copy can end before the data does. For a USB image, read-back compares the data on the stick with the image. You still need to check whether the intended computer boots it.
 
-A device test should name the board revision, the versions involved and what someone observed. Unless a guide records that test, treat it as a description of the source. A passing software test doesn't establish a hardware result.
+Look for a device test that names the board revision, lists the versions and says what the tester saw. Without that record, assume the guide describes the source. Passing software tests alone can't tell you whether the board worked.
 
 ## Reading offline
 

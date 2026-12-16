@@ -2,7 +2,7 @@
 
 This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
 
-MatthewKuKanich's ESP32 AirTag Scanner looks for the Bluetooth Low Energy advertisements that AirTags and other Find My trackers send. You can use it to check your own belongings. If your board has a yellow case and a touchscreen, check the display before you spend time trying to read the USB port. There's a separate version for that screen.
+You can check your own belongings with MatthewKuKanich's ESP32 AirTag Scanner. It looks for Bluetooth Low Energy advertisements from AirTags and other Find My trackers. If your board has a yellow case and a touchscreen, there's a separate build for that screen. Check the display before you spend time on the USB connection.
 
 ## Can I install it from Cyber Controller?
 
@@ -12,7 +12,7 @@ You can check without plugging the board in.
 2. Type **AirTag Scanner** into **Search firmware**. The matching group opens even if you had it folded up.
 3. Look under **Not available from this workspace**. The row says "The project publishes source code only, so there is no firmware file to flash."
 
-That's how Cyber Controller classifies the profile. The search filters a list already on the page. It doesn't check the project's latest release. This row has no **Flash** button. If you already have a binary, the separate [Your firmware files](custom-local-bin.md) panel can inspect it. A change of USB cable won't affect this part.
+The row has no **Flash** button because Cyber Controller lists this profile as source only. The search filters the list on the page without checking the project's latest release. If you already have a binary, the separate [Your firmware files](custom-local-bin.md) panel can inspect it. A change of USB cable won't affect this part.
 
 If you already have a working scanner, leave its firmware alone and go straight to the connection check below.
 
@@ -20,7 +20,7 @@ If you already have a working scanner, leave its firmware alone and go straight 
 
 For a plain development board, start with [ESP32 AirTag Scanner by MatthewKuKanich](https://github.com/MatthewKuKanich/ESP32-AirTag-Scanner). Read the chip marking on the module. The profile lists **ESP32 Generic** with 4 MB of flash and **ESP32-S3 Generic** with 8 MB. Check the flash capacity on the exact part you're buying. A seller may also quote the amount of PSRAM, which is separate.
 
-For a **2.8-inch CYD touchscreen**, the profile describes a classic ESP32 with 4 MB of flash and an ILI9341 display. It points to [hevnsnt's CYD fork](https://github.com/hevnsnt/CYD_ESP32-AirTag-Scanner). Compare the board revision and display controller against that project's instructions. An ESP32 build can start and print readable text while leaving the panel dark.
+For a **2.8-inch CYD touchscreen**, the profile describes a classic ESP32 with 4 MB of flash and an ILI9341 display. Thanks to [hevnsnt](https://github.com/hevnsnt/CYD_ESP32-AirTag-Scanner) for the CYD fork linked in the profile. Compare the board revision and display controller against that project's instructions. An ESP32 build can start and print readable text while leaving the panel dark.
 
 If you need to install the firmware, follow the chosen project's build and upload instructions for your board. Save anything you want to keep on the board first, including a way to restore its current software. If the build gives you several files, keep them together. An application file on its own may lack the bootloader and partition table a blank board needs.
 

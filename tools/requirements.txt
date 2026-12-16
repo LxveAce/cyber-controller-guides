@@ -1,8 +1,6 @@
-# Toolchain for regenerating the guides' PDFs and diagrams.
-#   python tools/build_pdfs.py   -> markdown + xhtml2pdf (default engine); reportlab is the always-works fallback
-#   python tools/diagrams.py     -> Pillow
-# build_readme.py needs only the standard library.
-#   pip install -r tools/requirements.txt
+# Run pip install -r tools/requirements.txt from the repository root.
+# build_pdfs.py uses Markdown and xhtml2pdf, with ReportLab as a fallback.
+# diagrams.py needs Pillow. build_readme.py uses the standard library.
 markdown>=3.10
 xhtml2pdf>=0.2.17
 reportlab>=4.4

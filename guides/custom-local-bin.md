@@ -6,7 +6,7 @@ A full install and a smaller update can both end in `.bin`. Check which one you 
 
 ## Inspect the file without keeping a copy
 
-Open **Device > Firmware**. The **Custom / local .bin** catalog row can still appear under **Not available from this workspace**. Use **Your firmware files** on the same page. The catalog search only searches projects.
+Open **Device > Firmware**. The **Custom / local .bin** catalog row can still appear under **Not available from this workspace**. Use **Your firmware files** on the same page. The catalog search lists projects only.
 
 Choose the local file and click **Inspect without saving**. The file still goes to the computer running Cyber Controller. Use a trusted computer. The limit is 64 MiB per file. If the transfer stalls for 30 seconds, the app keeps nothing.
 
@@ -14,7 +14,7 @@ Read the type, chip and version alongside the size and SHA-256. A recognizable h
 
 ## Keep the file with its instructions
 
-Save the release page, exact filename and published checksum together. Check whether the checksum covers the archive or the extracted file before comparing. A digest of a ZIP won't match a digest of the firmware inside. On Windows, PowerShell's `Get-FileHash` uses SHA-256 by default. On Linux, `sha256sum` reads the file without opening a serial port.
+Save the release page, exact filename and published checksum together. Check whether the checksum covers the archive or the extracted file before comparing. The ZIP and the firmware inside it have different checksums. On Windows, PowerShell's `Get-FileHash` uses SHA-256 by default. On Linux, `sha256sum` reads the file without opening a serial port.
 
 If a checksum differs, leave the board alone. Make sure you chose the right file and version. Get a fresh copy from the original publisher if necessary. A matching digest verifies the copy against that reference. You still need to trust whoever supplied the reference.
 
@@ -79,6 +79,8 @@ Compare the reported product and version with your file. Check the display and b
 
 **Unreadable text.** Match the firmware's monitor speed under **Settings > Serial Defaults**. Save the setting and reconnect the idle board. Many builds use 115200, but the transfer speed in a flash log doesn't tell you the monitor speed.
 
-Use only trusted firmware on equipment and networks you have permission to test. **Evil Portal** can collect private input. Never use real credentials in a demonstration. The earlier M5 examples credited RedneckNetrunner and 7h30th3r0n3's Evil-M5Project. Consult the license supplied with the actual file before sharing a copy.
+Use only trusted firmware on equipment and networks you have permission to test. **Evil Portal** can collect private input. Never use real credentials in a demonstration. Check the license that came with your file before sharing a copy.
+
+Thanks to RedneckNetrunner and 7h30th3r0n3's Evil-M5Project, both credited in the earlier M5 examples.
 
 [esptool by Espressif](https://github.com/espressif/esptool) | [custom.json](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/custom.json)

@@ -2,7 +2,7 @@
 
 The image preview and write controls are in development for 2.1. You won't find them in 2.0.1.
 
-Tails is a live operating system for privacy that uses Tor for internet access. The Tails project publishes a USB image for amd64 PCs. Cyber Controller can help you put that image on a stick. The first test is whether it starts on the computer where you plan to use it.
+Tails is a live operating system built for privacy. It uses Tor for internet access. Cyber Controller writes the Tails project's USB image for amd64 PCs to a stick. Test the stick first by booting it on the computer where you plan to use it.
 
 **If your stick already holds Tails, pause here.** Writing a fresh image replaces the entire drive, including Persistent Storage. If you want to keep an existing setup, read the Tails project's upgrade instructions first. Check your backup before you risk the only copy.
 
@@ -10,7 +10,7 @@ Tails is a live operating system for privacy that uses Tor for internet access. 
 
 Read the [Tails system requirements](https://tails.net/doc/about/requirements/) for your machine and the current minimum drive size. Check the processor as well as the memory. A computer sold as 64-bit could be an ARM device, which won't run this amd64 image.
 
-Use a dedicated stick. Leave room for the files you plan to keep if you want Persistent Storage. You don't need to make partitions in advance. For this job the catalog uses a disk image ending in `.img`. Copying that file onto a formatted stick won't give you the same result as writing the image.
+Use a dedicated stick. Leave room for the files you plan to keep if you want Persistent Storage. You don't need to make partitions in advance. The catalog lists a disk image ending in `.img`. Copying the file onto a formatted stick won't write the disk image.
 
 ## Prepare a copy on this computer
 
@@ -26,7 +26,7 @@ Check **Release** and **Image** against the download you wanted. Under **Verific
 
 If the signature couldn't be verified, stop before you agree to erase the drive. Use the project's [download verification instructions](https://tails.net/install/download/). A matching SHA-256 checksum alone can't tell you who published the file. If the signature or checksum fails, don't use the image.
 
-If you see **Unverified**, use **Discard preview** and resolve the missing checks. The preview expires after 15 minutes. Prepare it again if you need more time.
+If you see **Unverified**, choose **Discard preview** and resolve the missing checks before you try again. The preview expires after 15 minutes. If you run out of time, prepare the image again.
 
 Compare **Target** with the stick once more before ticking the erase acknowledgement. **Write image to reviewed drive** replaces every volume. Don't swap drives, even for another of the same model. Once writing starts you can't cancel it here. Wait for **image written and read back** before ejecting.
 
