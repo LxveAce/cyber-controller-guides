@@ -16,14 +16,25 @@ HEADER = """# Cyber Controller guides
 If something stopped halfway through, [check the last message](docs/setup-troubleshooting.md)
 before trying another write.
 
-These guides follow the [dev workspace](https://github.com/LxveAce/cyber-controller/tree/dev).
-Your installed version may differ. Each project has a printable copy.
+These guides follow [the development version](https://github.com/LxveAce/cyber-controller/tree/dev)
+for 2.1. The source says `2.1.0-beta.1`. It hasn't been released.
+The latest [release](https://github.com/LxveAce/cyber-controller/releases/tag/v2.0.1) is 2.0.1.
+Each guide below has a printable copy.
 
-- To read a board, open **Device > Dashboard**. Select its port under **Devices** and click **Connect**.
-- To change firmware, leave the port free. Open **Device > Firmware** and search by project name.
-  **Not available from this workspace** gives the reason when there's no **Flash** button.
-- To make a PC boot stick, open **Device > Software OS**. The page prints a command.
-  Running it can erase the entire drive.
+## Where to start
+
+- [Windows Setup](guides/windows-setup.md) explains which parts to keep and how to add one later.
+- [Board warnings and STOP ALL](guides/board-warnings.md) explains what a pending stop means.
+  Check the equipment even when the app says **Sent**.
+- [Firmware and backups](guides/firmware.md) covers build choice and recovery.
+  For your own binary, use [Your firmware files](guides/custom-local-bin.md).
+- [Scanner Nodes](guides/quartermaster-node.md) is for Quartermaster boards.
+  [Wireless node records](guides/wireless-nodes.md) and [Meshtastic](guides/meshtastic.md)
+  share **Device > Mesh** but use separate systems.
+- [Software radio](guides/radio.md) covers reception and recordings.
+  Use [Drive](guides/surveys.md) for survey files and [Map](guides/maps.md) for trails and offline tiles.
+- For a [PC boot stick](#pc-boot-sticks), open **Device > Software OS**.
+  Preparation leaves the drive alone. Writing erases every volume.
 
 Use only equipment and networks you own or have explicit permission to test.
 Deauth can disconnect people. Evil Portal can collect private input. Never transmit interference.
@@ -54,7 +65,7 @@ def render() -> str:
     for project in projects:
         groups.setdefault(project["group"], []).append(project)
 
-    lines = [HEADER, f"## Find a project ({len(projects)} guides)", ""]
+    lines = [HEADER, f"## Guide index ({len(projects)} guides)", ""]
     for group, entries in groups.items():
         lines.extend([f"### {group}", "", "| Guide | What to look for | Print |", "|---|---|---|"])
         for entry in sorted(entries, key=lambda item: item["name"].casefold()):

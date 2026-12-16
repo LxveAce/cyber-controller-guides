@@ -1,8 +1,8 @@
 # Which projects have guides?
 
-The [index](README.md) has **30 guides**. Of those, 26 match a firmware profile. The Arch, Kali Live and Tails guides use the separate OS catalog. The outage guide uses **Hunt > Incidents**.
+The [index](README.md) has **39 printable guides**. Of those, 27 match a firmware profile, including Quartermaster Node. Four use the separate PC image catalog, one each for Arch, Kali Live, Parrot OS Security and Tails. The other eight cover workspace tasks, including incident reports. The three setup and support pages in `docs/` are separate.
 
-The [profile folder](https://github.com/LxveAce/cyber-controller/tree/dev/src/config/profiles) on dev at `2d5c4355` contains 52 JSON files. Count one profile per file, including unavailable rows. A profile may name several boards. A board can also appear in more than one profile.
+The [profile folder](https://github.com/LxveAce/cyber-controller/tree/dev/src/config/profiles) at `688d5ad3` contains 53 JSON files. Count one profile per file, including unavailable rows. A profile may name several boards. A board can also appear in more than one profile. These counts describe the development source for 2.1. They don't establish hardware support or availability in 2.0.1.
 
 To repeat the count, run this in the guides checkout. Pass the path to your Cyber Controller checkout in place of `../cyber-controller`.
 
@@ -18,6 +18,8 @@ guides = {p.stem for p in Path("guides").glob("*.md")}
 projects = json.loads(Path("data/projects.json").read_text(encoding="utf-8"))
 covered = {p["profile"] for p in projects if p["slug"] in guides} & profiles
 print(len(profiles), "profiles,", len(covered), "covered,", len(guides), "guides")
+print(sum(p["profile"] == "(os_catalog)" for p in projects), "PC image guides")
+print(sum(p["profile"] == "(none)" for p in projects), "workspace guides")
 print(*sorted(profiles - covered), sep="\n")
 PY
 ```

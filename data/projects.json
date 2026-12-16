@@ -71,7 +71,7 @@
     "repo": "ArgeliusLabs/Chasing-Your-Tail-NG",
     "profile": "cyt_ng.json",
     "danger": null,
-    "workspace": "Source only. Linux and Kismet, no ESP32 image."
+    "workspace": "Tail Detect scores and the separate Linux analyzer"
   },
   {
     "slug": "esp32-div",
@@ -191,7 +191,7 @@
     "repo": "meshtastic/firmware",
     "profile": "meshtastic.json",
     "danger": null,
-    "workspace": "Heltec LoRa V3 or V4"
+    "workspace": "Heltec images, node status and the Mesh inbox"
   },
   {
     "slug": "minigotchi-v3",
@@ -317,7 +317,7 @@
     "repo": "https://github.com/EFForg/rayhunter",
     "profile": "rayhunter.json",
     "danger": null,
-    "workspace": "Device > Dashboard > Orbic / rayhunter"
+    "workspace": "Orbic service, recording state and report coverage"
   },
   {
     "slug": "kali-arm",
@@ -341,7 +341,7 @@
     "repo": "https://github.com/jayofelony/pwnagotchi",
     "profile": "pwnagotchi.json",
     "danger": null,
-    "workspace": "SD writing unavailable in this workspace"
+    "workspace": "SD card images, the old catalog warning and readback"
   },
   {
     "slug": "raspyjack",
@@ -353,7 +353,7 @@
     "repo": "https://github.com/7h30th3r0n3/RaspyJack",
     "profile": "raspyjack.json",
     "danger": null,
-    "workspace": "Installer only. No bootable image."
+    "workspace": "SD profile and Raspberry Pi OS installer limits"
   },
   {
     "slug": "kali-linux-usb",
@@ -401,7 +401,7 @@
     "repo": "",
     "profile": "custom.json",
     "danger": "",
-    "workspace": "No local file picker on Firmware"
+    "workspace": "Inspect a file and check placement before writing"
   },
   {
     "slug": "jammer-detection",
@@ -414,5 +414,118 @@
     "profile": "(none)",
     "danger": null,
     "workspace": "Hunt > Incidents. Check a report after an outage."
+  },
+  {
+    "slug": "firmware",
+    "name": "Firmware and backups",
+    "group": "Workspace",
+    "category": "Workspace",
+    "backend": "workspace",
+    "chips": [],
+    "repo": "",
+    "profile": "(none)",
+    "danger": null,
+    "workspace": "Build choice, pre-flash backup, restore and queue"
+  },
+  {
+    "slug": "wireless-nodes",
+    "name": "Wireless node records",
+    "group": "Workspace",
+    "category": "Workspace",
+    "backend": "workspace",
+    "chips": [],
+    "repo": "",
+    "profile": "(none)",
+    "danger": null,
+    "workspace": "What provisioning saves and why messages don't arrive"
+  },
+  {
+    "slug": "quartermaster-node",
+    "name": "Quartermaster Node",
+    "group": "ESP32",
+    "category": "Scanner nodes",
+    "backend": "esptool",
+    "chips": [
+      "esp32c5",
+      "esp32c3",
+      "esp32c6",
+      "esp32s3"
+    ],
+    "repo": "valleytechsolutions/Quartermaster",
+    "profile": "quartermaster_node.json",
+    "danger": "",
+    "workspace": "First install, board health, survey plans and hubs"
+  },
+  {
+    "slug": "parrot-usb",
+    "name": "Parrot OS Security (USB)",
+    "group": "PC boot sticks",
+    "category": "PC boot stick",
+    "backend": "sd/usb-writer",
+    "chips": [],
+    "repo": "https://parrotsec.org",
+    "profile": "(os_catalog)",
+    "danger": null,
+    "workspace": "Security amd64 ISO and the signed hash list"
+  },
+  {
+    "slug": "radio",
+    "name": "Software radio",
+    "group": "Workspace",
+    "category": "Workspace",
+    "backend": "workspace",
+    "chips": [],
+    "repo": "",
+    "profile": "(none)",
+    "danger": null,
+    "workspace": "Receiver checks, decoder jobs, audio and aircraft captures"
+  },
+  {
+    "slug": "surveys",
+    "name": "Surveys and uploads",
+    "group": "Workspace",
+    "category": "Workspace",
+    "backend": "workspace",
+    "chips": [],
+    "repo": "",
+    "profile": "(none)",
+    "danger": null,
+    "workspace": "Record a drive, import logs and review file receipts"
+  },
+  {
+    "slug": "maps",
+    "name": "Maps and offline tiles",
+    "group": "Workspace",
+    "category": "Workspace",
+    "backend": "workspace",
+    "chips": [],
+    "repo": "",
+    "profile": "(none)",
+    "danger": null,
+    "workspace": "Compare a survey with a trail and check street coverage"
+  },
+  {
+    "slug": "board-warnings",
+    "name": "Board warnings and STOP ALL",
+    "group": "Workspace",
+    "category": "Workspace",
+    "backend": "workspace",
+    "chips": [],
+    "repo": "",
+    "profile": "(none)",
+    "danger": null,
+    "workspace": "Pending stops, reconnect warnings and activity history"
+  },
+  {
+    "slug": "windows-setup",
+    "name": "Windows Setup",
+    "group": "Workspace",
+    "category": "Workspace",
+    "backend": "workspace",
+    "chips": [],
+    "repo": "",
+    "profile": "(none)",
+    "danger": null,
+    "workspace": "Optional components, installer upgrades and portable updates"
   }
 ]
