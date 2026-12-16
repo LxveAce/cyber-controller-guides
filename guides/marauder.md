@@ -64,6 +64,6 @@ If you see **Write may have happened**, keep the log and check which version sta
 
 If verification itself failed and the connection was unstable, try a shorter data cable directly on the computer. For a subsequent attempt, **Settings > Flash Defaults > Flash baud** lets you save a lower rate such as 115200. If verification keeps failing at the same address with a stable connection, stop. Include the address, board revision and build name when you ask for help.
 
-JustCallMeKoko maintains ESP32 Marauder. Earlier guides cite GPL-3.0. Check the release license before redistributing.
+Just Call Me Koko maintains ESP32 Marauder. ESP32 Marauder is MIT-licensed. Check the release license before redistributing.
 
 [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder) | [marauder.json](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/marauder.json)
