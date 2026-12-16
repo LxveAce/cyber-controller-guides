@@ -1,5 +1,7 @@
 # Looking for Kali on a Raspberry Pi?
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 OffSec publishes ARM builds of Kali Linux for small computers, including Raspberry Pi boards. These are operating system images. The Pi starts from its own storage and runs Kali itself.
 
 Before you buy a card reader or try another cable, check which Kali entry you're looking at. Cyber Controller lists two quite different things under the same project name.
@@ -12,7 +14,7 @@ Open **Device > Firmware**, leave **All categories** selected and type **Kali Li
 
 The profile names Raspberry Pi (ARM64). Its download address leads to a directory of ARM images. The app doesn't pick a release or match a file in that directory to your board. You'll see the same message whether you have a microSD card inserted or an empty reader.
 
-The **Kali Linux (Live)** choice on **Device > Software OS** is for amd64 PCs. That page can produce a command with a USB drive at the end. Selecting a card reader there won't change the processor the image was built for. Leave the card alone if that's the only Kali choice you see.
+The **Kali Linux (Live)** choice on **Device > Software OS** is for amd64 PCs. That page can prepare and write a PC image. **SD card images** on **Device > Firmware** lists Pwnagotchi and RaspyJack only. Selecting a card reader there won't change the processor the image was built for. Leave the card alone if that's the only Kali choice you see.
 
 ## Match the image to the board
 

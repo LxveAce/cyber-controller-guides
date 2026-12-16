@@ -1,10 +1,12 @@
 # RaspyJack on a Raspberry Pi
 
+The SD card panel is in development for 2.1. It isn't in 2.0.1.
+
 RaspyJack is a network testing toolkit by 7h30th3r0n3. It runs on Raspberry Pi OS and has a menu for a small LCD fitted to the Pi. If you came here with a blank card and a copy of the project, there's an important distinction between the two things you need. Raspberry Pi OS starts the computer. The RaspyJack installer expects that operating system to be there already.
 
 RaspyJack includes tools for traffic interception and credential collection. Get explicit permission for physical access to the equipment and for the network test itself. Keep the Pi off other people's networks. If you're checking a secondhand unit, assume it could contain private records or start software you didn't configure.
 
-## Why there's no image to choose
+## Check whether there's an image
 
 1. Open **Device > Firmware**. Set the category to **All categories** so an earlier filter doesn't hide the row.
 2. In **Search firmware**, type **RaspyJack**. Expand **Not available from this workspace** if you've collapsed it.
@@ -14,7 +16,9 @@ RaspyJack includes tools for traffic interception and credential collection. Get
 
 The profile refers to an installation script for Raspberry Pi OS. A ZIP of the project files doesn't contain a ready-to-boot disk just because the download is called a release. Renaming that archive to end in `.img` won't turn it into one.
 
-You can check the row without connecting the Pi. There's no missing port to find, and changing the serial speed won't help. The **Software OS** page lists operating systems for PCs. Its **Get flash command** button can't put RaspyJack on the card. Don't try a PC image to see whether the reader works. A whole-drive write would replace every partition on the card.
+You can check the row without connecting the Pi. There's no missing port to find, and changing the serial speed won't help. The **Software OS** page lists operating systems for PCs. Its writer doesn't install RaspyJack. Don't try a PC image to see whether the reader works. A whole-drive write would replace every partition on the card.
+
+Under **Device > Firmware**, the separate **SD card images** panel lists RaspyJack under **Image profile**. That entry alone doesn't establish a download. **No supported image release found** means the lookup found nothing the writer can use. A script and a bootable disk image aren't interchangeable.
 
 ## Check the parts you have
 

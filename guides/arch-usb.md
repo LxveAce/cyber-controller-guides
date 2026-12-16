@@ -1,5 +1,7 @@
 # Make an Arch Linux installer USB
 
+The image preview and write controls are in development for 2.1. You won't find them in 2.0.1.
+
 The Arch Linux project publishes an x86_64 installer ISO for PCs. Make the stick on a computer running Cyber Controller, then take it to the PC where you want Arch. You can stop at the installer prompt to test the stick.
 
 There are two separate decisions about erasing disks here. **Making the stick replaces every partition on it.** Later, installing Arch can erase a disk inside the PC. Keep backups of both somewhere else, and unplug the backup drive before you begin.
@@ -8,26 +10,24 @@ There are two separate decisions about erasing disks here. **Making the stick re
 
 Check the ISO size on the Arch download page. Use a dedicated USB stick with room for the whole image. Free space on a particular partition doesn't matter because the writer replaces the partition layout. You don't need to format the stick or unpack the ISO.
 
-Have an internet connection for the download and space for a copy of the ISO on the computer. You'll also need the `cyber-controller` command in a local terminal. On Linux and macOS the writer checks for administrator rights before asking you to erase anything. On Windows you may need an elevated terminal for raw disk access.
+Allow space on this computer for another copy of the ISO. On Linux and macOS the app checks for administrator rights. Use the computer holding the stick.
 
-## Get the command
+## Prepare the installer
 
-1. Insert the stick and open **Device > Software OS**.
-2. Choose **Arch Linux** under **Operating System**. The description should mention the x86_64 installer.
-3. Look for the drive name and capacity in **Target USB (removable)**. If the stick was already in when you opened the page and you're unsure which entry it is, eject it safely, click **Rescan**, then insert it and scan again. Look for the entry that came back.
-4. Click **Get flash command**. In **Log**, find the line beginning with `cyber-controller --flash-os arch --target`. Check the device at the end before you copy the whole line.
+1. Open **Device > Software OS**. Choose **Arch Linux** under **Operating system**.
+2. Under **Image source**, use **Download latest available release** for the release feed. A failed lookup can fall back to the pinned entry. **Download pinned release** still needs a connection. For **Local image (offline)**, supply the full path to the matching pinned `.iso`.
+3. Insert the stick. Click **Rescan** and check the model, size and volumes under **Target drive**. An external SSD can appear here too. The writer excludes drives of 256 GiB or larger.
+4. Click **Prepare image**. Wait for the preview. The drive is still untouched.
 
-Nothing has been written yet. Run the command in the computer's terminal. Keep the confirmation prompt enabled.
+**Get flash command for source installs** shows an optional command. It doesn't include your drive selection. The command asks for the drive and confirmation separately.
 
 ## Check the release before you answer
 
-The command looks up the ISO and its SHA-256 checksum in Arch's release feed. It also looks for the signing key fingerprint there. The separate `.sig` file signs the ISO itself.
+Compare **Release**, **Image** and **SHA-256** with the intended Arch download. Read **Verification**. Arch signs the ISO itself with a separate `.sig` file. The live feed can supply a key fingerprint. The pinned Arch entry has no fingerprint, and offline preparation checks only the pinned digest.
 
-Read the messages above the erase question. If you see **using bundled version**, the lookup failed and the app has used a saved release entry. It may still need to download the ISO. Compare that version with the one on Arch's download page.
+If you see **SHA-256 matched** without a verified signature, follow Arch's verification instructions before going further. **Unverified** means neither check was confirmed. Use **Discard preview** if you can't establish the source. A failed check is a reason to get a fresh image and matching signature.
 
-If the terminal reports a missing fingerprint or a skipped GPG check, stop and verify the ISO using Arch's instructions. A matching checksum tells you whether the file matches the published digest. You still need to establish who signed it. If either check fails, get a fresh copy from Arch and its matching signature.
-
-At **ERASE EVERYTHING**, compare the model, capacity and volume labels against your stick. If you're sure, type the device path the prompt requests. Leave the stick connected through **verifying write (read-back)**. Wait for **Arch Linux USB is ready** before ejecting it.
+The preview expires after 15 minutes. Compare **Target** with the stick again. Only then tick the erase acknowledgement and click **Write image to reviewed drive**. You can't cancel once writing starts. Wait for **image written and read back** before ejecting. If progress disappears, use **Check status**.
 
 ## Boot the installer
 
@@ -37,8 +37,8 @@ For the next step, follow the [Arch installation guide](https://wiki.archlinux.o
 
 ## Where did it stop?
 
-- **Drive selection refused** means the command couldn't confirm the target. If you moved the stick, get a fresh command. Don't reuse a path from an earlier scan.
-- **Read-back verification FAILED** means the writer couldn't confirm the copy. Try a direct port and a known-good stick before making another copy. Leave the suspect one out of the boot menu.
+- If the app refuses the drive, check the reason and rescan. If you moved the stick, prepare a new preview. Don't reuse a path from an earlier scan.
+- A failed read-back leaves the copy in doubt. Try a direct port and a known-good stick before making another copy. Leave the suspect one out of the boot menu.
 - If the PC skips the stick, check USB boot support and try another port. For a firmware security warning, check the Arch instructions for your boot mode before changing any settings.
 - If you saw the installer but the installed system won't start after removing the stick, check the internal disk's boot entry and the boot mode used during installation. Rewriting the USB won't repair that entry.
 

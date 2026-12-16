@@ -1,6 +1,8 @@
-# Why Pwnagotchi has no card picker
+# Check the Pwnagotchi card warning
 
-Pwnagotchi runs on a Raspberry Pi. A small display can show a face and activity on the device. Cyber Controller's profile points to the jayofelony fork of evilsocket's project. You'll find its name in the firmware list even though the workspace can't write the Pi's microSD card.
+The SD card panel is in development for 2.1. It isn't in 2.0.1.
+
+Pwnagotchi runs on a Raspberry Pi. A small display can show a face and activity on the device. Cyber Controller's profile points to the jayofelony fork of evilsocket's project. The firmware catalog and the card writer show different information about this project.
 
 **Treat this as active radio equipment.** Pwnagotchi can send deauthentication frames that disconnect Wi-Fi clients and can collect handshakes. A board can do that without a command from your computer. Keep it powered off outside a controlled, authorized lab. Permission to collect traffic doesn't imply permission to test passwords. Protect any captures and keep them out of support requests.
 
@@ -10,7 +12,7 @@ Open **Device > Firmware** and leave **All categories** selected. Type **Pwnagot
 
 > Writing SD card images is not available in the workspace yet.
 
-That's a limit of this page. No new driver or extra permissions will change it. **Target Port** is for boards that use a serial connection. A microSD reader presents storage to your computer, so you won't find it by watching the port list.
+That message is out of date. The same page has a separate **SD card images** panel with Pwnagotchi under **Image profile**. A profile name doesn't guarantee a supported release. **Target Port** is for boards that use a serial connection. A microSD reader presents storage to your computer, so you won't find it by watching the port list.
 
 **Device > Software OS** has a USB drive picker, but its images are for PCs. Don't choose one of those images as a test. A reader can show up as a drive even when the image you've chosen couldn't possibly boot on the Pi.
 
@@ -27,6 +29,8 @@ For a card, check the space needed for the uncompressed image and leave room for
 Save the unit's identity and configuration in a private backup. Check that you can read the backup before making changes. Keep any sensitive records separate and follow the retention rules for your lab. **Writing an image replaces the entire card.** A small partition visible on your desktop may be only part of what's on it.
 
 If the computer asks to format the card, decline. Check whether the reader sees the expected capacity. If the card disconnects partway through a read, try a different port or reader before assuming the data is gone. If a write failed verification, don't boot that copy.
+
+**Request safe stop** can't interrupt a write that's already underway. Keep the card connected through readback. **Readback verified. The card image matches.** means the bytes matched. It tells you nothing about whether the Pi will boot or what it might transmit.
 
 Use the fork's documentation to check the first-start expectations for your release. Cyber Controller has no Pwnagotchi setup page or live status panel. You can't use a missing entry in **Terminal** to decide that the Pi failed to boot.
 
