@@ -34,7 +34,7 @@ The board names and page labels follow [Cyber Controller](https://github.com/Lxv
 | GhostESP | GhostESP-Revival | GPL-3.0 |
 | HaleHound-CYD | Jesse C. Hale | Proprietary. The license also credits CiferTech's original ESP32-DIV under MIT. |
 | Hydra32 (ESP32-Deauther) | SameerAlSahab | GPL-3.0. The old project link now leads to Hydra-ESP. |
-| ESP32 Marauder | JustCallMeKoko | Earlier guides cite GPL-3.0. The current repository license is unconfirmed. |
+| ESP32 Marauder | Just Call Me Koko (justcallmekoko) | [MIT license](https://github.com/justcallmekoko/ESP32Marauder/blob/master/LICENSE) |
 | MCLite and its parent project MeshCore | laserir and the MCLite contributors, Scott Powell and the MeshCore contributors | MIT for both |
 | Meshtastic firmware | Meshtastic project | GPL-3.0 |
 | Minigotchi ESP32 | dj1ch | GPL-3.0 |
