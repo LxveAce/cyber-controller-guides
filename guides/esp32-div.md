@@ -1,5 +1,7 @@
 # ESP32-DIV on a classic ESP32 or an S3
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 CiferTech's ESP32-DIV is a handheld tool for Wi-Fi and Bluetooth testing. The stock firmware uses the controls on the device. Cyber Controller can install a release and show serial output, but you can have a working DIV with very little in the terminal.
 
 ## Match the hardware before the version
@@ -19,17 +21,21 @@ If you're building a unit, use the [CiferTech hardware notes](https://github.com
 1. Connect the assembled board with a USB data cable. In **Device > Dashboard**, use **Scan Ports** if the port is missing. Select the board and click **Disconnect** if it already has a serial session.
 2. Close other serial tools. In **Device > Firmware**, select the board under **Target Port**. Enter **ESP32-DIV** in **Search firmware**.
 3. Open **No build chosen**. Compare the name with your hardware and [CiferTech's release](https://github.com/cifertech/ESP32-DIV/releases). If the picker gives you two classic ESP32 choices, the chip check has done all it can. You need to settle CYD versus v1.
-4. Click **Flash**. Confirm the overwrite only when the firmware and port match. Watch **Flash output** and leave the board connected until you see a final result.
+4. Review the [write mode and backup](firmware.md). For an individual write on this computer with remote access off, you can select **Back up this board before flashing**. Click **Flash**. Confirm the overwrite only when the firmware and port match. Watch **Flash output** and leave the board connected until you see a final result.
 
-The release file contains the application. Cyber Controller also fetches a bootloader and partition table for the chip, plus a file named `boot_app0.bin`. If the log names a file under `tools/esp32s3` or `tools/esp32`, that can be part of the same install. Save the exact filename if a download fails. Don't treat the application as a complete image.
+The release file contains the application. For a full install Cyber Controller also fetches a bootloader and partition table for the chip, plus a file named `boot_app0.bin`. If the log names a file under `tools/esp32s3` or `tools/esp32`, that can be part of the same install. Save the exact filename if a download fails. Don't treat the application as a complete image.
 
 ## Check the controls after startup
 
 Look for a stable display and try the normal menu controls. A verified write tells you the data reached flash. It can't check screen orientation or a button. If a menu is unreadable, go back to the board marking before assuming the screen needs repair.
 
-To read any status lines, select the port on the Dashboard and click **Connect**. Expand **Serial Terminal** and check which port is in the heading. You can also open **Terminal** for a separate view per connected device. Stock DIV uses touch or buttons. The serial fork has a different interface. Don't expect the stock board to copy everything on screen into **Hunt > Targets**.
+To read any status lines, select the port on the Dashboard and click **Connect**. Expand **Serial Terminal** and check which port is in the heading. You can also open **Terminal** for a separate view per connected device. Stock DIV uses touch or buttons. The **Outside the firmware catalog** note says the serial fork hasn't shipped. Don't expect the stock board to copy everything on screen into **Hunt > Targets**.
 
 Keep offensive functions within a lawful, authorized test. **Deauth** can disconnect clients. A **captive portal** can collect private input, and **replay** sends a signal again. Respect the **CONTROLLED-LAB-ONLY WARNING**. Jamming can disrupt other people's equipment. Heed the **ILLEGAL TRANSMISSION WARNING** and never transmit interference. Check local rules even for passive reception. **Disconnect** releases the serial connection. Check the handheld itself to make sure any activity has ended.
+
+## Read a saved survey
+
+To see a saved ESP32-DIV CSV, open **Drive > Files > Open a wardrive log**. Enter the **Full local file path** on the computer running the app and choose **Open log**. Review any rejected rows before looking at **Map > Layers**. A blank spot on the map may be a row without a usable fix.
 
 ## If the screen stays dark
 

@@ -1,5 +1,7 @@
 # Bruce on a handheld or an ESP32 board
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 BruceDevices, Pr3y and contributors maintain Bruce. It puts tools for working with hardware and radio devices on a handheld. A Cardputer gives you a keyboard and screen. On the bench you can also use Cyber Controller to read the board's replies over USB. If Bruce is already running, skip the install and try the shell check below.
 
 ## Read the model number, then check the parts
@@ -21,12 +23,12 @@ For an external module, compare its supply and logic levels with the manufacture
 
 ## Install the standalone build
 
-Save the current configuration and any files you care about. Keep a private copy of the card. Cyber Controller won't make that backup for you. Use a trusted firmware release and a computer you control. BadUSB functions can make a connected board act like a keyboard.
+Save the current configuration and any files you care about. Keep a private copy of the card. A flash backup doesn't cover the removable card. Use a trusted firmware release and a computer you control. BadUSB functions can make a connected board act like a keyboard.
 
 1. Open **Device > Dashboard**. Connect a USB data cable and click **Scan Ports**. Note the new port in **Devices**. If the port is open in an idle session, click **Disconnect**. Close any other serial monitor.
 2. In **Device > Firmware**, click the board's row under **Target Port**. Search for **Bruce** and open **No build chosen**. Give the list a moment to fetch the release.
 3. Check both parts of the choice. Match the board name, then look for **[LAUNCHER loader]**. For standalone Bruce, choose the matching build without that suffix. A launcher and a standalone image can name the same board.
-4. Click **Flash**. Confirm only if the firmware and port in the question are right. A write can replace the previous installation. Keep the board connected until you have a final result under **Flash output**.
+4. Check that the standalone file is **Selected** under **Find and compare builds**. Leave **Profile setting** for this merged image. **App only** can't split it. For a local [backup](firmware.md) with remote access off, tick **Back up this board before flashing**. Click **Flash**. Confirm only if the firmware and port in the question are right. A write can replace the previous installation. Keep the board connected until you have a final result under **Flash output**.
 5. If the page asks you to choose a build again, it has narrowed the choices to the chip that answered. Check the model and loader suffix again. Don't take the closest match if the right build is missing.
 
 ## Read a reply from Bruce

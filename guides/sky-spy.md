@@ -1,5 +1,7 @@
 # Sky-Spy and drone Remote ID
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 Sky-Spy is Colonel Panic's receiver for drone Remote ID broadcasts. A report can contain an aircraft identifier and location information. An aircraft ADS-B receiver listens for a different kind of broadcast. If you're looking at a list of crewed flights, that list won't tell you whether Sky-Spy is working.
 
 Keep reception passive and lawful. Check whether you're allowed to record and retain the information before saving it. Don't publish operator locations, approach an operator or interfere with a flight.
@@ -33,7 +35,7 @@ Close the uploader and its serial monitor. Use a USB data cable to attach the re
 2. Expand **Serial Terminal**. Match the port beside its heading to the receiver. With several devices connected, you can also open **Terminal** and select the individual port.
 3. Check for a readable startup message or status text from the board. A connection message from Cyber Controller only tells you about the serial link. Compare anything the board prints with the documentation for the installed version.
 
-The workspace has no dedicated Sky-Spy report decoder. If the board prints structured text, you can read that text in the terminal. You shouldn't expect the app to turn those lines into markers on a flight map.
+**Offline Data** offers **Drone Remote ID** under **Decoder**. It expects drone-mesh-mapper output. The workspace has no dedicated Sky-Spy report decoder. If the board prints structured text, you can read that text in the terminal. You shouldn't expect the app to turn those lines into markers on a flight map.
 
 ## No sound, no text or no reports?
 

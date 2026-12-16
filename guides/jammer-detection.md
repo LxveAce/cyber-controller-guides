@@ -1,5 +1,7 @@
 # Check a report after a wireless outage
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 A dropped connection alone can't tell you whether someone jammed the radio. Before restarting everything, write down which of your devices lost service and when. Check whether a wired device on the same network still works. If the access point lost power or its internet connection went down, the explanation may be in the router log.
 
 Compare the times with your own equipment's ordinary behavior. A sensor that reports every half hour will leave gaps even on a good day. If a service is critical, use a working wired connection or your site's backup plan while you investigate.
@@ -19,7 +21,7 @@ The table keeps file order. **Claimed uptime** can start over when a device rest
 
 ## Why some lines seem to disappear
 
-The counts above the table cover the whole report. The number beside the filters covers just the rows you asked to see. Set **Category** back to **all** before checking **Status** for the following cases.
+The counts above the table cover the whole report. The number beside the filters covers just the rows you asked to see. Use **Search** for part of a status, category or reason. It ignores case and accepts up to 256 characters. Rejected rows can have a blank category. Clear the search and set **Category** back to **all** before checking **Status** for the following cases.
 
 - **unsupported** means the reader understood the record format but didn't recognize the event type.
 - **malformed** means it couldn't accept the record. Check **Reason** and compare **Line** with the original file. A line over 16 KiB or an incomplete JSON object can cause this.

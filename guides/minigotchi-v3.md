@@ -1,5 +1,7 @@
 # Finding MinigotchiV3
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 Minigotchi is dj1ch's Pwnagotchi-inspired firmware for a microcontroller. It can collect Wi-Fi handshake data. If you have an old board or an unfamiliar build, read its notes before connecting power. A USB cable can start the firmware as soon as you plug it in.
 
 **Deauth can disconnect nearby clients.** Don't assume an existing installation starts in a passive mode. Keep unknown boards unpowered outside an authorized, controlled lab. Use only equipment you have explicit written permission to test, and check local radio rules. Treat any captured traffic as private.
@@ -23,7 +25,7 @@ You can check the catalog with the board unplugged.
 2. Type **MinigotchiV3** without a space or hyphen. Search matches the display name, so the project name with ESP32 on the end may give you no result.
 3. Look under **Not available from this workspace**. The row says the project publishes source code only. There's no **Flash** button beside the name.
 
-The profile notes describe releases that provide a source archive. That archive contains project files, and a blank board can't boot from it. Changing **Target Port** or **Flash baud** won't add a download. **Custom / local .bin** doesn't open a file chooser here either.
+The profile describes a source archive. A blank board can't boot from it. Changing **Target Port** or **Flash baud** won't add a download. The separate **Your firmware files** panel can inspect a binary. It can't build a source archive. **Capabilities** lists **Profile only** for Minigotchi.
 
 If the board already works, keep the original build information and a private copy of any settings you need. Before replacing anything, make sure you know how to restore it. A full erase can cost you those settings without fixing an incompatible display.
 

@@ -1,5 +1,7 @@
 # Chasing Your Tail NG
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 If you've brought an ESP32 for this one, leave it unplugged. ArgeliusLabs built Chasing Your Tail NG as a Python program for Linux, including Raspberry Pi. It analyzes observations from Kismet to look for devices that keep turning up over time.
 
 That distinction matters if you're about to buy a board. A Raspberry Pi can run the Linux software. The spare ESP32 in your drawer can't run the same download.
@@ -13,6 +15,14 @@ The result appears under **Not available from this workspace**. It says "The pro
 The [Cyber Controller profile](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/cyt_ng.json) includes an ESP32 Generic board entry. Its notes explain the catch. The Python project doesn't supply an ESP32 image. A port listed in **Device > Dashboard** means the computer can see a serial device. It doesn't change which software that device can run.
 
 You can stop troubleshooting USB here. Holding BOOT, switching the serial speed or trying a second cable won't turn a source archive into firmware. Don't erase what's on the board.
+
+## Read the built-in report
+
+Open **Hunt > Tail Detect** to review observations already in Cyber Controller. This view uses the project's method. You don't need the Linux program to read it.
+
+**Minimum persistence** measures how many of four five-minute windows contain an observation for an address. The current window counts. At **0.50**, two windows are enough. Ten reports in the same window still count as one. The app uses Bluetooth LE and Wi-Fi client observations with addresses. An unavailable report says nothing about how many devices met the threshold.
+
+Use **Ignore** for a personal device you recognize. Check **Ignored personal devices** and choose **Restore** beside the device to include it again. These choices and the threshold apply only in this tab. A high score doesn't establish that someone followed you.
 
 ## If you're setting up the Linux program
 

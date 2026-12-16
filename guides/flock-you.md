@@ -1,5 +1,7 @@
 # Flock-You and the camera match label
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 Colonel Panic's Flock-You listens for radio traffic that resembles signals from a Flock Safety automated license plate reader. If you have a board running the Wi-Fi edition, Cyber Controller can read its reports. You can check the serial link without waiting for a detection.
 
 Keep reception passive and check local rules. Work only where you're authorized to monitor. Never interfere with a camera or touch someone else's equipment.
@@ -28,6 +30,10 @@ You may see a readable status line followed by a line of JSON in braces. Cyber C
 In **Hunt > Targets**, check **Source** against the port you were reading. The list is shared with other connected devices. Look for **Flock Safety (OUI/IE match)** under **Vendor**. The letters refer to clues in an address prefix and in information a device sends in a Wi-Fi frame. If there's no network name, **SSID / Name** may show the detection method instead.
 
 A match can't confirm the hardware, its location or who operates it. The separate **Map > Flock / ALPR** page can display camera locations for an area. Its markers don't verify what the board heard. Keep identifiers and locations out of public posts.
+
+## Review your own GPS log
+
+Under **Map > Flock / ALPR**, open **Local GPS log and heatmap**. Enter the **Full local path** to a Flock GeoJSON file and click **Open log**. The limits are 16 MiB and 5,000 features. Compare timestamps with your own trip. A brighter square means more rows there. A long stop can produce many rows at one position. Opening the log leaves the community map unchanged.
 
 ## If the display and the report disagree
 

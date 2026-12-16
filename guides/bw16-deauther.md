@@ -1,5 +1,7 @@
 # BW16 Deauther and the Realtek tool message
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 The BW16 is a Realtek board. Cyber Controller's **BW16 Deauther (RTL8720DN)** entry refers to the precompiled Vampire Deauther bundle distributed by vampel. The board can look much like an ESP32 development kit, right down to the USB connector. The programming tools and firmware aren't interchangeable.
 
 **CONTROLLED-LAB-ONLY WARNING**
@@ -24,6 +26,8 @@ Now open **Device > Firmware**, set **All categories** and search for **BW16**. 
 
 The app checks separately for the **Realtek AmebaD ImageTool**. If the Deauther row appears under **Not available from this workspace**, read the reason printed alongside it. A missing host tool explains why there's no **Flash** button even though the board appears under Devices.
 
+On Windows, **Tools** can report a separate result for `cygwin1.dll`. Finding ImageTool alone doesn't establish that its runtime is present. **Capabilities** lists serial commands and says "Console commands. No screen mirror."
+
 ## Reading a previous installation log
 
 An ImageTool error needs a little context. Keep the line before the error as well as the last line.
@@ -31,7 +35,7 @@ An ImageTool error needs a little context. Keep the line before the error as wel
 - A missing program message concerns the host. If a Windows log mentions a missing runtime library, record its name. Don't download individual DLLs from an unfamiliar site.
 - A SHA-256 mismatch concerns a downloaded part of the bundle. Record the release and filename. Leave the file unused. Changing the serial rate can't change the digest.
 - A synchronization timeout means the tool couldn't establish the expected exchange. A carrier may expose more than one UART. Check the carrier documentation rather than shorting pins based on a photo of a different BW16.
-- If the write started and communication stopped, wait for the tool to finish. **Write may have happened** means the previous installation is uncertain. Save the output before considering recovery. A closed tool window alone doesn't establish success.
+- If the write started and communication stopped, wait for the tool to finish. **Write may have happened** means the previous installation is uncertain. Save the output before considering recovery. Even **Tool finished. Board contents unverified** only tells you that the program finished without reporting an error.
 
 ## What a running board can report
 

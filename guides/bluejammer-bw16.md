@@ -1,5 +1,7 @@
 # BlueJammer-V2 on the firmware list
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 **BW16 controller [LAB-ONLY / illegal to operate]**
 
 EmenstaNougat's BlueJammer-V2 has separate firmware for a controller and a jamming engine. Both names appear when you look up the project. If you have a BW16 in a box of boards and you're trying to work out what someone installed, start with the label and any existing records. Leave the unit unpowered.
@@ -17,6 +19,8 @@ Read the project name as well as the part number. The BlueJammer-V2 controller p
 Change the search to **BlueJammer-V2**. The two matches now refer to different processors. The **ESP32 engine** profile belongs to the other side of the system. The shared release name doesn't make its files interchangeable with the BW16 files.
 
 Both entries carry **illegal-tx**. You may see the label even under **Not available from this workspace**. The app displays the transmission warning independently of whether it finds the software required for a write.
+
+**Capabilities** says "Control map only. No serial commands." It also says "No remote screen." The **Partial** label gives no assurance that the unit is safe to power.
 
 ## Interpreting the tool message
 

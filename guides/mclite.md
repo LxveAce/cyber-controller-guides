@@ -1,5 +1,7 @@
 # MCLite on a T-Deck Plus or T-Watch Ultra
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 MCLite is laserir's fork of MeshCore for a pair of LilyGo handhelds. It lets you send direct messages over LoRa and use encrypted channels away from a phone network. The firmware also supports sharing a GPS position and sending an SOS. Try an ordinary message with someone nearby before you take it out of range of your usual communications.
 
 Cyber Controller has a separate entry for the main MeshCore project. If you're following laserir's instructions, look for **MCLite (MeshCore fork)**. A search for MeshCore alone can turn up both.
@@ -23,9 +25,11 @@ Charge the battery and use a USB cable you know can carry data. If another progr
 1. Connect the handheld. Use **Scan Ports** on the Dashboard if you aren't sure which port appeared. Open **Device > Firmware** and select that port under **Target Port**.
 2. Enter **MCLite** in **Search firmware**. Open **No build chosen** on the **MCLite (MeshCore fork)** row to load the release files.
 3. Read past the first few letters. A name beginning `mclite-watch-v` belongs to the **T-Watch Ultra**. The shorter `mclite-v` belongs to the **T-Deck Plus**. If the naming changes, check [laserir's release notes](https://github.com/laserir/MCLite/releases) before you choose.
-4. Click **Flash**. Check the port and firmware again in the overwrite question. If either is wrong, cancel. Once you confirm, keep the cable connected and follow **Flash output** until it gives a final result.
+4. Use **Find and compare builds** to check the screen variant. Leave **Profile setting** for this merged image. **App only** can't split it. For a local [backup](firmware.md) with remote access off, tick **Back up this board before flashing**. Click **Flash**. Check the port and firmware again in the overwrite question. If either is wrong, cancel. Once you confirm, keep the cable connected and follow **Flash output** until it gives a final result.
 
 The app expects a single merged `.bin` file. The HTML configuration tool you may see among the release downloads isn't firmware. You won't have to enter an address for the image.
+
+**Capabilities** reports **Profile only**. The Meshtastic inbox under **Device > Mesh** can't read MCLite messages.
 
 ## Get a reply before you leave home
 

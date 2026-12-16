@@ -1,5 +1,7 @@
 # OUI-Spy and the Unified Blue build
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 A vendor name in a report can be a useful clue when you're checking your own equipment. OUI-Spy looks at the first part of a Wi-Fi or Bluetooth address and tries to associate it with an organization. That prefix is the OUI, short for organizationally unique identifier.
 
 Colonel Panic maintains several related projects. If you're trying to match a board to the entry in Cyber Controller, look for **OUI-Spy Unified Blue**. The shorter [OUI-Spy project page](https://github.com/colonelpanichacks/oui-spy) describes the family. The [firmware project](https://github.com/colonelpanichacks/oui-spy-unified-blue) is the one the app points to.
@@ -29,6 +31,12 @@ Use a cable you know carries data. Close any upload tool or browser tab that sti
 3. When you're through, return to the board's row and click **Disconnect** before opening another serial monitor.
 
 This profile has no dedicated command list or reader for OUI-Spy reports. The terminal can show text the board sends. Don't assume every vendor it mentions will appear in **Hunt > Targets**.
+
+## Check what the app kept
+
+Under **Hunt > BLE**, click **Refresh reports** and compare **Source** with the connected port. The latest 200 scan reports stay here until the app closes. **Clear scan reports** leaves both **BLE session history** and shared targets intact.
+
+Open **BLE session history** before deciding to save anything. **Memory** holds up to 4,096 reports. **Persistent disk** requires consent because it stores plaintext. It can keep four 16 MiB segments. Use **Save storage choice** and restart for a change to take effect. When full, history refuses new reports. Switching storage doesn't remove old segments.
 
 ## A missing alert
 

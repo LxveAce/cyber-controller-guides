@@ -1,5 +1,7 @@
 # Install Momentum on a Flipper Zero
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 Momentum is Next-Flip's custom firmware for the Flipper Zero. Cyber Controller can install the part that runs on the Flipper itself. If you want the apps and databases supplied with the release too, read the note about the microSD card below before you start. It can save you a second install.
 
 ## Start with the Flipper on its own
@@ -12,12 +14,12 @@ Connect just this Flipper. Quit any desktop updater and close any browser tab th
 
 ## Prepare the installer and your files
 
-1. Open **Device > Dashboard** and expand **Flipper Zero**. Look for a path beside `cli`. Cyber Controller needs `qFlipper-cli` to install Momentum.
-2. On Windows, click **Get qFlipper** if the card offers it. Wait for **qFlipper ready**. On Linux or macOS, install [qFlipper by Flipper Devices](https://github.com/flipperdevices/qFlipper) and make sure `qFlipper-cli` is on PATH.
-3. Choose **Backup internal storage** if available. Enter a private folder on this computer. Watch the Flipper for prompts and check the folder after the backup finishes.
+1. Open **Device > Dashboard** and expand **Flipper Zero**. Look for **qFlipper-cli found** and the source beside it. Cyber Controller needs `qFlipper-cli` to install Momentum.
+2. On Windows, click **Get qFlipper-cli** if the card offers it. Wait for **qFlipper ready**. On Linux or macOS, install [qFlipper by Flipper Devices](https://github.com/flipperdevices/qFlipper) and make sure `qFlipper-cli` is on PATH.
+3. Choose **Backup internal storage** if available. In **Back up to folder**, enter a private folder or use **Browse** where offered. Select **Use folder**. Watch the Flipper for prompts and check the folder after **backup complete**.
 4. Copy the microSD contents separately. Keep the backup and the card copy private, especially if you have saved remotes or access cards.
 
-If the graphical qFlipper app opens but you see no command-line path, check the Momentum row under **Not available from this workspace**. A message about a missing `qFlipper-cli` explains why there's no **Flash** button. The graphical app can still install a package.
+If you see **qFlipper GUI only**, check the Momentum row under **Not available from this workspace**. A message about a missing `qFlipper-cli` explains why there's no **Flash** button. The graphical app can still install a package. After installing the CLI, reopen the workspace when idle if the Firmware list still reports it missing.
 
 ## Install the matching release
 
@@ -27,12 +29,12 @@ For the core firmware in Cyber Controller, follow these steps.
 
 1. If the Dashboard has an open serial connection, select the port and click **Disconnect**. Open **Device > Firmware**.
 2. Select the Flipper under **Target Port**. The page requires a port so Cyber Controller can free it before qFlipper takes over.
-3. Search for **Momentum** and open **No build chosen**. Check the package against Next-Flip's release notes. The profile looks for `.tgz` and `.tar.gz` packages and skips SDK and script archives.
+3. Search for **Momentum** and open **No build chosen**. Use **Find and compare builds** and **Choose** to match the package to Next-Flip's release notes. The profile looks for `.tgz` and `.tar.gz` packages and skips SDK and script archives.
 4. Click **Flash** and read the firmware name and port in the overwrite question. If they match, confirm and leave USB connected until **Flash output** gives a result.
 
 ## After the restart
 
-Check the version on the Flipper. **Flashed** means the tool reported success. Cyber Controller can't verify the installed firmware through qFlipper. If Momentum boots but apps or databases are missing, check that the card is readable and that you installed the resources for this release.
+Check the version on the Flipper. **Tool finished. Board contents unverified** means the tool finished without reporting an error. Cyber Controller can't verify the installed firmware through qFlipper. If Momentum boots but apps or databases are missing, check that the card is readable and that you installed the resources for this release.
 
 For a second check, close the installer and return to **Device > Dashboard**. Click **Scan Ports**, select the Flipper and click **Connect**. If you see **Connected. Not identified yet.**, read the warning before you choose **Identify**. It sends a command. Never use it at an unlock prompt.
 

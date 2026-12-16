@@ -1,5 +1,7 @@
 # Check RayHunter on an Orbic RC400L
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 The Electronic Frontier Foundation's RayHunter looks for unusual cellular signaling that could indicate a cell-site simulator, sometimes called an IMSI catcher. It runs on the hotspot itself. Cyber Controller checks for the service over the network and can install it on an Orbic RC400L.
 
 If you're buying a used hotspot, check the model number on the unit. The card in Cyber Controller is for the RC400L. Similar cases and carrier logos don't establish compatibility. Make sure you can administer the hotspot and that it works on the local network before you change anything. Check your carrier and warranty terms, and use only equipment you're authorized to modify.
@@ -31,6 +33,14 @@ Read the status at the top of the card.
 3. Click **Install rayhunter**. Read the confirmation. **Installing the service modifies the hotspot and reboots it.** Wait until you can spare the connection before you agree.
 4. While the card says **Installing**, keep power connected. A reboot can interrupt Wi-Fi. When the Orbic is back, check which network the computer joined. Reconnect to the Orbic if necessary.
 5. Read the installer result, then click **Check again**. Look for **running** and try **open dashboard**. RayHunter works in the background. Don't wait for a message on the Orbic's own screen.
+
+## Check a recording
+
+When the card says **running**, click **Live view**. Check the transport and recording state. **not recording** and **recording state unknown** are different results. In the second case the app couldn't tell. Battery information appears only when available.
+
+A named recording offers **Report** and **Export HTML**. Read the warning counts by level alongside the informational and skipped counts. If you see **incomplete**, keep the coverage note with your findings. Even a complete report can't confirm a cell-site simulator. A missing report is no evidence of a quiet recording.
+
+**Export HTML** saves `rayhunter-report.html`. Check the contents privately before sharing any excerpt.
 
 ## If the install stops
 

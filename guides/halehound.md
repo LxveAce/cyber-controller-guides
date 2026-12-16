@@ -1,5 +1,7 @@
 # Which HaleHound board do you have?
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 JesseCHale's HaleHound-CYD runs on ESP32 touchscreen boards. It brings Wi-Fi and Bluetooth tools to the display and can use extra hardware for other radio bands and NFC. If you've found HaleHound in Cyber Controller and can't find the **Flash** button beside it, you haven't missed a setting.
 
 ## Check what Cyber Controller can install
@@ -19,6 +21,8 @@ The [HaleHound profile](https://github.com/LxveAce/cyber-controller/blob/dev/src
 
 If a listing only says CYD, ask for a clear photo of the board code. Check exactly which modules are fitted. The profile mentions the CC1101, NRF24L01 and PN532. That doesn't mean a bare touchscreen board comes with any of them. If you need a card or GPS accessory, check the connector and firmware support for that revision before buying.
 
+**Read board** on the Dashboard tells you the chip and capacity. It can't identify a screen. **Detect CYD panel** overwrites what you have with a probe and can suggest a Marauder build. You'll need to reinstall working firmware even if it finds no panel.
+
 ## Starting with a blank board
 
 Use [JesseCHale's installation notes](https://github.com/JesseCHale/HaleHound-CYD) for the exact model. Check the release's instructions for a first install before picking a file. A file marked OTA updates an existing system. Don't write it as a complete image on a blank board. If you can't establish which file or build the project intends for your display, stop there.
@@ -31,7 +35,7 @@ Check the screen after startup. Look for a steady picture and a touch response t
 
 On **Device > Dashboard**, click **Scan Ports**. Select the board, click **Connect** and expand **Serial Terminal**. Make sure the port shown at the top belongs to the CYD. For more than one connected board, use **Terminal** to look at the ports separately.
 
-HaleHound uses its touchscreen for control. The serial connection may show only diagnostic text or pass through data from another device. Don't expect a matching button in Cyber Controller for every menu item or a copy of the screen in **Hunt > Targets**. Use **Disconnect** when you're finished with the port.
+**Capabilities** says "Serial monitor only. Event formats are unverified." HaleHound uses its touchscreen for control. The serial connection may show only diagnostic text or pass through data from another device. Don't expect a matching button in Cyber Controller for every menu item or a copy of the screen in **Hunt > Targets**. Use **Disconnect** when you're finished with the port.
 
 ## If only part of the board works
 

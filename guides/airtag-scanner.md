@@ -1,5 +1,7 @@
 # AirTag Scanner on a CYD or a generic ESP32
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 MatthewKuKanich's ESP32 AirTag Scanner looks for the Bluetooth Low Energy advertisements that AirTags and other Find My trackers send. You can use it to check your own belongings. If your board has a yellow case and a touchscreen, check the display before you spend time trying to read the USB port. There's a separate version for that screen.
 
 ## Can I install it from Cyber Controller?
@@ -10,7 +12,7 @@ You can check without plugging the board in.
 2. Type **AirTag Scanner** into **Search firmware**. The matching group opens even if you had it folded up.
 3. Look under **Not available from this workspace**. The row says "The project publishes source code only, so there is no firmware file to flash."
 
-That's how Cyber Controller classifies the profile. The search filters a list already on the page. It doesn't check the project's latest release. This row has no **Flash** button, and **Custom / local .bin** doesn't give you a file picker here either. A change of USB cable won't affect this part.
+That's how Cyber Controller classifies the profile. The search filters a list already on the page. It doesn't check the project's latest release. This row has no **Flash** button. If you already have a binary, the separate [Your firmware files](custom-local-bin.md) panel can inspect it. A change of USB cable won't affect this part.
 
 If you already have a working scanner, leave its firmware alone and go straight to the connection check below.
 
@@ -31,6 +33,8 @@ Use a cable you've transferred data with before. A power light can come on with 
 3. Look for readable output from the board. The connection line comes from Cyber Controller. A startup message or a report from the scanner tells you more. On a CYD, also check the screen.
 
 If the text is scrambled, click **Disconnect**. In **Settings**, check **Serial Defaults > Default baud** against the build. The profile lists 115200. Click **Save Settings** and reconnect. **Flash baud** affects writing firmware, so changing it won't fix the text.
+
+**Hunt > BLE > BLE scan reports** collects output from connected devices. Check **Source** first. A reported label can be a name or an address. Seeing a familiar name here can't identify a tag or tell you who owns it.
 
 ## When the scanner is quiet
 

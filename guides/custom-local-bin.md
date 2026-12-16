@@ -1,16 +1,16 @@
 # Check a local ESP32 .bin before you write
 
-A project may give you a single download for a new board and a much smaller one for updating a board that already works. Both files can have the same extension. Before you change anything, find out which one you have. You can do that part with the board unplugged.
+The local file controls are in development for 2.1. They aren't in 2.0.1.
 
-## Where the Custom entry leads
+A full install and a smaller update can both end in `.bin`. Check which one you have with the board unplugged.
 
-Open **Device > Firmware**. Leave **All categories** selected and type **Custom** in **Search firmware**. Under **Not available from this workspace**, the **Custom / local .bin** row explains that the file has to come from your computer.
+## Inspect the file without keeping a copy
 
-That's as far as this page goes with a local file. The profile names Espressif's esptool, but there's no **Browse** button, profile import or place to type a flash address. You haven't missed a step in Settings. A port selection won't make a file picker appear.
+Open **Device > Firmware**. The **Custom / local .bin** catalog row can still appear under **Not available from this workspace**. Use **Your firmware files** on the same page. The catalog search only searches projects.
 
-If you want an upstream release and the project has its own available row, clear the search and follow that project's guide. Check its build against your hardware before you accept a write. That path gets the project's release. It won't use a file you happened to save in Downloads.
+Choose the local file and click **Inspect without saving**. The file still goes to the computer running Cyber Controller. Use a trusted computer. The limit is 64 MiB per file. If the transfer stalls for 30 seconds, the app keeps nothing.
 
-If you need your particular build, use the publisher's documented local install method or the build system that produced it. The rest of this guide helps you check what that method needs and read the board in Cyber Controller afterwards.
+Read the type, chip and version alongside the size and SHA-256. A recognizable header can't tell you who built the image or which display it expects. **Check offline firmware coverage** compares local files with shipped definitions. It doesn't look online for a newer release.
 
 ## Keep the file with its instructions
 
@@ -49,17 +49,25 @@ If you're shopping for a board to run a particular image, check that the project
 
 Before replacing the install, export settings using the current firmware's instructions. Take a separate copy of a removable card. Keep keys and private configuration out of shared logs. A full erase can clear persistent settings and the partition table. Make sure you have a way back before agreeing to one.
 
+## Write a checked file
+
+1. In **Your firmware files**, select the checked file and click **Bring in file**. Note the name the app gives it. **Refresh files** shows the kept copies. **Remove** asks before removing a stored copy.
+2. Connect the board by USB. Select **Target Port** on **Firmware**. Close any idle monitor and [make a separate backup](firmware.md) before starting a local write.
+3. Check the placement field beside the saved name. For a recognized whole image, app or ESP8266 image, leave **Automatic placement** blank. An ESP32 app needs a usable partition table and room in an app slot. If that check fails, stop and review the original build.
+4. A manual address writes the bytes as supplied. This local option requires known capacity and a hexadecimal address on a `0x1000` boundary. Use the publisher's exact address. Never round it. This page can't write Intel HEX.
+5. Choose **Flash to selected port**. Recheck the saved name, port and placement in the question. Once you accept, leave the board connected until the result arrives. If progress is lost, the state of the board is unknown.
+
 ## Read the first boot
 
-After the publisher's installer finishes, close its serial monitor. Open **Device > Dashboard**, click **Scan Ports**, select the port under **Devices** and click **Connect**. Expand **Serial Terminal**. A native USB board can return with a different port after a reset.
+After the write, close any other monitor. In **Device > Dashboard**, click **Scan Ports**. Native USB can change ports after reset. Select the board under **Devices**, click **Connect** and expand **Serial Terminal**.
 
-Compare the reported product and version with the file you intended to install. If the project has a screen, check that the display and buttons work. If a board normally prints only at startup, consult its documentation for a normal restart after the installer has finished. A quiet terminal alone can't tell you that the write failed.
+Compare the reported product and version with your file. Check the display and buttons if fitted. Some boards print only at startup. Follow the maker's restart procedure if needed.
 
-Cyber Controller has no generic command set for a file named `.bin`. The firmware running on the board determines the language it speaks. **Connected. Not identified yet.** means the port opened. Don't choose commands for another firmware just to see whether the board responds.
+**Connected. Not identified yet.** means the port opened. The installed firmware determines which commands the board accepts. Don't guess based on a filename.
 
 ## Work back from the symptom
 
-**No serial port.** Compare the computer's device list before and after plugging in the idle board. Try a known data cable and the programming socket. Match a CP210x bridge to the Silicon Labs driver or a CH340 to WCH. On Linux, check membership in the group that owns the port, often `dialout`. A visible but busy port usually calls for closing another idle monitor.
+**No serial port.** Watch the device list as you connect a data cable to the programming socket. CP210x bridges use Silicon Labs drivers and CH340 uses WCH. On Linux, check the port's group, often `dialout`. For a busy port, close idle monitors.
 
 **Wrong boot mode.** Check the manufacturer's boot sequence. On common ESP32 boards, you hold BOOT while tapping EN or RESET to enter the loader, then release BOOT once the tool connects. Don't assume a handheld uses those buttons. A slower transfer rate can help a marginal link but won't fix the wrong image.
 

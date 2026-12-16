@@ -1,5 +1,7 @@
 # Recognize the BlueJammer-V2 ESP32 entry
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 **ESP32 engine [LAB-ONLY / illegal to operate]**
 
 BlueJammer-V2 is EmenstaNougat's jamming project. The ESP32 runs the jamming side. A separate BW16 runs the controller. This guide covers what you can establish from Cyber Controller's catalog and an existing bench record with the hardware off.
@@ -17,6 +19,8 @@ Open **Device > Firmware**. Select **All categories** and type **BlueJammer-V2**
 The **ESP32 engine** profile names an ESP32-WROOM-32U with 4 MB of flash. A generic inventory entry saying ESP32 doesn't establish a match. Even the exact module name tells you nothing about which program is currently in its flash.
 
 The **BW16 controller** entry describes a different processor and a different set of files. If an old report mentions Realtek ImageTool, check which row the writer was describing. An ImageTool message belongs with the Realtek side. Keep the two logs separate when both boards appear on the same work order.
+
+Under **Capabilities**, the app says "Control map only. No serial commands." and "No remote screen." A blank view gives you no information about whether a transmitter is active. Keep the unit unpowered.
 
 ## What a release check can prove
 

@@ -1,5 +1,7 @@
 # Check a Hydra32 installation on an ESP32 DevKit
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 Hydra32 is SameerAlSahab's ESP32-Deauther firmware. Cyber Controller has a release profile for it. The program running on the board has its own interface, which explains why you won't find a Hydra32 dashboard next to the firmware listing.
 
 **CONTROLLED-LAB-ONLY WARNING**
@@ -12,7 +14,7 @@ The profile names an **ESP32 DevKit V1** with **4 MB of flash**. Look at the met
 
 If you're choosing a replacement, check the USB bridge and make sure the seller specifies flash capacity separately from RAM. A display in a sales photo doesn't establish that the firmware supports the panel or that the board comes with one. You don't need an OLED to read the host's installation log.
 
-Before changing a board, keep a private copy of any configuration you can export and the version that produced it. A complete image can replace stored files as well as the application. The workspace has no automatic pre-flash backup.
+Before changing a board, keep a private copy of any configuration you can export and the version that produced it. A complete image can replace stored files as well as the application. The pre-flash backup is optional. A copy with estimated capacity can be incomplete.
 
 ## What the firmware row tells you
 
@@ -26,7 +28,7 @@ If the app reports a SHA-256 mismatch, note the exact filename and release. Stop
 
 **Device > Dashboard** lists serial ports. On an authorized bench, **Scan Ports** lets you check whether the computer sees the USB interface. A new entry establishes that the computer found a port. Look for a recognizable startup message or version from the board itself before deciding which firmware it runs.
 
-Cyber Controller doesn't define a Hydra32 command set in **Operate > Console**. You can check an existing session's **Serial Terminal** for errors. The profile's flash transfer speed isn't evidence of the rate the installed program uses for messages. Use that release's documented monitor speed.
+**Capabilities** lists **Profile only**. Cyber Controller doesn't define a Hydra32 command set in **Operate > Console**. You can check an existing session's **Serial Terminal** for errors. The profile's flash transfer speed isn't evidence of the rate the installed program uses for messages. Use that release's documented monitor speed.
 
 If a previously working local page is blank, check that you're still on the expected private connection. A phone can switch networks when one has no internet service. Confirm the address from your own device documentation before entering private details. A page failing to load doesn't by itself prove that the board needs another write.
 

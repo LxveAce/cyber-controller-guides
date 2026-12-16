@@ -1,5 +1,7 @@
 # T-REX on a LilyGo T-Deck
 
+This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+
 T-REX is Abdallah Natsheh's firmware for a pocket terminal with a keyboard and screen. It includes Wi-Fi and Bluetooth tools for authorized testing. You use Cyber Controller to install the release. Once it starts, use the keyboard on the T-Deck to work with the firmware.
 
 **BadUSB can type commands into the connected computer.** Use an authorized test computer. Don't plug an unfamiliar handheld into a machine where you have sensitive work open. Check what firmware is already on the device before connecting USB, especially if you bought it secondhand.
@@ -17,17 +19,19 @@ Have a USB data cable ready. If your particular unit includes a radio with an ex
 1. Close any browser tool or serial monitor connected to the T-Deck. Connect the data cable and open **Device > Dashboard**. Click **Scan Ports** and check which port appeared. If Cyber Controller already has that port open, select it and click **Disconnect**.
 2. Go to **Device > Firmware**. Select the T-Deck under **Target Port**. Search for **T-REX**, including the hyphen.
 3. Open **No build chosen**. Compare the entire filename with the [release notes](https://github.com/abdallahnatsheh/T-REX-FIRMWARE/releases). Check whether the file covers your model. The first file listed might be for the other board.
-4. Click **Flash** when you're satisfied with the match. Read the firmware and port in the overwrite prompt. If either is wrong, cancel and check the selection. Once you've confirmed, wait for the last message in **Flash output**.
+4. Leave **Profile setting** for this merged image. **App only** can't split it. For a local [backup](firmware.md) with remote access off, tick **Back up this board before flashing**. Click **Flash** when you're satisfied with the match. Read the firmware and port in the overwrite prompt. If either is wrong, cancel and check the selection. Once you've confirmed, wait for the last message in **Flash output**.
 
 Cyber Controller expects a merged `.bin` for the board. If the release only describes an update file for an existing installation, check with the project before using it. A filename ending in `.bin` alone won't tell you whether it includes everything a blank board needs.
 
 ## Start at the handheld
 
+**Capabilities** lists **Profile only**. You can read serial output, but the profile doesn't give you a remote T-Deck menu.
+
 Check the screen for the T-REX command line after the board restarts. Try typing and clearing a few characters on the keyboard without submitting a command. A readable prompt and working keys give you a first check independent of the USB connection.
 
 If you'd like to see what the board sends over USB, return to **Device > Dashboard** and use **Scan Ports** again. Select the current port and click **Connect**. Expand **Serial Terminal** to read any output, or open **Terminal** and choose the port. T-REX has no dedicated Cyber Controller command set. You might see a prompt on the handheld and no text at all on the computer.
 
-**Deauth** can disconnect Wi-Fi clients. An **evil AP** can impersonate a network. Follow the **CONTROLLED-LAB-ONLY WARNING** and limit tests to equipment and networks you have explicit permission to test. On-device actions don't pass through Cyber Controller's confirmation dialog. Check the handheld itself when you finish. Closing the serial connection doesn't prove a radio has stopped.
+**Deauth** can disconnect Wi-Fi clients. The profile's **evil-AP** function can impersonate a network. Follow the **CONTROLLED-LAB-ONLY WARNING** and limit tests to equipment and networks you have explicit permission to test. On-device actions don't pass through Cyber Controller's confirmation dialog. Check the handheld itself when you finish. Closing the serial connection doesn't prove a radio has stopped.
 
 ## Which part failed?
 
