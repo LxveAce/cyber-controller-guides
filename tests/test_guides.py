@@ -1,7 +1,4 @@
-"""Check that the project list, guides, PDFs and README agree.
-
-These checks read local files. They do not render the PDFs or use hardware.
-"""
+"""Check local references and the index. A PDF can exist with outdated text."""
 
 from __future__ import annotations
 

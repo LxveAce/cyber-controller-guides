@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
 """Build printable copies of guides/*.md in pdf/.
 
-Run python tools/build_pdfs.py [slug ...] or omit the slugs for all guides.
-The committed copies use Markdown and xhtml2pdf. This setup uses Python
-packages without a separate system renderer. The cover and footer rely on xhtml2pdf's
-@frame and <pdf:pagenumber> syntax. Build dates and creation timestamps
-can differ even when the text hasn't changed.
-
-The builder tries WeasyPrint next, then Pandoc and finally ReportLab.
-WeasyPrint needs system libraries such as Cairo and Pango. Pandoc must be
-on PATH. ReportLab prints the Markdown as plain text.
+Pass guide slugs to build individual PDFs. With no arguments, build them all.
+The cover and page numbers use xhtml2pdf's @frame and <pdf:pagenumber>.
+Other engines can change the layout, so use xhtml2pdf for committed copies.
+WeasyPrint needs Cairo and Pango. Pandoc must be on PATH. The ReportLab
+fallback prints the Markdown as plain text.
 """
 
 from __future__ import annotations
@@ -66,7 +62,7 @@ def _meta() -> dict:
 
 
 def _to_html(md_text: str, slug: str, meta: dict) -> str:
-    import markdown  # python-markdown
+    import markdown
     body = markdown.markdown(
         md_text, extensions=["tables", "fenced_code", "toc", "sane_lists", "attr_list"]
     )
@@ -85,7 +81,7 @@ def _to_html(md_text: str, slug: str, meta: dict) -> str:
 
 
 def _img_link_callback(uri, rel):
-    """Guide paths like ../assets/x.png start in guides/, one level below the root."""
+    """Guide links use ../assets/ because guides/ sits one level below the root."""
     name = uri.replace("\\", "/").split("assets/")[-1]
     cand = ROOT / "assets" / name
     if cand.exists():

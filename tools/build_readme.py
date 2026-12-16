@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the guide index from data/projects.json."""
+"""Regenerate README.md from data/projects.json. Hand edits to the index won't survive."""
 
 from __future__ import annotations
 

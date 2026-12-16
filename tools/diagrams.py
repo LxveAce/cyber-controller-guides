@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""Run python tools/diagrams.py to rebuild the PNG drawings in assets/.
+"""Rebuild the connection and wiring diagrams in assets/.
 
-Pillow and a TrueType font are enough to draw high-resolution PNGs on a
-white background. xhtml2pdf embeds them in the printed guides.
-
-Each flashing backend has a connection drawing. The pin layouts in
-data/wiring.json show how modules such as nRF24, CC1101, LoRa and OLED
-connect to the board.
+Pillow draws PNGs on a white background for printing. xhtml2pdf can embed
+them directly. The module pin layouts come from data/wiring.json.
 """
 
 from __future__ import annotations
@@ -20,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 WIRING = ROOT / "data" / "wiring.json"
 
-SCALE = 2  # supersample for crisp text, downscaled at save
+SCALE = 2  # Drawing at twice the output size keeps the small pin labels legible.
 W, H = 1100, 620
 BG = (255, 255, 255)
 INK = (20, 24, 28)

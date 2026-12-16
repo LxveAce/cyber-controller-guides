@@ -1,8 +1,8 @@
 name: guides-ci
 
-# jammer-detection.md once shipped without its PDF. Check for missing copies.
-# A rebuild can change the cover date and xhtml2pdf's creation timestamp,
-# so only the generated README gets a byte comparison.
+# A rebuild can change the cover date and xhtml2pdf's creation timestamp.
+# Check for missing PDFs (as happened with jammer-detection.md) and compare
+# the generated README byte for byte.
 
 on:
   push:

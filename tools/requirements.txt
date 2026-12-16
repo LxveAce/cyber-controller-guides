@@ -1,6 +1,3 @@
-# Run pip install -r tools/requirements.txt from the repository root.
-# build_pdfs.py uses Markdown and xhtml2pdf, with ReportLab as a fallback.
-# diagrams.py needs Pillow. build_readme.py uses the standard library.
 markdown>=3.10
 xhtml2pdf>=0.2.17
 reportlab>=4.4
