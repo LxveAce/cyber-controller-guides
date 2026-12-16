@@ -8,7 +8,7 @@ Tails is a live operating system built for privacy. It uses Tor for internet acc
 
 ## Before you plug in
 
-Read the [Tails system requirements](https://tails.net/doc/about/requirements/) for your machine and the current minimum drive size. Check the processor as well as the memory. A computer sold as 64-bit could be an ARM device, which won't run this amd64 image.
+Check your processor, memory and the current minimum drive size against the [Tails system requirements](https://tails.net/doc/about/requirements/). A computer sold as 64-bit could be an ARM device, which won't run this amd64 image.
 
 Use a dedicated stick. Leave room for the files you plan to keep if you want Persistent Storage. You don't need to make partitions in advance. The catalog lists a disk image ending in `.img`. Copying the file onto a formatted stick won't write the disk image.
 
@@ -38,7 +38,7 @@ Plug the stick into the destination computer before startup. Pick the USB device
 
 When Tails starts, check the keyboard layout before typing a passphrase. If you can reach the desktop but Tor won't connect, check the network connection in Tails. Rewriting a working stick won't fix a network sign-in problem.
 
-Decide what you need to keep before you shut down. Read the project's [Persistent Storage guide](https://tails.net/doc/persistent_storage/) before relying on it. Anyone who finds the stick may see that the storage exists. Protect its passphrase. If it won't unlock, check the keyboard layout and spacing before trying again. Reimaging the drive would erase the data you're trying to recover.
+Before shutting down, decide which files you want to keep. Read the project's [Persistent Storage guide](https://tails.net/doc/persistent_storage/) before you rely on that storage. Anyone who finds the stick may see that the storage exists. Protect its passphrase. If it won't unlock, check the keyboard layout and spacing before trying again. Reimaging the drive would erase the data you're trying to recover.
 
 A successful write says nothing about anonymity. Signing into a personal account can identify you to that service.
 

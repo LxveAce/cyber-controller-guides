@@ -11,10 +11,10 @@ Match each row to a board in front of you. The list shows only connected boards.
 - **Sent** means the app wrote every stop line. The warning reads, "The app cannot tell from that whether the board stopped."
 - **Owed, not sent** means another action holds the port. The app will try when the port becomes free unless the board disconnects or you withdraw the request. Check the later result. **Withdraw** cancels the pending request. It sends nothing.
 - **Not sent, port held** means the wait ended without a write. Check the board and request the stop again. **Already being sent** means an earlier request is still in progress.
-- **Partly written**, **Failed** and **Not known** all leave a reason to check the equipment. A lost connection can leave you without a result.
+- Check the equipment directly if you see **Partly written**, **Failed** or **Not known**. A lost connection can leave you without a result.
 - **Held back** can mean the app suspects a Dead Man's Switch prompt. **Skipped** can mean an unknown firmware, a missing stop command, a locked board, an active flash or a board behind a node. Read the reason. Don't send test commands to a password prompt.
 
-Pressing **STOP ALL** again sends another request except where the earlier one is still being sent. **Hide** closes the results panel. Disconnecting or disarming alone doesn't stop a running operation.
+Pressing **STOP ALL** again sends a new request to each connected board unless the app is still sending the previous one. **Hide** closes the results panel. Disconnecting or disarming alone doesn't stop a running operation.
 
 ## Follow a warning across a reconnect
 
@@ -28,7 +28,7 @@ Use **I've checked this board. Put aside this note.** only after checking the eq
 
 Open **Settings > Activity Log**. Switch to **Pro** with **Ctrl+M** if needed. Click **Refresh** and look for the port and time. The view shows the latest 200 records. Use **Check the chain** to verify the links between records. Even an intact log can't prove the board acted on a command.
 
-For a separate count, open **Current session activity** and choose **Read session activity**. The app counts a completed write for each board in a broadcast and keeps the source of the last 64 writes in memory. Restarting resets those counts. They tell you what left this computer.
+For a separate count, open **Current session activity** and choose **Read session activity**. The app counts a completed write for each board in a broadcast and keeps the source of the last 64 writes in memory. Those counts tell you what left this computer. They reset when you restart the app.
 
 Use **Review export** before **Download JSON**. Check the redacted text for private details. Application faults have their own history under **Device > Dashboard > Home**.
 

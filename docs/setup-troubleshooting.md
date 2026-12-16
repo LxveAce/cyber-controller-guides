@@ -16,17 +16,17 @@ Open **Device > Dashboard > Home** and click **Refresh**. Look under **Active wo
 
 **The board didn't answer.** Read **Flash output** first. If the app reports **Nothing was written**, check **Download mode help** against your board's own instructions. Don't borrow a button sequence from another model.
 
-**The backup failed.** For **Back up this board before flashing**, work locally with remote access off. If the capacity is unknown, the app stops before writing. A separate backup with an estimated size may be incomplete even if **Check SHA-256** succeeds. Save the failure message and check capacity before relying on that copy.
+**The backup failed.** For **Back up this board before flashing**, work locally with remote access off. If the capacity is unknown, the app stops before writing. A separate backup with an estimated size may be incomplete even if **Check SHA-256** succeeds. Save the error message. Check the board's capacity before you rely on that copy.
 
 **The digest differs.** Stop. Verify the exact file and release against the publisher's checksum. If you still can't establish a match, don't write the image.
 
-**The app can't confirm the write.** Treat **Write may have happened** as an unknown device state. Save the log. Once the tool has finished, check the device's own version if you can. Don't erase it to find out what happened.
+**The app can't confirm the write.** If you see **Write may have happened**, the app can't tell you what's on the board. Save the log. Once the tool has finished, check the device's own version if you can. Don't erase it to find out what happened.
 
 Change one thing at a time. Repeat the identification check that failed before considering a new write.
 
 ## Prepare a redacted report
 
-Under **Settings > Diagnostics report**, click **Preview report**. Check the full text on this computer. The app leaves out notes and logs. Once you've read the whole report, tick the privacy confirmation. You'll see **Copy report** and **Save report**. **Open GitHub issue form** opens a blank form. Anything you add there can become public.
+Under **Settings > Diagnostics report**, click **Preview report**. The app leaves out notes and logs. Read the full report on this computer before you tick the privacy confirmation. You'll see **Copy report** and **Save report**. **Open GitHub issue form** opens a blank form. Anything you add there can become public.
 
 To see the order of events, open **Settings > Activity Log > Review export**. Check that redacted preview separately. For a short report, copy the fields below. Use `unknown` where you couldn't see a result.
 
@@ -46,6 +46,6 @@ Short log excerpt with private details removed
 
 Strip passwords, tokens, private keys and signed URLs. Check for personal paths, device addresses, network names and locations. Don't attach a configuration export or raw capture.
 
-Search the [guide issues](https://github.com/LxveAce/cyber-controller-guides/issues) for a broken instruction. For an app or firmware fault, use that project's reporting channel. Keep sensitive reports private.
+If an instruction is wrong, search the [guide issues](https://github.com/LxveAce/cyber-controller-guides/issues) for it. For an app or firmware fault, use that project's reporting channel. Keep sensitive reports private.
 
 [Guide index](../README.md)

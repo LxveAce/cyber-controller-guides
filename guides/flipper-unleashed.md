@@ -1,8 +1,8 @@
 # Choose Unleashed on a Flipper Zero
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+Some controls in the 2.1 development version aren't available in 2.0.1.
 
-DarkFlippers maintains Unleashed, a custom firmware for the Flipper Zero. The tempting button on the Dashboard is **Update/Repair (official firmware)**. It installs the official release and can replace Unleashed. To keep your Flipper on Unleashed, use the Dashboard to prepare it, then choose the release under **Firmware**.
+DarkFlippers maintains Unleashed, a custom firmware for the Flipper Zero. On the Dashboard, **Update/Repair (official firmware)** installs the official release and can replace Unleashed. To keep your Flipper on Unleashed, use the Dashboard to prepare it, then choose the release under **Firmware**.
 
 ## What to have ready
 
@@ -12,7 +12,7 @@ Before plugging in, disconnect any other Flipper. The installer finds its own de
 
 Expand **Device > Dashboard > Flipper Zero**. If Cyber Controller can't find qFlipper, use **Get qFlipper-cli** on Windows when offered. For another system, install [qFlipper by Flipper Devices](https://github.com/flipperdevices/qFlipper) and put `qFlipper-cli` on PATH. Look for **qFlipper-cli found**. **qFlipper GUI only** means the graphical app is present but Cyber Controller couldn't find the command-line program.
 
-Use **Backup internal storage** when available. In **Back up to folder**, type the folder on this computer or use **Browse** when offered. Click **Use folder** and check for a prompt on the device. Wait for **backup complete** and make sure the backup is there. Copy the microSD separately. Saved keys or remotes on either copy deserve the same care as the originals.
+Use **Backup internal storage** when available. In **Back up to folder**, type the folder on this computer or use **Browse** when offered. Click **Use folder** and check for a prompt on the device. Wait for **backup complete** and make sure the backup is there. Copy the microSD separately. Protect the keys and remotes on both copies as you would the originals.
 
 ## Read the archive name before you write
 

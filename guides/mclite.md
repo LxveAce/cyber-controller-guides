@@ -1,16 +1,16 @@
 # MCLite on a T-Deck Plus or T-Watch Ultra
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+Some controls in the 2.1 development version are missing from 2.0.1.
 
-MCLite is laserir's fork of MeshCore for a pair of LilyGo handhelds. It lets you send direct messages over LoRa and use encrypted channels away from a phone network. The firmware also supports sharing a GPS position and sending an SOS. Try an ordinary message with someone nearby before you take it out of range of your usual communications.
+MCLite is laserir's MeshCore fork for two LilyGo handhelds. It supports direct messages over LoRa, encrypted channels, GPS sharing and SOS outside phone coverage. Test an ordinary message with someone nearby while you still have another way to reach them.
 
-Cyber Controller has a separate entry for the main MeshCore project. If you're following laserir's instructions, look for **MCLite (MeshCore fork)**. A search for MeshCore alone can turn up both.
+A search for MeshCore can show both projects. For laserir's version, choose **MCLite (MeshCore fork)**.
 
 ## Which one is on your bench?
 
-On a **T-Deck Plus**, look for the physical keyboard and check the full model name. A seller who lists a T-Deck without saying Plus hasn't given you enough information to choose the file. Ask for a photo of the model label. For the watch, check that the model is **T-Watch Ultra**. A filename that says T-Deck won't do even if its version number matches the watch release.
+On a **T-Deck Plus**, look for the physical keyboard and check the full model name. If the listing just says T-Deck, ask for a photo of the model label before you choose a file. For the watch, check that the model is **T-Watch Ultra**. A filename that says T-Deck won't do even if its version number matches the watch release.
 
-The [MCLite profile](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/mclite.json) lists an ESP32-S3 with 16 MB of flash and an SX1262 radio for both models. The board needs the right connections to its own display and controls. That's why a chip check can pass for the wrong file.
+The [MCLite profile](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/mclite.json) lists an ESP32-S3 with 16 MB of flash and an SX1262 radio for both models. The chip check can't tell you which display and controls the file expects.
 
 Check the radio band before buying a device to join an existing group. Compare it with the band's permitted use where you plan to operate. Fit the matching LoRa antenna before powering a unit with an external antenna socket. If the device has a built-in antenna, check the case and antenna for damage before use.
 
@@ -24,8 +24,8 @@ Charge the battery and use a USB cable you know can carry data. If another progr
 
 1. Connect the handheld. Use **Scan Ports** on the Dashboard if you aren't sure which port appeared. Open **Device > Firmware** and select that port under **Target Port**.
 2. Enter **MCLite** in **Search firmware**. Open **No build chosen** on the **MCLite (MeshCore fork)** row to load the release files.
-3. Read past the first few letters. A name beginning `mclite-watch-v` belongs to the **T-Watch Ultra**. The shorter `mclite-v` belongs to the **T-Deck Plus**. If the naming changes, check [laserir's release notes](https://github.com/laserir/MCLite/releases) before you choose.
-4. Use **Find and compare builds** to check the screen variant. Leave **Profile setting** for this merged image. **App only** can't split it. For a local [backup](firmware.md) with remote access off, tick **Back up this board before flashing**. Click **Flash**. Check the port and firmware again in the overwrite question. If either is wrong, cancel. Once you confirm, keep the cable connected and follow **Flash output** until it gives a final result.
+3. A name beginning `mclite-watch-v` belongs to the **T-Watch Ultra**. The shorter `mclite-v` belongs to the **T-Deck Plus**. If the naming changes, check [laserir's release notes](https://github.com/laserir/MCLite/releases) before you choose.
+4. Use **Find and compare builds** to check the screen variant. Leave **Profile setting** for this merged image. **App only** can't split it. For a local [backup](firmware.md) with remote access off, tick **Back up this board before flashing**. Click **Flash**. Check the port and firmware again in the overwrite question. If either is wrong, cancel. After confirming, stay connected until **Flash output** shows the result.
 
 The app expects a single merged `.bin` file. The HTML configuration tool you may see among the release downloads isn't firmware. You won't have to enter an address for the image.
 
@@ -33,7 +33,7 @@ The app expects a single merged `.bin` file. The HTML configuration tool you may
 
 ## Get a reply before you leave home
 
-Check the version on the device after it starts. On the T-Deck Plus, confirm that the keyboard works. On the watch, make sure the display responds to your input. **Flashed and verified** covers the data written to flash. It can't tell you whether the other end of a conversation can hear you.
+Check the version on the device after it starts. On the T-Deck Plus, confirm that the keyboard works. On the watch, make sure the display responds to your input. **Flashed and verified** covers the data written to flash. You'll need a reply to know the other person heard you.
 
 Use MCLite itself to check your identity and select a lawful region for your hardware. Follow local limits on power and airtime. With another member of your group, compare radio settings and make sure you're both using the intended channel. Send a short message that contains no private information and ask for a reply. Check who can see a location before sharing a fix. An SOS feature is no guarantee of emergency contact.
 

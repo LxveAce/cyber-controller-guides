@@ -6,7 +6,7 @@ A Cardputer and a Cardputer ADV can both report an ESP32-S3. Even if the chip ch
 
 ## Before a write
 
-A **profile** names the firmware and the boards the app knows about. A row can appear even when the workspace can't install it. The source-only message describes how the app classifies that profile. The publisher may have changed its releases since then.
+A **profile** lists a firmware project and the boards the app knows about. You can see the project in the workspace even when the app can't install it. If the row says the project only publishes source code, that's what the profile records. The publisher may have added a release since then.
 
 Open **Capabilities** on the firmware row. **Profile only** means the list has no dedicated driver entry. **Partial** can mean a serial monitor, a report parser or part of a menu. Read **Interface** and **Device view** to find out which. **Tools** checks which programs you have on this computer.
 
@@ -14,7 +14,7 @@ Take the app at its word when it says **Not proven on real hardware yet.** A mis
 
 A **build** is a particular file or part of an archive. Check the exact release and board revision. A version tag alone doesn't tell you whether the publisher attached a suitable file.
 
-A **checksum** tells you whether the bytes match a reference. The source of that reference matters. If an OS download reports that its signature wasn't verified, check it against the publisher's instructions before continuing.
+A **checksum** tells you whether the file matches a reference. Check who supplied the reference. If an OS download reports that its signature wasn't verified, check it against the publisher's instructions before continuing.
 
 ## After a write
 
@@ -28,6 +28,6 @@ Look for a device test that names the board revision, lists the versions and say
 
 ## Reading offline
 
-The Markdown in `guides/` is the source for the PDFs. The date at the top of a PDF tells you when someone built that copy. Check the current [guide index](../README.md) before using an older copy with a new release.
+Each PDF comes from a Markdown file in `guides/`. The date at the top tells you when someone built that copy. Check the current [guide index](../README.md) before using an older copy with a new release.
 
 [If setup stops](setup-troubleshooting.md)

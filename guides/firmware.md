@@ -1,8 +1,8 @@
 # Choose firmware and keep a way back
 
-The build comparison, backup and queue controls are in development for 2.1. You won't find them in 2.0.1.
+Version 2.1 is still in development. In 2.0.1 you won't see the controls for comparing builds, making backups or queuing jobs.
 
-If a board already starts, write down the version it reports and save its settings first. Copy the removable card separately. Even a complete copy of the chip won't include the card.
+If the board starts, write down the version it reports and save its settings. Back up the removable card separately. Even a complete copy of the chip leaves out the card.
 
 ## Check the board without changing it
 
@@ -36,7 +36,7 @@ If you're unsure which fits, check the project's guide before continuing. Don't 
 
 For an individual serial esptool flash, select **Back up this board before flashing** on this computer with remote access off. Check that the confirmation includes the backup. If the backup fails or the size is unknown, the app stops before flashing. Look for **Backup saved** in **Flash output** and keep the name private.
 
-To inspect a copy before deciding whether to write, use **Board backups** instead. Select **Target Port**, enter a **Backup label** and click **Make backup**. Wait for completion, then use **Refresh** and **Check SHA-256** on the saved row. A matching hash tells you the saved bytes still match. If the capacity was estimated, the copy can end before the data does. Don't depend on it for recovery.
+To inspect a copy before deciding whether to write, use **Board backups** instead. Select **Target Port**, enter a **Backup label** and click **Make backup**. Wait for completion, then use **Refresh** and **Check SHA-256** on the saved row. A matching hash tells you the copy hasn't changed. If the app estimated the capacity, it may have missed part of the chip. Don't rely on that copy for recovery.
 
 A backup can contain passwords and keys. Keep it private. **Restore to selected board** overwrites the destination. Use a compatible copy and check the backup name, size and port before confirming. Wait for the restore result and check the verification line separately. If progress disappears, check the board before retrying.
 
@@ -44,7 +44,7 @@ A backup can contain passwords and keys. Keep it private. **Restore to selected 
 
 Click **Flash** on the matching row. Review the port, mode and overwrite warning before accepting. For Marauder, **Prepare this flash** asks first. **Continue with ordinary flash** goes to the write review. **Show setup preparation steps** only explains how to prepare a Dead Man's Switch bundle. A bundle by itself gives the board no protection.
 
-For several serial boards, make the backups separately first. **Firmware queue** remembers the build and mode but leaves out the backup checkbox. For each job, select the port, choose the build on the project row and select that project under **Firmware queue**. Click **Add selected port and firmware**. Check the order with **Up** and **Down** before **Flash queue**. Jobs run one at a time.
+For several serial boards, make the backups separately first. **Firmware queue** remembers the build and mode. It doesn't remember whether you checked the backup box. For each job, select the port, choose the build on the project row and select that project under **Firmware queue**. Click **Add selected port and firmware**. Check the order with **Up** and **Down** before **Flash queue**. Jobs run one at a time.
 
 Keep the cable in place. **Request safe stop** asks the queue to pause at a safe point. An individual job's **Cancel** can also leave a write running. Wait for the final result for that job. **STOP ALL** concerns connected boards' operations and doesn't cancel a flash.
 

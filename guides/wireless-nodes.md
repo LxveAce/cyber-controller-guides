@@ -1,8 +1,8 @@
 # Check a wireless node record
 
-The availability warning is in the development version for 2.1. The older wording in 2.0.1 can give the wrong impression.
+Version 2.1 is still in development. It adds an availability warning because 2.0.1 can make a saved record look like a working connection.
 
-**Wireless nodes cannot be used yet.** The app can't put a key into a node. The sketches in `firmware/node` don't use the same keys as the app, so no message gets through. You can manage records on your computer. Even a successful **Provision** or **Attach locally** leaves that gap.
+**Wireless nodes cannot be used yet.** You can manage records on your computer, but the app can't put a key into a node. The sketches in `firmware/node` use different keys, so messages don't get through even when **Provision** or **Attach locally** succeeds.
 
 If you have a Quartermaster board, open **Scanner Nodes** instead. For a Meshtastic radio, use the [Meshtastic status and inbox](meshtastic.md) on the Mesh page.
 
@@ -10,7 +10,7 @@ If you have a Quartermaster board, open **Scanner Nodes** instead. For a Meshtas
 
 Open **Device > Mesh** and look for **Provisioned Nodes**. Read the availability message above the list. The app needs an unlocked access gate vault to show your records. If the vault is locked, the missing list tells you nothing about which IDs you've already used.
 
-Check the **Node** number, **Label** and **Role** together. A label is a reminder you supplied. Seeing it again doesn't mean a sensor has checked in. Keys stay out of the list.
+Check the **Node** number, **Label** and **Role** together. You supplied the label. Seeing it in the list doesn't mean a sensor has checked in. Keys stay out of the list.
 
 ## Make a local record
 
@@ -20,7 +20,7 @@ Click **Provision** and look for the new row. If the app reports an existing ID,
 
 ## Understand the state before changing it
 
-**Gateway** lists open gateway ports. If none is available, **Attach locally** stays disabled. With a gateway selected, attaching associates the record with that port in the app. **attached locally** identifies this association. **Detach** ends it and leaves the record.
+**Gateway** lists open gateway ports. If none is available, **Attach locally** stays disabled. When you attach a record to a gateway port, the app marks it **attached locally**. **Detach** disconnects the record from that port and keeps it in the list.
 
 **Rotate** replaces the key. **Deprovision** removes the record and key from the vault. Both ask for a second click within four seconds. Leave the question alone to let it expire. Neither action repairs radio contact. If you were expecting live data, keep the record and check the availability message before changing anything else.
 

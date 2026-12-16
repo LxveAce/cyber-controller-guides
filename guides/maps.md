@@ -1,12 +1,12 @@
 # Put a survey and a GPS trail on the same map
 
-Local preview layers and tile review are in development for 2.1. They aren't in 2.0.1.
+The local preview layers and tile review described here are in development for 2.1. Version 2.0.1 lacks both.
 
 Open **Map > Layers**. If you're looking at a recent trip, choose the **Session** first. **All sessions** can put two trips through the same neighborhood on top of each other.
 
 ## Check the position source
 
-Choose **Connected board**, **Drive GPS** or **Off** under **Map GPS source**. Check the source and the age in seconds. If the app calls a fix uncertain, read the reason before using **Center on GPS**. A marker can represent an old reading. Changing the map source doesn't repair coordinates already missing from a log.
+Choose **Connected board**, **Drive GPS** or **Off** under **Map GPS source**. Check the source and the age in seconds. If the app calls a fix uncertain, read the reason before using **Center on GPS**. A marker can represent an old reading. Switching sources can't fill gaps in an existing GPS log.
 
 Use **Layer** to look at one kind of observation. Check the name and count in the table beside the position. **Fit** brings the data back into view after zooming. **Refresh** checks the session again.
 
@@ -17,7 +17,7 @@ Use **Layer** to look at one kind of observation. Check the name and count in th
 3. Expand **View coordinates** and check the latitude and longitude. A session without a GPS track can't supply a trail.
 4. Enter a **Trail name** of up to 80 characters. Use **Save trail**. If the name already exists, check the replacement question before answering. **Open trail** reads a saved copy.
 
-Trails stay on this computer. A trail holds up to 5,000 points. The reader refuses files larger than 1 MiB. Avoid putting a home address in the name.
+Trails stay on this computer and hold up to 5,000 points each. The app won't read a trail file larger than 1 MiB. Avoid putting a home address in the name.
 
 ## Compare the track with a local file
 
@@ -41,6 +41,6 @@ Changing the provider or bounds invalidates the review. If it expires, start wit
 
 **Map > Flock / ALPR** can request community camera records from OpenStreetMap through Overpass. **Load cameras** uses an area. Community entries can't confirm a detection by your board.
 
-Use **Local GPS log and heatmap** for timestamped observations from a [Flock log](flock-you.md). For a camera file, use **Local camera files > Review GeoJSON** instead. Check rejected features and attribution. **Save all rows as CSV** includes locations and identifiers from every page. Keep the attribution with the local export and review it before sharing.
+Use **Local GPS log and heatmap** for timestamped observations from a [Flock log](flock-you.md). For a camera file, use **Local camera files > Review GeoJSON** instead. Check rejected features and attribution. **Save all rows as CSV** includes locations and identifiers from every page. Keep the attribution with the local export. Check the file before sharing it.
 
 [Map controls](https://github.com/LxveAce/cyber-controller/blob/dev/src/ui/web/static/geo_map.js) | [Offline maps](https://github.com/LxveAce/cyber-controller/blob/dev/src/ui/web/templates/views/map-offline.html)

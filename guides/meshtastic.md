@@ -26,7 +26,7 @@ If you're updating an existing node, export your configuration with your usual c
 
 If you see **Choose the build for your board, then press Flash**, the app has narrowed the choices to the chip that answered. You still need to distinguish V3 from V4. If your revision is missing, stop and compare the files with the [Meshtastic release](https://github.com/meshtastic/firmware/releases). Don't pick a similarly named build to get past the question.
 
-Some Meshtastic boards use a different installer. For example, the profile lists the T-Echo and RAK4631 under UF2. The profile also lists RP2040 and RP2350 builds. On the computer with the bootloader drive attached, **UF2 bootloader drive > Find UF2 drives** lists identified drives under **Target drive**. A listed drive doesn't mean the selected profile can write it. If the app refuses the build, use the project's installer for that exact board. Even a completed file copy leaves board acceptance unknown. An ESP32 image won't work on those boards.
+Some Meshtastic boards use a different installer. For example, the profile lists the T-Echo and RAK4631 under UF2. The profile also lists RP2040 and RP2350 builds. On the computer with the bootloader drive attached, **UF2 bootloader drive > Find UF2 drives** lists identified drives under **Target drive**. A listed drive doesn't mean the selected profile can write it. If the app refuses the build, use the project's installer for that exact board. A completed file copy doesn't tell you whether the board accepted it. An ESP32 image won't work on those boards.
 
 ## Check the node
 
@@ -46,7 +46,7 @@ Under **Meshtastic messages**, leave **Inbox port** blank to find connected node
 
 Choose **Channel** and check **Destination** before typing. Everyone on the channel may receive a channel message. **Send message** accepts up to 233 UTF-8 bytes, so a message can reach the limit in fewer than 233 characters. The node can accept your message without the other person receiving it. Click **Read messages** again to look for a reply.
 
-The app holds the latest 1,000 messages per port in memory until it closes. Check the dropped count for gaps. **Remove** and **Clear local list** affect only this local history. **Provisioned Nodes** on the same page belongs to a different system.
+Until you close the app, it keeps the latest 1,000 messages for each port in memory. Check the dropped count if you see gaps. **Remove** and **Clear local list** affect only this local history. **Provisioned Nodes** on the same page belongs to a different system.
 
 ## If you get stuck
 

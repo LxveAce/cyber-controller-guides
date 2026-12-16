@@ -12,7 +12,7 @@ Let any board or drive work finish, then close Cyber Controller. Setup can ask y
 
 ## Pick the components
 
-Setup defaults to the current user, usually under `%LOCALAPPDATA%\Programs\CyberController`. Setup may also offer to install the app for everyone on the computer. When you upgrade, choose the same option you used last time.
+By default, Setup installs Cyber Controller just for you, usually under `%LOCALAPPDATA%\Programs\CyberController`. You may also see an option to install it for everyone on the computer. When you upgrade, choose the same option you used last time.
 
 **Full installation (recommended)** includes all the optional packages. If you want a smaller install, use **Select Components** and clear what you don't need. The main application stays selected.
 
@@ -30,7 +30,7 @@ If a component is missing, let work finish, close the app and rerun Setup. Even 
 
 ## When a newer version appears
 
-**Check now** looks for an update. If you used Setup, get the new installer and close the app before running it. If you have the Windows single-file program instead, its own window can offer **Download and check update** and **Restart when safe**. Verify the running version after restart. **Go back to the kept version**, when offered, changes the program. It won't restore earlier data.
+**Check now** looks for an update. If you used Setup, get the new installer and close the app before running it. If you have the Windows single-file program instead, its own window can offer **Download and check update** and **Restart when safe**. Verify the running version after restart. If you see **Go back to the kept version**, it restores the previous program version. Your data won't roll back with it.
 
 Uninstalling through Windows leaves settings and data in `%USERPROFILE%\.cyber-controller`. If you reinstall and see old settings, that's why.
 

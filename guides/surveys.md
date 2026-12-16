@@ -1,6 +1,6 @@
 # Record a survey and check the saved files
 
-These Drive tools are in development for 2.1. You won't find them in 2.0.1.
+These Drive tools are part of the 2.1 development version. Version 2.0.1 doesn't include them.
 
 Set up while parked. Survey only where you have permission. An active scan sends probe requests. Files can contain device addresses and a record of where you and other people have been. Before recording, check **Drive > Share** for **Automatic uploads** or **Manual uploads**. Don't assume a file will stay on this computer.
 
@@ -16,13 +16,15 @@ In **Recording preferences**, review **Rows** and **Rows per part**. Choose **GP
 2. Click **Start drive**. If a check fails, read the reason and return to **Sources**. Check the live counts and GPS status. If **Unplaced** grows, look at the age and quality of the fix. You can have observations without usable locations.
 3. Use **Stop and save** before disconnecting equipment. Wait for the result and check the saved parts. **Discard** asks to remove the local files permanently. It won't recall copies already sent elsewhere.
 
-Under **Drive > Files > Session library**, expand the matching name and ID. Read the state and warnings before trusting a row count. **Download file** saves one file. A shareable format can still contain private data. Check each part's receipt before retrying an upload. **Resume**, where offered, returns you to an active session.
+Under **Drive > Files > Session library**, expand the matching name and ID. Read the state and warnings before trusting a row count. **Download file** saves one file. Check for private data even if the file is in a format meant for sharing. Check each part's receipt before retrying an upload. **Resume**, where offered, returns you to an active session.
 
 ## Look inside a log without importing it
 
 Under **Open a wardrive log**, enter the **Full local file path** on the computer running the app. Choose **Open log** for a WiGLE or ESP32-DIV CSV, Kismet NetXML or a Kismet database. Close Kismet first. This preview saves and uploads nothing.
 
-The limits are 16 MiB for text and 256 MiB for a database. More than 5,000 unique points causes the whole log to be refused. Repeated sightings can share one point. Row numbers start at one after skipping headers and blank lines. Check rejected rows before explaining a gap in coverage. The database reader checks up to 100,000 Wi-Fi rows and skips device records over 64 KiB.
+The app accepts text files up to 16 MiB and databases up to 256 MiB. It rejects the entire log if it contains more than 5,000 unique points. Repeated sightings can share one point. Row numbers start at one after skipping headers and blank lines. Check rejected rows before explaining a gap in coverage.
+
+The database reader checks up to 100,000 Wi-Fi rows and skips device records over 64 KiB.
 
 For a WiGLE CSV, set **Nodes to plan for** and choose **Analyze WiGLE CSV**. Compare the network count with the number of mappable points. The channel plan is a suggestion. It doesn't change a board. With a valid Wi-Fi location, **Save KML**, **Save GPX** and **Save GeoJSON** produce local copies. Check names, addresses and coordinates before sharing one.
 
@@ -42,7 +44,7 @@ Choose **Compare with B** for a second trip and click **Compare sessions**. The 
 
 ## Decide what leaves the computer
 
-Use **Drive > Share** at this computer. **Services and keys** covers WiGLE, WDG Wars and Wardrift. Check the service before using **New key** and **Save key**. **Test** contacts the service. Test again after a key change because the last result can predate it. Keep keys out of screenshots. The Wardrift account sign-in under **Statistics** is separate.
+Use **Drive > Share** at this computer. **Services and keys** covers WiGLE, WDG Wars and Wardrift. Check the service before using **New key** and **Save key**. **Test** contacts the service. Test again after a key change because the last result can predate it. Keep keys out of screenshots. Wardrift has a separate account sign-in under **Statistics**.
 
 1. Select only the intended **Send to** boxes. Under **Finished files**, enter one local path per line.
 2. Click **Preview**. Check eligibility for every file and service. Leave out anything you don't have permission to share.

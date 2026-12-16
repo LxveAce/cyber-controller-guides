@@ -1,8 +1,8 @@
 # Prepare a Parrot OS Security USB stick
 
-The image preview and write controls are in development for 2.1. You won't find them in 2.0.1.
+Version 2.1 is still in development. Version 2.0.1 doesn't have the image preview or write controls shown here.
 
-Parrot's **Parrot OS Security** entry uses the amd64 Security ISO for x86-64 PCs. The Home edition can have the same version and a different hash.
+For **Parrot OS Security** on an x86-64 PC, check that you have the amd64 Security ISO. A Home ISO can share its version number and still have a different hash.
 
 Use the security tools only on systems you own or have explicit permission to test. A session started from USB can still change files on disks you open.
 
@@ -19,7 +19,7 @@ Writing erases every partition. Back up the stick and unplug other drives, inclu
 
 ## Check the exact filename
 
-Look up the exact Security amd64 filename in the SHA-256 section of `signed-hashes.txt`. Parrot signs the list. The catalog has no separate signature per ISO.
+Look up the exact Security amd64 filename in the SHA-256 section of `signed-hashes.txt`. Parrot signs the list, and the catalog doesn't include a separate signature for each ISO.
 
 Compare **Release**, **Image** and **SHA-256** with the list. Verify the list with the project's key. Offline preparation checks only the pinned hash. For **Unverified** or any mismatch, use **Discard preview** and investigate.
 

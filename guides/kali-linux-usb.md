@@ -1,6 +1,6 @@
 # Make a Kali Live USB for a PC
 
-The image preview and write controls are in development for 2.1. You won't find them in 2.0.1.
+The 2.1 development version includes the image preview and write controls below. Version 2.0.1 doesn't.
 
 Kali Linux is OffSec's Debian-based distribution for security testing. Its Live image lets you start a session from a USB stick without installing Kali on the PC. You can still change files on any disk you open from that session. Keep backups, and work only on systems you own or have explicit permission to test.
 
@@ -10,7 +10,7 @@ Check the processor in the machine that will boot the stick. The **Kali Linux (L
 
 Pick a USB stick that holds the current ISO with space to spare. A fast drive helps because the computer will keep reading from it after startup. If you're planning to save work on the stick, allow extra space and read Kali's persistence instructions before choosing the size.
 
-**Writing the Live image erases the whole USB drive.** Copy off all your files, including anything on a second partition. If you're replacing an earlier Live stick, include any saved session data in that backup. Disconnect drives you don't need for this job.
+**Writing the Live image erases the whole USB drive.** Back up every partition, including any saved session data from an earlier Live stick. Disconnect drives you don't need for this job.
 
 ## Prepare the Live ISO
 
@@ -31,7 +31,7 @@ A failed lookup can leave you on a bundled release number. Check the version bef
 
 Compare **Release** and **Image** with the version you meant to use. Recheck **Target** against the stick's model, capacity and volume names. Two blank sticks of the same size can look alike. Use **Discard preview** if you can't tell them apart or if the image is **Unverified**. Disconnect the spare before rescanning. A preview expires after 15 minutes.
 
-When you're sure, acknowledge the erase warning and choose **Write image to reviewed drive**. You can't cancel during the write. Leave the drive connected through **image written and read back**. Use **Check status** if the page loses progress. Don't boot an incomplete stick. Check the source image and try another port or drive if read-back keeps failing.
+Once you've confirmed the destination, acknowledge the erase warning and choose **Write image to reviewed drive**. You can't cancel during the write. Leave the drive connected through **image written and read back**. Use **Check status** if the page loses progress. Don't boot an incomplete stick. Check the source image and try another port or drive if read-back keeps failing.
 
 ## Start a Live session
 

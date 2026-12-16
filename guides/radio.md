@@ -1,8 +1,8 @@
 # Check a software radio and read its results
 
-These Radio controls are in development for 2.1. They aren't in 2.0.1.
+The Radio controls on this page are part of the 2.1 development version. You won't find them in 2.0.1.
 
-Work on the computer that holds the receiver. Use a suitable antenna and a USB connection that carries data. Check local restrictions before listening, recording or sharing. Use signals you're allowed to receive and keep recordings private.
+Use the computer the receiver is plugged into. Use a suitable antenna and a USB connection that carries data. Check local restrictions before listening, recording or sharing. Use signals you're allowed to receive and keep recordings private.
 
 ## Find out which program has the receiver
 
@@ -10,7 +10,7 @@ Open **Radio > Receivers** and click **Refresh**. If you have more than one rece
 
 Under **Receiver programs**, check which programs are **Ready** or **Missing**. If the program is installed but the app can't find it, enter the full local path to the trusted executable where offered and click **Save**. Read the version result. **Clear** returns the path to automatic lookup. Watch for a notice that a change lasts only until the app closes.
 
-- On RTL-SDR, use **Check samples**. Read the detail and any sample loss. If samples keep dropping, check power and try a direct USB connection before recording.
+- On RTL-SDR, use **Check samples**. Read the result and check how many samples were lost. If samples keep dropping, check power and try a direct USB connection before recording.
 - On HackRF, **Check receiver** only checks for a response. You can use spectrum sweeps and a waterfall. The app can't tell whether a PortaPack is attached or count it as a second receiver.
 - For LoRa, look under **LoRa > Radio** and **Packets**. A LoRa connection won't appear as an RTL-SDR decoder input.
 
@@ -20,7 +20,7 @@ For an idle RTL-SDR, **Measure clock** can give a pending correction in parts pe
 
 In **Radio > Spectrum**, choose **Receiver** and **Band**. Click **Check spectrum** for a single sweep. Read the frequency scale and **Strongest bins**. A peak shows relative power at a frequency. It doesn't identify the transmitter.
 
-**Start waterfall** adds a row for each sweep, newest first. The view keeps up to 24 sweeps and stops when you leave the tab. An incomplete sweep also stops it. After **Stop waterfall**, allow up to eight seconds for a sweep in progress.
+**Start waterfall** adds a row for each sweep, newest first. The view keeps up to 24 sweeps and stops when you leave the tab. An incomplete sweep also stops the display. After you click **Stop waterfall**, a sweep already in progress may need up to eight seconds to finish.
 
 For a room comparison, treat **Local signal heatmap** as a floor plan. Pick a square for the spot where you measured. Each sweep updates that square with its peak. Select it again to pause. Changing receiver or band resets the grid.
 
@@ -31,7 +31,7 @@ For a compatible sensor you own, check its documentation for the frequency. The 
 1. Open **Radio > Decoders**. Choose **Receiver** and **Decoder**. Enter **Frequency (Hz)** in hertz. The Listen page uses MHz, a different unit. Leave **Gain (dB)** empty for automatic gain.
 2. Click **Start decoder**. In **Decoder jobs**, check the receiver and state. Open **Records** for the job you just started.
 3. Compare the time and model with the device you expected. Read **Dropped** alongside the record count. An empty list can mean the job failed, the format wasn't recognized or no reading arrived.
-4. Use **Stop** on that job when finished. **CSV** and **JSONL** export records. Review the fields for private identifiers. **Delete** on a finished job can remove its saved records too.
+4. Use **Stop** on that job when finished. **CSV** and **JSONL** export records. Check the exported fields for private identifiers. **Delete** on a finished job can remove its saved records too.
 
 ## Listen and save audio
 

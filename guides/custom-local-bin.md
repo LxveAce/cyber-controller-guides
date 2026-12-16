@@ -25,13 +25,13 @@ For a build from your own computer, keep the build log and the rest of its outpu
 - For **Arduino**, check the selected board and partition scheme. Look through the exported binaries and the verbose build or upload log for the role of each file. The sketch binary alone may only contain the application.
 - For a web installer, look at the publisher's manifest if available. Match the chip family first, then inspect the parts and their offsets. A browser download of one part isn't necessarily a copy of the whole install.
 
-For a build artifact from a development branch, record the source revision. Don't mix it with the boot files from a different release just because the filenames match.
+If you built the file from a development branch, record the source revision. Don't mix it with the boot files from a different release just because the filenames match.
 
 ## Is it a complete image?
 
 A **merged image** can contain a bootloader, partition table and application at the positions the board expects. A release may call this a factory or full image. Check what the project means by those words. A package described as an update or OTA image often assumes a working installation with a specific partition layout.
 
-With a **multi-file install**, the address belongs to the part. The bootloader starts the application, the partition table describes where things live, and some builds include separate data for a filesystem or startup slot. The biggest file is often just the application.
+In a **multi-file install**, each part has its own address. The bootloader starts the application. The partition table shows where the parts belong. Some builds include separate data for a filesystem or startup slot. The biggest file is often just the application.
 
 ### An example of reading a layout
 
@@ -75,7 +75,7 @@ Compare the reported product and version with your file. Check the display and b
 
 **The write finished but the board keeps restarting.** Save the earliest boot lines. An invalid header can mean the bootloader looked where there was no valid image. Check the chip family, flash capacity and whether you used an update on a blank board. An erase alone won't add a missing bootloader. Follow the manufacturer's recovery procedure with a known complete image if you need to restore the board.
 
-**Verification failed.** Don't assume the previous firmware survived. Let the tool finish, then check what the board reports. Replace a suspect cable or unstable power source before attempting recovery. Repeated failures at the same address warrant investigation before more writes.
+**Verification failed.** Don't assume the previous firmware survived. Let the tool finish, then check what the board reports. Replace a suspect cable or unstable power source before attempting recovery. If the same address keeps failing, find out why before writing again.
 
 **Unreadable text.** Match the firmware's monitor speed under **Settings > Serial Defaults**. Save the setting and reconnect the idle board. Many builds use 115200, but the transfer speed in a flash log doesn't tell you the monitor speed.
 

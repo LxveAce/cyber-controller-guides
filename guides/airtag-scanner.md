@@ -1,6 +1,6 @@
 # AirTag Scanner on a CYD or a generic ESP32
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+These controls match the 2.1 development version. Version 2.0.1 lacks some of them.
 
 You can check your own belongings with MatthewKuKanich's ESP32 AirTag Scanner. It looks for Bluetooth Low Energy advertisements from AirTags and other Find My trackers. If your board has a yellow case and a touchscreen, there's a separate build for that screen. Check the display before you spend time on the USB connection.
 
@@ -14,7 +14,7 @@ You can check without plugging the board in.
 
 The row has no **Flash** button because Cyber Controller lists this profile as source only. The search filters the list on the page without checking the project's latest release. If you already have a binary, the separate [Your firmware files](custom-local-bin.md) panel can inspect it. A change of USB cable won't affect this part.
 
-If you already have a working scanner, leave its firmware alone and go straight to the connection check below.
+If your scanner already works, leave its firmware alone and skip to the USB check.
 
 ## Match the board to the project
 
@@ -46,6 +46,6 @@ If the text is scrambled, click **Disconnect**. In **Settings**, check **Serial 
 
 **The terminal works but the list stays empty.** This profile has no dedicated reader that turns scanner output into rows in **Hunt > Targets**. Compare the output with what your build documents. If you have your own working Find My tag, you can use it as a check. Silence doesn't rule out a tracker.
 
-A report doesn't say who owns a tag or whether it's following you. Signal strength changes with walls and even the way you hold the board. Keep addresses and location history private. If you suspect stalking, preserve the evidence and seek help without confronting anyone.
+A report can't tell you who owns a tag or whether it's following you. A wall or even a change in how you hold the board can affect signal strength. Keep addresses and location history private. If you suspect stalking, preserve the evidence and seek help without confronting anyone.
 
 [Cyber Controller board list and project links](https://github.com/LxveAce/cyber-controller/blob/dev/src/config/profiles/airtag_scanner.json)

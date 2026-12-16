@@ -1,6 +1,6 @@
 # Check a report after a wireless outage
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+The incident controls here follow the 2.1 development version. Some are missing from 2.0.1.
 
 A dropped connection alone can't tell you whether someone jammed the radio. Before restarting everything, write down which of your devices lost service and when. Check whether a wired device on the same network still works. If the access point lost power or its internet connection went down, the explanation may be in the router log.
 
@@ -31,9 +31,9 @@ If the page refuses an oversized file, request a smaller export covering the inc
 
 ## Save what you need
 
-**Preview full report** shows Cyber Controller's processed report, including rows outside the filter. **Download report** saves that same report as `cc-incident-report.json`. Check it before sharing. Keep the original export separately, since the download omits raw details. **Clear** resets the view.
+**Preview full report** includes every row Cyber Controller processed, even those hidden by your filter. **Download report** saves that same report as `cc-incident-report.json`. Check it before sharing. Keep the original export separately, since the download omits raw details. **Clear** resets the view.
 
-Include any relevant power events or restarts when you report a fault. If you have readings from the access point, include the normal range alongside the readings during the outage. A change in noise level can have ordinary causes. It doesn't identify a transmitter or establish intent.
+Include any relevant power events or restarts when you report a fault. If you have readings from the access point, include the normal range alongside the readings during the outage. Noise levels can change for ordinary reasons. That change alone can't identify a transmitter or tell you what someone intended.
 
 Report suspected interference to the network owner or your radio regulator. In the US, see the FCC's guidance on willful interference under 47 U.S.C. 333. Don't transmit a test jammer, retaliate, approach suspected equipment or confront anyone.
 

@@ -1,10 +1,10 @@
 # Looking for Kali on a Raspberry Pi?
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+These examples use the 2.1 development version. Some controls are missing in 2.0.1.
 
 OffSec publishes ARM builds of Kali Linux for small computers, including Raspberry Pi boards. These are operating system images. The Pi starts from its own storage and runs Kali itself.
 
-Before you buy a card reader or try another cable, check which Kali entry you're looking at. Cyber Controller lists two quite different things under the same project name.
+Check which of the two Kali entries you're reading before you buy a card reader or try another cable. One is for ARM boards and the other is for PCs.
 
 ## Find the Pi entry
 
@@ -34,7 +34,7 @@ Follow the board-specific instructions from Kali for obtaining and verifying the
 
 ## Separate card problems from boot problems
 
-**The computer can't see the card.** Check the reader in the operating system's disk utility. Try another USB port, then another reader. A request to format a card from a Linux system can mean that the computer doesn't recognize a partition. Decline the request if you need the contents.
+**The computer can't see the card.** Check the reader in the operating system's disk utility. Try another USB port, then another reader. If the computer asks to format a Linux card, it may just be unable to read a partition. Decline if you need the files.
 
 **The writer couldn't verify the card.** Don't boot it. Check the original image against Kali's published verification information first. If the download checks out, try another reader or card. A write that reached the end can still have left unreadable blocks.
 

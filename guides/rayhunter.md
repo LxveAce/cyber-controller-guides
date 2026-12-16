@@ -1,6 +1,6 @@
 # Check RayHunter on an Orbic RC400L
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+Some of the controls in the 2.1 development version are missing from 2.0.1.
 
 The Electronic Frontier Foundation's RayHunter looks for unusual cellular signaling that could indicate a cell-site simulator, sometimes called an IMSI catcher. It runs on the hotspot itself. Cyber Controller checks for the service over the network and can install it on an Orbic RC400L.
 
@@ -10,7 +10,7 @@ If you're buying a used hotspot, check the model number on the unit. The card in
 
 Charge the battery or connect a reliable power supply. Have the admin password for your own Orbic available. If the device already holds settings or records you need, save a private copy before making changes.
 
-The app calls for a **deactivated SIM** for capture. You can check whether the service is installed without establishing that the radio is collecting anything. That's useful when you're looking at a unit someone else set up.
+The app calls for a **deactivated SIM** for capture. On a hotspot someone else set up, you can check whether the service is installed. That check alone won't tell you whether the radio is collecting anything.
 
 Connect the computer running Cyber Controller to the Orbic's network. The installer talks to the hotspot over that connection. You don't need a serial port or an Android USB driver for this page.
 
@@ -36,7 +36,7 @@ Read the status at the top of the card.
 
 ## Check a recording
 
-When the card says **running**, click **Live view**. Check the transport and recording state. **not recording** and **recording state unknown** are different results. In the second case the app couldn't tell. Battery information appears only when available.
+When the card says **running**, click **Live view**. Check the transport and recording state. Look for **not recording** or **recording state unknown**. The second message means the app couldn't tell whether recording was underway. Battery information appears only when available.
 
 A named recording offers **Report** and **Export HTML**. Read the warning counts by level alongside the informational and skipped counts. If you see **incomplete**, keep the coverage note with your findings. Even a complete report can't confirm a cell-site simulator. A missing report is no evidence of a quiet recording.
 
@@ -50,7 +50,7 @@ A named recording offers **Report** and **Export HTML**. Read the warning counts
 
 **The dashboard won't open.** Check the network again, especially if your computer switched back to home Wi-Fi during the reboot. The service uses port 8080 on the Orbic. An admin page that loads successfully only confirms access to that page. Refresh the card to check RayHunter separately.
 
-**It's running but there are no alerts.** Check the SIM requirement and whether the hotspot is recording before drawing conclusions. Silence doesn't establish that the area is clear. An alert can also have an innocent explanation. Treat it as a lead and keep cellular records private.
+**It's running but there are no alerts.** Check the SIM requirement and whether the hotspot is recording before drawing conclusions. Silence doesn't establish that the area is clear. An alert can have an innocent explanation too. Treat it as a lead and keep cellular records private.
 
 RayHunter by the Electronic Frontier Foundation uses GPL-3.0.
 

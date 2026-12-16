@@ -1,10 +1,10 @@
 # Chasing Your Tail NG
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+The controls here match the 2.1 development version. Some are missing in 2.0.1.
 
 If you've brought an ESP32 for this one, leave it unplugged. ArgeliusLabs built Chasing Your Tail NG as a Python program for Linux, including Raspberry Pi. It analyzes observations from Kismet to look for devices that keep turning up over time.
 
-That distinction matters if you're about to buy a board. A Raspberry Pi can run the Linux software. The spare ESP32 in your drawer can't run the same download.
+If you're buying a board, remember that the Raspberry Pi can run the Linux download and an ESP32 can't.
 
 ## Why there's a board in the list
 
@@ -40,7 +40,7 @@ If the file opens, check the period the observations actually cover. A log can i
 
 ## What a repeat sighting means
 
-Imagine seeing the same label on the train on two mornings. You might share a commute with somebody. You might also have carried the same headphones both days. A common name can belong to several devices, and a device can change its address. A repeated label alone tells you nothing about intent.
+If you see the same label on the train two mornings in a row, you may share a commute with someone. You might also have carried the same headphones both days. A common name can belong to several devices, and a device can change its address. A repeated label alone tells you nothing about intent.
 
 Use only data you're authorized to collect and review. Network names and precise times can reveal a routine even after you've removed device addresses. Keep those details out of public support requests. If you're concerned about your safety, preserve the original privately and ask someone you trust for help.
 

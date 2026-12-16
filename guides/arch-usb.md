@@ -2,7 +2,7 @@
 
 The image preview and write controls are in development for 2.1. You won't find them in 2.0.1.
 
-The Arch Linux project publishes an x86_64 installer ISO for PCs. Make the stick on a computer running Cyber Controller, then take it to the PC where you want Arch. You can stop at the installer prompt to test the stick.
+The Arch Linux project publishes an x86_64 installer ISO for PCs. Use Cyber Controller to make the stick, then boot it on the PC where you want Arch. To test the stick, you can stop at the installer prompt.
 
 **Making the stick replaces every partition on it.** Installing Arch later can erase a different disk inside the PC. Keep backups of both somewhere else, and unplug the backup drive before you begin.
 
@@ -23,7 +23,7 @@ The optional command under **Get flash command for source installs** leaves out 
 
 ## Check the release before you answer
 
-Compare **Release**, **Image** and **SHA-256** with the intended Arch download. Read **Verification**. Arch signs the ISO itself with a separate `.sig` file. The live feed can supply a key fingerprint. The pinned Arch entry has no fingerprint, and offline preparation checks only the pinned digest.
+Compare **Release**, **Image** and **SHA-256** with the intended Arch download. Check the result under **Verification**. Arch signs the ISO itself and puts the signature in a separate `.sig` file. The live feed can supply a key fingerprint. The pinned Arch entry has no fingerprint, and offline preparation checks only the pinned digest.
 
 If you see **SHA-256 matched** without a verified signature, follow Arch's verification instructions before going further. **Unverified** means neither check was confirmed. Use **Discard preview** if you can't establish the source. A failed check is a reason to get a fresh image and matching signature.
 

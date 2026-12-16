@@ -1,8 +1,8 @@
 # Install Momentum on a Flipper Zero
 
-This guide follows the development version for 2.1. Some controls shown here are missing in 2.0.1.
+The controls here follow the 2.1 development version. Some are missing from 2.0.1.
 
-Momentum is Next-Flip's custom firmware for the Flipper Zero. Cyber Controller can install the part that runs on the Flipper itself. If you want the apps and databases supplied with the release too, read the note about the microSD card below before you start. It can save you a second install.
+Momentum is Next-Flip's custom firmware for the Flipper Zero. Cyber Controller can install the part that runs on the Flipper itself. If you also want the apps and databases that come with the release, check the microSD requirements first. You may save yourself a second install.
 
 ## Start with the Flipper on its own
 
@@ -25,7 +25,7 @@ If you see **qFlipper GUI only**, check the Momentum row under **Not available f
 
 For a full install with SD resources, use **Install from file** in the graphical qFlipper app with the complete [Momentum package](https://github.com/Next-Flip/Momentum-Firmware/releases). The command-line route below extracts `firmware.dfu`. It leaves out the SD resources even when they're in the archive.
 
-For the core firmware in Cyber Controller, follow these steps.
+Cyber Controller installs the core firmware only.
 
 1. If the Dashboard has an open serial connection, select the port and click **Disconnect**. Open **Device > Firmware**.
 2. Select the Flipper under **Target Port**. The page requires a port so Cyber Controller can free it before qFlipper takes over.
