@@ -6,7 +6,7 @@ Write down what you tried and where you tried it. Use the page name and the exac
 
 Compare the profile in [Cyber Controller](https://github.com/LxveAce/cyber-controller/tree/dev/src/config/profiles) with the matching workspace row. Check the template and its click handler. A backend alone doesn't tell you whether the page has a button. If the profile names a board that the release doesn't cover, explain the gap.
 
-Cite the project and its author. Keep license notices and any danger labels. Check the exact version before claiming a working device or a download. See [what support means](docs/support-levels.md).
+Cite the project and its author. Check the license for the version you used and include the project in [Credits](CREDITS.md). Keep license notices and any danger labels. Check the exact version before claiming a working device or a download. See [what support means](docs/support-levels.md).
 
 Use only equipment and networks you're authorized to test. Leave passwords, private captures and device identifiers out of the guide. Limit jammer entries to study and warnings. See [acceptable use](DISCLAIMER.md).
 
